@@ -1,0 +1,60 @@
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3,
+.eyebrow,
+.header-text {
+    color: var(--color-headings);
+    /* White color for headings */
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+    line-height: var(--font-line-height-h1);
+    font-weight: 500;
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+    line-height: var(--font-line-height-h2);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    /* Mezera pod nadpisem */
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+    line-height: var(--font-line-height-h3);
+    font-weight: 500;
+    margin-bottom: 1rem;
+
+}
+
+.eyebrow {
+    font-size: var(--font-size-eyebrow);
+    line-height: var(--font-line-height-eyebrow);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    /* Mezera pod nadpisem */
+}
+
+/* Styl pro header-text */
+.header-text {
+    display: block;
+    font-size: var(--font-size-header);
+    line-height: var(--font-line-height-body);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    /* Nahrazení margin-bottom */
+    color: var(--color-headings);
+}
+
+p {
+    color: var(--color-body-text);
+    /* Gray color for paragraphs */
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    /* Mezera pod odstavcem */
+}

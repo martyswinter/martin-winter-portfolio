@@ -1,0 +1,63 @@
+/* ===== VARIABLES ===== */
+:root {
+    /* Colors */
+    --color-background: #292929;
+    /* Background color */
+    --color-body-text: #D8D8D8;
+    /* Body text color */
+    --color-headings: #FFFFFF;
+    /* Headings color (highlighted on the same background) */
+    --dark-text-color: #212121;
+    /* Dark text color for buttons */
+    --color-danger: #FF4D4D;
+    /* Danger color for buttons or alerts */
+
+    /* Font sizes */
+    --font-size-h1: 48px;
+    --font-size-h2: 36px;
+    --font-size-h3: 28px;
+    --font-size-eyebrow: 16px;
+    --font-size-header: 16px;
+    --font-size-body: 16px;
+
+    /* Line heights */
+    --font-line-height-h1: 58px;
+    /* 120.833% */
+    --font-line-height-h2: 44px;
+    /* 122.222% */
+    --font-line-height-h3: 44px;
+    /* 157.143% */
+    --font-line-height-eyebrow: 20px;
+    /* 125% */
+    --font-line-height-body: 24px;
+    /* 150% */
+
+    /* Fonts */
+    --font-family: "Roboto Mono", monospace;
+
+    /* Layout */
+    --max-width: 64rem;
+    /* 1024px */
+    --gutter: 1rem;
+    /* 16px */
+    --columns: 12;
+
+    --header-height: 72px;
+    /* Sticky navigation height */
+    --content-offset-top: 72px;
+    /* Space below navigation */
+}
+
+/* ===== Mobile typography ===== */
+@media (max-width: 768px) {
+    :root {
+        --font-size-h1: 36px;
+        --font-line-height-h1: 44px;
+
+        --font-size-h2: 28px;
+        --font-line-height-h2: 36px;
+
+        --font-size-h3: 24px;
+        --font-line-height-h3: 32px;
+    }
+}
