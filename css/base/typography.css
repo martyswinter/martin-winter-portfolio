@@ -4,7 +4,7 @@ h2,
 h3,
 .eyebrow,
 .header-text {
-    color: var(--color-headings);
+    color: var(--color-title);
     /* White color for headings */
 }
 
@@ -48,7 +48,6 @@ h3 {
     font-weight: 500;
     margin-bottom: 0.5rem;
     /* Nahrazení margin-bottom */
-    color: var(--color-headings);
 }
 
 p {

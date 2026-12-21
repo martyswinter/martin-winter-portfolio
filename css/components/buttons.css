@@ -12,9 +12,9 @@
     gap: 4px;
 
     border-radius: 50px;
-    border: 1px solid rgba(33, 33, 33, 0.50);
+    border: 1px solid var(--color-border-dark);
 
-    color: var(--dark-text-color);
+    color: var(--color-body-text-dark);
 
     font-family: "Sansation", sans-serif;
     font-size: 16px;
@@ -34,7 +34,7 @@
 .btn-outlined:hover {
     background: linear-gradient(0deg, rgba(33, 33, 33, 0.20), rgba(33, 33, 33, 0.20)), rgba(181, 231, 251, 0.10);
 
-    border-color: rgba(33, 33, 33, 0.80);
+    border-color: var(--color-border-dark-hover);
 }
 
 /* Full Button - Default (zpět do původního stavu pro všechna tlačítka) */
@@ -46,8 +46,8 @@
     align-items: center;
     gap: 4px;
     border-radius: 50px;
-    background: linear-gradient(90deg, #FFD2D2 0%, #FFDFCE 11.3%, #EFFFCA 22.6%, #CAFFD0 36.06%, #CAFFFF 48.56%, #CAD5FF 60.58%, #F2CAFF 71.63%, #FFCAEC 81.73%), #B5E7FB;
-    color: var(--dark-text-color);
+    background: var(--gradient-primary), #B5E7FB;
+    color: var(--color-body-text-dark);
     font-family: "Sansation", sans-serif;
     font-size: 16px;
     font-style: normal;
@@ -67,8 +67,8 @@
 
 /* Full Button - Hover */
 .btn-full:hover {
-    border: 1px solid rgba(255, 255, 255, 0.50);
-    box-shadow: 0 4px 1px 0 rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-button-hover);
 }
 
 /* ===== Navbar tlačítko: materializace po načtení ===== */
@@ -77,8 +77,7 @@
 .btn-full.navbar-email {
     background: transparent;
     border: 1px solid transparent;
-    color: var(--dark-text-color);
-    /* tmavá hned, žádná textToDark animace */
+    color: var(--color-body-text-dark);
 }
 
 /* 2. Gradient se rozlije zleva doprava */
@@ -88,7 +87,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: linear-gradient(90deg, #FFD2D2 0%, #FFDFCE 11.3%, #EFFFCA 22.6%, #CAFFD0 36.06%, #CAFFFF 48.56%, #CAD5FF 60.58%, #F2CAFF 71.63%, #FFCAEC 81.73%);
+    background: var(--gradient-primary);
     transform: scaleX(0);
     transform-origin: left center;
     animation: fillIn 900ms cubic-bezier(0.65, 0, 0.35, 1) 350ms forwards;
@@ -128,20 +127,13 @@
     }
 }
 
-/* 4. Text přepne z bílé na tmavou, až je pod ním gradient */
-@keyframes textToDark {
-    to {
-        color: var(--dark-text-color);
-    }
-}
-
-/* 5. Hover – border a stín jako u ostatních plných tlačítek */
+/* 4. Hover – border a stín jako u ostatních plných tlačítek */
 .btn-full.navbar-email:hover {
-    border: 1px solid rgba(255, 255, 255, 0.50);
-    box-shadow: 0 4px 1px 0 rgba(255, 255, 255, 0.25);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-button-hover);
 }
 
-/* 6. Přístupnost */
+/* 5. Přístupnost */
 @media (prefers-reduced-motion: reduce) {
 
     .btn-full.navbar-email,
@@ -170,7 +162,7 @@
     line-height: normal;
 
     /* Gradient text effect */
-    background: linear-gradient(90deg, #FFD2D2 0%, #FFDFCE 11.3%, #EFFFCA 22.6%, #CAFFD0 36.06%, #CAFFFF 48.56%, #CAD5FF 60.58%, #F2CAFF 71.63%, #FFCAEC 81.73%);
+    background: var(--gradient-primary);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -182,7 +174,7 @@
 
 /* Text Button - Hover */
 .btn-text:hover {
-    border: 1px solid rgba(255, 255, 255, 0.50);
+    border: 1px solid var(--color-border);
     /* Gradient text effect remains on hover */
     background-clip: text;
     -webkit-background-clip: text;
@@ -191,6 +183,6 @@
 
 .btn-text.btn-danger {
     background: none;
-    color: var(--color-danger);
-    -webkit-text-fill-color: var(--color-danger);
+    color: var(--color-danger-text);
+    -webkit-text-fill-color: var(--color-danger-text);
 }

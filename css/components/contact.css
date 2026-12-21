@@ -10,7 +10,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
 
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 10px;
 
     background: var(--color-background);
@@ -20,7 +20,7 @@
     font-size: var(--font-size-body);
     line-height: var(--font-line-height-body);
 
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--shadow-dialog);
 }
 
 .contact-modal::backdrop {
@@ -56,7 +56,7 @@
     height: 0;
     margin: 16px -32px;
     border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid var(--color-border-subtle);
 
 }
 
@@ -92,7 +92,7 @@
 
 .contact-modal-close:hover {
     background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--color-border-subtle);
 }
 
 .contact-modal-intro {
@@ -128,7 +128,7 @@
 }
 
 .contact-field label {
-    color: var(--color-headings);
+    color: var(--color-white);
     font-weight: 500;
 }
 
@@ -138,11 +138,11 @@
     min-width: 0;
     padding: 12px 14px;
 
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--color-border-input);
     border-radius: 8px;
 
-    background: #212121;
-    color: var(--color-headings);
+    background: var(--color-input-background);
+    color: var(--color-white);
 
     font: inherit;
     line-height: 1.5;
@@ -161,17 +161,17 @@
 
 .contact-field input:hover,
 .contact-field textarea:hover {
-    border-color: rgba(255, 255, 255, 0.7);
+    border-color: var(--color-border-hover);
 }
 
 /* Chybový stav bude řídit JavaScript. */
 .contact-field [aria-invalid="true"] {
-    border-color: #ffb4b4;
+    border-color: var(--color-danger);
 }
 
 .contact-form-error {
     margin: 20px 0 0;
-    color: #ffb4b4;
+    color: var(--color-danger-text);
 }
 
 /* Výchozí stav (pro 2 a více položek zarovnává doprava) */
@@ -207,7 +207,7 @@
 .contact-modal button:focus-visible,
 .contact-field input:focus-visible,
 .contact-field textarea:focus-visible {
-    outline: 2px solid #caffff;
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 
@@ -278,7 +278,7 @@
     font-family: var(--font-family);
     font-size: 13px;
     line-height: 1.5;
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 #contact-form .contact-field.has-error input,

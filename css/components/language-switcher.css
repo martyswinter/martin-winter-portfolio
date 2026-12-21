@@ -16,7 +16,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--color-headings);
+    color: var(--color-white);
     font-weight: 400;
     text-decoration: none;
     white-space: nowrap;
@@ -34,11 +34,11 @@
 }
 
 .language-switcher a:focus-visible {
-    outline: 2px solid #caffff;
+    outline: 2px solid var(--color-focus);
     outline-offset: 4px;
     border-radius: 2px;
 }
 
 .language-switcher span {
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--color-border-subtle);
 }

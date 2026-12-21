@@ -63,12 +63,11 @@
 }
 
 .burger span {
-
     display: block;
     width: 22px;
     height: 2px;
     margin: 5px auto;
-    background: white;
+    background: var(--gradient-primary);
 }
 
 .navbar-email {

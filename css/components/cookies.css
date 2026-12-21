@@ -17,7 +17,7 @@
     background: var(--color-background);
     color: var(--color-body-text);
 
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 10px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
@@ -48,7 +48,7 @@
     flex: 1;
     min-width: 180px;
     color: var(--color-body-text);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--color-border);
 }
 
 /* ===== Longer translated text ===== */

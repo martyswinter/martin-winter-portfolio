@@ -2,10 +2,10 @@
 
 .expansive-tile {
     width: 100%;
-    background: linear-gradient(0deg, rgb(197, 216, 216), rgb(202, 195, 211)), #d4d4d4;
+    background: var(--gradient-case-study), #D4D4D4;
     padding: 40px 0;
     overflow: hidden;
-    color: #212121;
+    color: var(--color-body-text-dark);
     margin-bottom: 72px;
     /* Mezera 72px mezi sekcemi */
 }
@@ -30,11 +30,11 @@
 
 .tile-heading {
     font-weight: 500;
-    color: #000000;
+    color: var(--color-title-dark);
 }
 
 .tile-header-text {
-    color: #676767;
+    color: var(--color-title-dark);
     margin-top: -1.5rem;
     margin-bottom: 1.5rem;
 }
@@ -52,20 +52,20 @@
 }
 
 .tile-text {
-    color: #212121;
+    color: var(--color-body-text-dark);
     margin-bottom: 0.5rem;
 }
 
 .tile-list {
     margin: 0;
     padding-left: 1.5rem;
-    color: var(--color-body-text);
+    color: var(--color-body-text-dark);
     margin-bottom: 1rem;
 }
 
 .tile-list li {
     margin-bottom: 0rem;
-    color: #212121;
+    color: var(--color-body-text-dark);
 }
 
 .tile-list li:last-child {
@@ -78,7 +78,7 @@
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #000000;
+    color: var(--color-title-dark);
     margin-bottom: 0.5rem;
     margin-top: 1rem;
 }

@@ -1,16 +1,58 @@
 /* ===== VARIABLES ===== */
 :root {
-    /* Colors */
+    /* ===== COLORS ===== */
+
+    /* Base */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+    /* Backgrounds */
     --color-background: #292929;
-    /* Background color */
+    --color-surface: rgb(255 255 255 / 10%);
+    --color-input-background: #212121;
+
+    /* Typography */
+    --color-title: var(--color-white);
+    --color-title-dark: var(--color-black);
     --color-body-text: #D8D8D8;
-    /* Body text color */
-    --color-headings: #FFFFFF;
-    /* Headings color (highlighted on the same background) */
-    --dark-text-color: #212121;
-    /* Dark text color for buttons */
+    --color-body-text-dark: #212121;
+
+    /* Borders */
+    --color-border: rgb(255 255 255 / 50%);
+    --color-border-subtle: rgb(255 255 255 / 30%);
+    --color-border-hover: rgb(255 255 255 / 70%);
+    --color-border-input: rgb(255 255 255 / 40%);
+    --color-border-dark: rgb(33 33 33 / 50%);
+    --color-border-dark-hover: rgb(33 33 33 / 80%);
+    --color-diagram-arrow: #676767;
+
+    /* Interaction */
+    --color-focus: #CAFFFF;
     --color-danger: #FF4D4D;
-    /* Danger color for buttons or alerts */
+    --color-danger-text: #FFB4B4;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(
+        90deg,
+        #FFD2D2 0%,
+        #FFDFCE 11.3%,
+        #EFFFCA 22.6%,
+        #CAFFD0 36.06%,
+        #CAFFFF 48.56%,
+        #CAD5FF 60.58%,
+        #F2CAFF 71.63%,
+        #FFCAEC 81.73%
+    );
+
+    --gradient-case-study: linear-gradient(
+        0deg,
+        #C5D8D8 0%,
+        #CAC3D3 100%
+    );
+
+    /* Shadows */
+    --shadow-button-hover: 0 4px 1px 0 rgb(255 255 255 / 25%);
+    --shadow-dialog: 0 24px 80px rgb(0 0 0 / 45%);
 
     /* Font sizes */
     --font-size-h1: 48px;
