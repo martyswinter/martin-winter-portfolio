@@ -201,3 +201,14 @@
     color: var(--color-danger-text);
     -webkit-text-fill-color: var(--color-danger-text);
 }
+
+.landing-project-card>.btn-text {
+    margin-block-start: auto;
+    background-image: none;
+}
+
+.landing-project-card>.btn-text>span {
+    background-image: var(--gradient-primary);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

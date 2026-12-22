@@ -1,0 +1,462 @@
+<!-- cs/landing.html -->
+<!doctype html>
+<html lang="cs">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="description"
+        content="Navrhuji digitální produkty, které zjednodušují složitou práci, a vytvářím weby na míru.">
+    <title>Winter UX — Martin Winter, Product Designer</title>
+
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&amp;family=Sansation:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../css/pages/landing.css">
+    <script src="../script.js" defer></script>
+</head>
+
+<body>
+    <header class="landing-header">
+        <nav class="navbar landing-nav" aria-label="Hlavní navigace">
+            <div class="navbar-left">
+                <a class="landing-brand" href="#uvod" aria-label="Winter UX – úvod">
+                    <img class="navbar-logo-image" src="../Pictures/logo_wux.png" alt="">
+                </a>
+                <div class="navbar-links">
+                    <a class="btn-text" href="#sluzby">Služby</a>
+                    <a class="btn-text" href="./">Portfolio</a>
+                    <a class="btn-text" href="./#about">O mně</a>
+                    <a class="btn-text" href="#kontakt">Kontakt</a>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <button class="burger" type="button" aria-label="Otevřít navigaci">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="uvod">
+        <section class="landing-hero container" aria-labelledby="landing-title">
+            <h1 id="landing-title">
+                <span>Složité procesy</span>
+                <span>Chytrá řešení</span>
+            </h1>
+
+            <figure class="landing-portrait">
+                <img src="../Pictures/martin-winter-hero.png" alt="" width="362" height="362">
+                <figcaption>Martin Winter</figcaption>
+            </figure>
+
+            <div class="landing-hero-action">
+                <p>Navrhuji digitální produkty, které zjednodušují složitou práci, a vytvářím weby na míru.</p>
+                <button class="btn-full" type="button" id="openContactModal" data-contact-open aria-haspopup="dialog"
+                    aria-controls="contactModal">
+                    Probrat projekt
+                </button>
+            </div>
+        </section>
+
+        <section id="sluzby" class="landing-services container" aria-labelledby="services-title">
+            <h2 id="services-title">S čím vám mohu pomoci?</h2>
+
+            <div class="landing-services-grid">
+                <article class="landing-service">
+                    <h3>Produktový design</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Optimalizace procesů a digitálních produktů</p>
+
+                        <div class="landing-service-description">
+                            <p>Pomáhám týmům zpřehlednit složité pracovní postupy a zjednodušit každodenní práci v digitálních
+                                nástrojích. Společně zjistíme, kde má změna největší smysl, a navrhnu řešení, které naváže na
+                                to, co už funguje.</p>
+                            <ul>
+                                <li>Zmapování pracovních postupů a potřeb uživatelů</li>
+                                <li>Návrh a ověření změn ve stávajícím produktu</li>
+                                <li>Návrh nových funkcí, rozhraní a prototypů</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        Probrat váš projekt
+                    </button>
+                </article>
+
+                <article class="landing-service">
+                    <h3>Individuální webdesign</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Návrh a realizace webů na míru</p>
+
+                        <div class="landing-service-description">
+                            <p>Navrhuji a realizuji weby, které návštěvníkům rychle ukážou, co nabízíte a jak vás mohou oslovit.
+                                Společně ujasníme, co má web splnit, a podle toho zvolíme jeho rozsah. Pokud už web máte,
+                                navážeme na to, co funguje.</p>
+                            <ul>
+                                <li>Struktura stránek a uspořádání obsahu podle potřeb návštěvníků</li>
+                                <li>Vizuální návrh v návaznosti na vaši značku</li>
+                                <li>Realizace webu pro počítač i mobil v domluveném rozsahu</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        Probrat váš web
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-about container" aria-labelledby="landing-about-title">
+            <div class="prose">
+                <h2 id="landing-about-title">Proč spolupracovat se mnou?</h2>
+
+                <p class="header-text">
+                    Při návrhu beru v úvahu potřeby uživatelů, vaše cíle i možnosti vývoje.
+                </p>
+
+                <p>
+                    Přímý kontakt se zákazníky mě naučil všímat si, kdy lidé váhají a jaká informace jim pomůže
+                    pokračovat. Tuhle zkušenost využívám při návrhu složitých systémů, kde se lidé potřebují
+                    rychle zorientovat ve velkém množství dat a rozhodnout, co udělat dál.
+                </p>
+
+                <p>
+                    Vývojářům dokážu vysvětlit, které detaily jsou pro uživatele důležité a proč.
+                    Při kontrole kvality ověřuji, že se řešení chová podle návrhu, a při testování
+                    s uživateli zjišťuji, jestli jim skutečně usnadňuje práci.
+                </p>
+            </div>
+
+            <a class="btn-tonal" href="./#about">Více o mně</a>
+        </section>
+
+        <section id="projekty" class="landing-projects container" aria-labelledby="projects-title">
+            <div class="landing-projects-header">
+                <h2 id="projects-title">Design v praxi</h2>
+                <a class="btn-text" href="./">Zobrazit celé portfolio</a>
+            </div>
+
+            <p class="header-text">
+                Vybrané projekty ukazují, jak zpřehledňuji pracovní postupy,
+                zjednodušuji používání stávajících produktů a navrhuji weby na míru.
+            </p>
+
+            <div class="landing-projects-grid">
+                <article class="landing-project landing-project-wide">
+                    <div class="prose">
+                        <h3>Dyzajn market</h3>
+                        <p class="header-text">Produktový design a optimalizace procesů</p>
+                        <p>Návrh digitálního řešení pro organizaci designového trhu s důrazem na přehlednější práci
+                            organizačního týmu.</p>
+                    </div>
+                </article>
+
+                <article class="landing-project landing-project-card landing-project-fleet">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>Fleet Audit</h3>
+                            <p class="header-text">Přehled o průběhu auditů vozového parku</p>
+                            <p>Navrhl jsem rozhraní, ve kterém má tým na jednom místě stav jednotlivých případů i historii jejich
+                                průběhu.</p>
+                        </div>
+
+                        <img class="landing-project-image" src="../Pictures/Preview%20Fleet%20Audit%20Platform.png"
+                            alt="Náhled rozhraní pro audit vozového parku" width="374" height="330" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./#fleet-audit" aria-label="Detail projektu Fleet Audit">
+                        <span>Detail projektu</span>
+                    </a>
+                </article>
+
+                <article class="landing-project landing-project-card landing-project-lead">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>Lead Management</h3>
+                            <p class="header-text">Jednodušší odesílání zpráv zákazníkům</p>
+                            <p>Ve stávajícím nástroji pro prodejce aut jsem spojil výběr šablony, úpravu zprávy a kontrolu náhledu do
+                                jednoho dialogu.</p>
+                        </div>
+
+                        <img class="landing-project-image" src="../Pictures/Landing%20page_PPL.png"
+                            alt="Náhled rozhraní Lead Management" width="397" height="495" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./#lead-management" aria-label="Detail projektu Lead Management">
+                        <span>Detail projektu</span>
+                    </a>
+                </article>
+
+                <article class="landing-project landing-project-wide landing-project-card landing-project-vincaffe">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>VinCaffé</h3>
+                            <p class="header-text">Vizuální identita a web na míru</p>
+                            <p>Pro VinCaffé jsem navrhl vizuální identitu a vytvořil web, který na ni navazuje a představuje kavárnu i
+                                lidem, kteří ji zatím neznají.</p>
+                        </div>
+
+                        <img class="landing-project-image"
+                            src="../Pictures/VinCaffe%20Website%20Preview%20Porfolio%20Martin%20Winter.png"
+                            alt="Náhled webu kavárny VinCaffé" width="1538" height="1223" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./#vincaffe" aria-label="Detail projektu VinCaffé">
+                        <span>Detail projektu</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-testimonials container" aria-labelledby="testimonials-title">
+            <h2 id="testimonials-title">Spolupráce očima ostatních</h2>
+
+            <div class="landing-testimonials-grid">
+                <figure class="landing-testimonial landing-testimonial-wide">
+                    <blockquote>
+                        Martinovy podklady jsou dobře strukturované a snadno se podle nich implementuje.
+                        Odlišuje ho porozumění výzvám, kterým vývojáři čelí — nenavrhuje jen design,
+                        ale přichází s řešeními, která fungují v rámci technických omezení.
+                        Díky tomu týmu přináší skutečnou hodnotu. Jeho otevřenost úpravám a schopnost
+                        přizpůsobit se měnícím se požadavkům usnadňují spolupráci i při napjatých termínech.
+                    </blockquote>
+                    <figcaption><strong>Vojta</strong> · Softwarový vývojář</figcaption>
+                </figure>
+
+                <figure class="landing-testimonial">
+                    <blockquote>
+                        Martin převedl složité uživatelské a obchodní požadavky do intuitivních rozhraní
+                        a úzce spolupracoval s Product Ownery a vývojáři na realizaci kvalitních podnikových produktů.
+                    </blockquote>
+                    <figcaption><strong>Christian</strong> · CEO a majitel firmy</figcaption>
+                </figure>
+
+                <figure class="landing-testimonial">
+                    <blockquote>
+                        Martin komunikuje promyšleně — představuje nápady s přístupem zaměřeným
+                        na řešení a přesvědčuje logikou, daty a výsledky uživatelského testování.
+                    </blockquote>
+                    <figcaption><strong>Olga</strong> · Manažerka platformy</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="jak-spoluprace-probiha" class="landing-process container" aria-labelledby="process-title">
+            <h2 id="process-title">Jak spolupráce probíhá</h2>
+
+            <ol class="landing-process-grid" role="list">
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">1. Ujasníme si, co potřebujete</h3>
+                    <p>Probereme, co má projekt přinést, kdo bude produkt nebo web používat a jaký rozsah spolupráce dává smysl.
+                    </p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">2. Podívám se na výchozí stav</h3>
+                    <p>Pokud už máte produkt nebo web, projdu ho s vámi. Společně si řekneme, na co navázat a kde má změna
+                        největší přínos.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">3. Návrh si projdeme společně</h3>
+                    <p>Podle projektu připravím skicu, vizuální návrh nebo klikací prototyp. Návrh si projdeme na konkrétních
+                        situacích a podle zpětné vazby ho doladím.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">4. Připravím návrh k předání nebo realizaci</h3>
+                    <p>U produktu předám podklady vývojářům a podle domluvy pomůžu ověřit výsledek. U webu můžu zajistit i
+                        realizaci v dohodnutém rozsahu.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="landing-options container" aria-labelledby="options-title">
+            <h2 id="options-title">Možnosti spolupráce</h2>
+
+            <div class="landing-options-list">
+                <article class="prose">
+                    <h3 class="header-text">Jednorázová konzultace</h3>
+                    <p>Hodí se, když máte konkrétní otázku k webu nebo produktu. Společně se podíváme na zadání, projdeme
+                        možnosti a ujasníme si, co má smysl řešit jako první.</p>
+                </article>
+
+                <article class="prose">
+                    <h3 class="header-text">Spolupráce na projektu</h3>
+                    <p>Můžu se zapojit do návrhu nové funkce, úpravy složitého pracovního postupu nebo tvorby webu na míru. Na
+                        začátku si domluvíme rozsah a výstupy, které potřebujete.</p>
+                </article>
+
+                <article class="prose">
+                    <h3 class="header-text">Průběžná spolupráce</h3>
+                    <p>Pokud se váš produkt dál vyvíjí, můžu se zapojovat podle priorit týmu. Třeba při návrhu nových funkcí,
+                        úpravách stávajících nebo při ověřování změn s uživateli.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="kontakt" class="landing-contact container" aria-labelledby="contact-title">
+            <div class="landing-contact-panel">
+                <div class="prose">
+                    <h2 id="contact-title">Pojďme probrat váš projekt</h2>
+                    <p>
+                        Napište mi pár vět o tom, co chcete vytvořit nebo zlepšit.
+                        Stačí stručně popsat, kde jste teď a s čím potřebujete pomoct.
+                        Podívám se na to a ozvu se vám, abychom probrali, jak vám můžu pomoct.
+                    </p>
+                </div>
+
+                <button class="btn-full landing-contact-button" type="button" data-contact-open aria-controls="contactModal"
+                    aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 6H21V18H3V6Z" stroke="currentColor" stroke-width="2" />
+                        <path d="M3 7L12 14L21 7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Napiš mi
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-footer-inner container">
+            <div class="landing-footer-actions">
+                <a class="btn-text" href="#uvod">Zpět nahoru</a>
+
+                <!-- Nastavení cookies přidáme po zapojení banneru na landing page. -->
+            </div>
+
+            <div class="landing-footer-signature">
+                <p lang="en">Thank you for your time</p>
+                <p>© winter-ux.eu</p>
+                <img src="../Pictures/icon_heart.png" alt="" width="48" height="48">
+            </div>
+        </div>
+    </footer>
+
+
+
+<!-- ====================================
+     CONTACT MODAL
+     ==================================== -->
+
+<dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+    <div class="contact-modal-content">
+
+        <header class="contact-modal-header">
+            <h2 id="contactModalTitle">Pojďme si promluvit</h2>
+
+            <button class="contact-modal-close" type="button" data-contact-close aria-label="Zavřít kontaktní formulář">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </header>
+
+        <hr class="contact-modal-divider">
+
+        <form id="contact-form" action="../send-contact.php" method="post">
+
+
+            <p class="contact-modal-intro">
+                Máš v hlavě projekt nebo otázku? Napiš mi a já se ti ozvu.
+            </p>
+
+            <p class="contact-form-hint">
+                Všechna pole jsou povinná.
+            </p>
+
+            <div class="contact-form-grid">
+
+                <div class="contact-field">
+                    <label for="contactName">
+                        Jak tě mám oslovovat?
+                    </label>
+
+                    <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                        aria-describedby="contactNameHint" required autofocus>
+
+                    <span class="contact-field-hint" id="contactNameHint">
+                        Díky tvému jménu tě mohu v odpovědi oslovit osobně.
+                    </span>
+
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactEmail">
+                        Tvůj e-mail
+                    </label>
+
+                    <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                        aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                    <span class="contact-field-hint" id="contactEmailHint">
+                        Na tuto adresu ti pošlu potvrzení a odpověď.
+                    </span>
+                </div>
+
+                <div class="contact-field contact-field-wide">
+                    <label for="contactMessage">
+                        Tvoje zpráva
+                    </label>
+
+                    <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                </div>
+
+            </div>
+
+            <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
+
+            <!-- Chybu zobrazíme, pokud odeslání selže. -->
+            <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
+
+            <div class="contact-actions">
+                <button class="btn-text btn-danger" type="button" data-contact-close>
+                    Zrušit
+                </button>
+
+                <button class="btn-full" type="submit" id="contactSubmit" disabled>
+                    <span class="contact-submit-label">
+                        Odeslat zprávu
+                    </span>
+
+                    <span class="contact-submit-loader" aria-hidden="true"></span>
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
+        <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
+            <h3>Děkuji za zprávu!</h3>
+
+            <p>
+                Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
+            </p>
+
+            <div class="contact-actions">
+                <button class="btn-full" type="button" data-contact-close>
+                    Zavřít
+                </button>
+            </div>
+        </div>
+
+    </div>
+</dialog>
+
+<script src="https://www.google.com/recaptcha/api.js?render=6Lenqt4tAAAAALaF6XeiJVHCsxN5cpFKDGJKPlyk"></script>
+
+</body>
+
+</html>

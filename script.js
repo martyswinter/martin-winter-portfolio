@@ -121,16 +121,17 @@ if (burger && menu) {
 // ===== Contact modal =====
 
 const contactModal = document.querySelector("#contactModal");
-const openContactButton = document.querySelector("#openContactModal");
+const openContactButtons = document.querySelectorAll("#openContactModal, [data-contact-open]");
 
-if (contactModal && openContactButton) {
-
+if (contactModal && openContactButtons.length) {
     let previousOverflow = "";
+    let activeContactButton = null;
 
-    openContactButton.addEventListener("click", () => {
+    function openContactDialog(event) {
 
         if (contactModal.open) return;
 
+        activeContactButton = event.currentTarget;
         previousOverflow = document.documentElement.style.overflow;
 
         contactModal.showModal();
@@ -140,7 +141,10 @@ if (contactModal && openContactButton) {
         if (menu) {
             menu.classList.remove("open");
         }
+    }
 
+    openContactButtons.forEach(button => {
+        button.addEventListener("click", openContactDialog);
     });
 
     // Zavření přes křížek, Cancel nebo Close
@@ -176,7 +180,8 @@ if (contactModal && openContactButton) {
     contactModal.addEventListener("close", () => {
 
         document.documentElement.style.overflow = previousOverflow;
-        openContactButton.focus();
+        activeContactButton?.focus();
+        activeContactButton = null;
 
     });
 
@@ -305,8 +310,7 @@ if (contactModal && openContactButton) {
 
         let isSending = false;
 
-        openContactButton.addEventListener("click", () => {
-
+        function resetContactFormAfterSuccess() {
             const success = contactModal.querySelector("#contactSuccess");
 
             if (!success || success.hidden || isSending) return;
@@ -336,7 +340,10 @@ if (contactModal && openContactButton) {
             updateSubmitState();
 
             contactForm.querySelector("[autofocus]")?.focus();
+        }
 
+        openContactButtons.forEach(button => {
+            button.addEventListener("click", resetContactFormAfterSuccess);
         });
 
         contactForm.addEventListener("submit", async event => {
@@ -422,7 +429,7 @@ if (contactModal && openContactButton) {
                     }
                 );
 
-                const response = await fetch("send-contact.php", {
+                const response = await fetch(contactForm.getAttribute("action") || "send-contact.php", {
                     method: "POST",
                     body: new FormData(contactForm),
                     headers: {
