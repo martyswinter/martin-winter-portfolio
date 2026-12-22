@@ -46,7 +46,7 @@
 .contact-modal-header h2 {
     margin: 0;
     font-size: var(--font-size-h3);
-    line-height: 1;
+    line-height: 1.2;
     transform: translateY(2px);
 
 }
@@ -73,8 +73,8 @@
     justify-content: center;
 
     flex-shrink: 0;
-    width: 44px;
-    height: 44px;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
     padding: 0;
 
     border: 1px solid transparent;
@@ -83,7 +83,7 @@
     color: var(--color-danger);
 
     font: inherit;
-    font-size: 32px;
+    font-size: 2rem;
     line-height: 1;
     cursor: pointer;
 
@@ -101,8 +101,8 @@
 
 .contact-form-hint,
 .contact-field-hint {
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: var(--font-size-caption);
+    line-height: var(--font-line-height-caption);
     color: var(--color-body-text);
 }
 
@@ -189,15 +189,6 @@
     justify-content: center;
 }
 
-/* Lokální korekce paddingu z existujících tlačítek. */
-.contact-modal .btn-full,
-.contact-modal .btn-text {
-    min-height: 44px;
-    height: auto;
-    padding: 10px 20px;
-    gap: 8px;
-}
-
 .contact-modal button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -276,8 +267,8 @@
 
 .contact-field-error {
     font-family: var(--font-family);
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: var(--font-size-caption);
+    line-height: var(--font-line-height-caption);
     color: var(--color-danger-text);
 }
 
@@ -301,14 +292,10 @@
 
 .contact-modal-header h2 {
     min-width: 0;
-    line-height: 1.2;
 }
 
 .contact-actions .btn-full,
 .contact-actions .btn-text {
-    max-width: 100%;
-    height: auto;
-    min-height: 44px;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;

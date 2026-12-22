@@ -1,32 +1,37 @@
 /* ===== Buttons ===== */
-/* Outlined Button - Default */
-.btn-outlined {
+.btn-outlined,
+.btn-full,
+.btn-text,
+.btn-tonal {
     display: inline-flex;
-    height: 40px;
-    width: max-content;
-
-    padding: 0 16px;
-
+    min-height: var(--button-min-height);
+    max-width: 100%;
+    padding: var(--space-8) var(--button-padding-inline);
     justify-content: center;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-4);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    font-family: var(--font-family-button);
+    font-size: var(--font-size-button);
+    font-style: normal;
+    font-weight: 700;
+    line-height: var(--font-line-height-button);
+}
 
-    border-radius: 50px;
-    border: 1px solid var(--color-border-dark);
+/* Outlined Button - Default */
+.btn-outlined {
+    width: max-content;
+    border-color: var(--color-border-dark);
 
     color: var(--color-body-text-dark);
 
-    font-family: "Sansation", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1;
-
     background: transparent;
 
-    text-decoration: none;
-    cursor: pointer;
-
-    box-sizing: border-box;
     transition: background 200ms ease, border-color 200ms ease;
 }
 
@@ -39,25 +44,9 @@
 
 /* Full Button - Default (zpět do původního stavu pro všechna tlačítka) */
 .btn-full {
-    display: inline-flex;
-    height: 40px;
-    padding: 23px 16px;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    border-radius: 50px;
     background: var(--gradient-primary), #B5E7FB;
     color: var(--color-body-text-dark);
-    font-family: "Sansation", sans-serif;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
-    text-decoration: none;
-    cursor: pointer;
 
-    /* Průhledný border a box-shadow v default stavu */
-    border: 1px solid transparent;
     box-shadow: 0 4px 1px 0 rgba(255, 255, 255, 0);
 
     position: relative;
@@ -110,11 +99,6 @@
     animation: riseIn 450ms ease 1100ms forwards;
 }
 
-.navbar-email .navbar-email-icon {
-    width: 20px;
-    height: 20px;
-}
-
 @keyframes riseIn {
     from {
         opacity: 0;
@@ -147,29 +131,60 @@
 
 /* Text Button - Default */
 .btn-text {
-    display: inline-flex;
-    height: 40px;
-    padding: 23px 16px;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    border-radius: 50px;
     background: none;
-    font-family: "Sansation", sans-serif;
-    font-size: 16px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
 
     /* Gradient text effect */
     background: var(--gradient-primary);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    border: 1px solid transparent;
+}
 
-    text-decoration: none;
-    cursor: pointer;
+/* Tonal uses the same gradient for the label and a translucent fill. */
+.btn-tonal {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-title);
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-tonal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.btn-tonal:hover:not(:disabled, [aria-disabled="true"])::before {
+    opacity: 0.24;
+}
+
+.btn-tonal:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.btn-tonal:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+    .btn-tonal {
+        border-color: ButtonText;
+        color: ButtonText;
+        -webkit-text-fill-color: currentColor;
+    }
+
+    .btn-tonal:focus-visible {
+        outline-color: Highlight;
+    }
 }
 
 /* Text Button - Hover */

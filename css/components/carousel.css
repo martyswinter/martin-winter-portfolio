@@ -9,7 +9,7 @@
 
 .workflow-carousel-row {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: var(--icon-button-size) minmax(0, 1fr) var(--icon-button-size);
     align-items: center;
     gap: 12px;
 
@@ -61,8 +61,8 @@
     margin-top: 16px;
 
     font: inherit;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: var(--font-size-small);
+    line-height: var(--font-line-height-small);
     text-align: center;
 }
 
@@ -76,13 +76,13 @@
     align-items: center;
     justify-content: center;
 
-    width: 44px;
-    height: 44px;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    min-height: 0;
     padding: 0;
 
     color: inherit;
     border-color: currentColor;
-    line-height: 1;
 }
 
 .workflow-arrow svg {
@@ -110,6 +110,8 @@
 
 .workflow-dots {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
 }
 
@@ -215,8 +217,8 @@
 
 .workflow-lightbox-caption {
     margin-top: 16px;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: var(--font-size-small);
+    line-height: var(--font-line-height-small);
     text-align: center;
 }
 
@@ -224,7 +226,7 @@
 /* Visible controls inside the enlarged preview (also on mobile). */
 .workflow-lightbox-controls {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: var(--icon-button-size) minmax(0, 1fr) var(--icon-button-size);
     align-items: center;
     gap: 8px;
     margin-top: 16px;
@@ -242,8 +244,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
     padding: 0;
     border: 1px solid currentColor;
     border-radius: 50%;
@@ -270,6 +272,13 @@
 /* ====================================
    MOBILE / TABLET
    ==================================== */
+
+@media (max-width: 820px), (any-pointer: coarse) {
+    .workflow-dot {
+        width: var(--icon-button-size);
+        height: var(--icon-button-size);
+    }
+}
 
 @media (max-width: 767px) {
     .workflow-carousel-row {

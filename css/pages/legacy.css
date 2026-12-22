@@ -1,13 +1,3 @@
-.about {
-    margin-bottom: 72px;
-    /* Mezera 72px mezi sekcemi */
-}
-
-.references {
-    margin-bottom: 72px;
-    /* Mezera 72px mezi sekcemi */
-}
-
 .features {
     margin-bottom: 72px;
     /* Mezera 72px mezi sekcemi */
@@ -51,8 +41,6 @@
 .hero {
     padding-top: var(--content-offset-top);
     /* 72px */
-    margin-bottom: 72px;
-    /* Mezera 72px mezi sekcemi */
 }
 
 /* Hero image */
@@ -74,7 +62,7 @@
     width: 100%;
     max-width: 1920px;
     margin: 0 auto;
-    padding: 0 1rem 72px;
+    padding-inline: 1rem;
 }
 
 .tools-grid {
@@ -135,10 +123,6 @@
 
 @media(max-width:768px) {
 
-    .tools {
-        padding: 0 1rem 48px;
-    }
-
     .tools-grid {
         grid-template-columns: 1fr;
     }
@@ -180,25 +164,6 @@
     }
 
 }
-
-/* ====================================
-   WORKFLOW CASE Automotive Lead Management Platform
-   ==================================== */
-
-.workflow-case {
-    margin-top: 2rem;
-    color: inherit;
-}
-
-.workflow-case p {
-    margin-bottom: 1rem;
-}
-
-.workflow-case ul {
-    padding-left: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
 
 /* ===== Longer translated text ===== */
 .hero-content,

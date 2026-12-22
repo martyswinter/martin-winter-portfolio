@@ -3,7 +3,7 @@
     width: 100%;
     max-width: 120rem;
     /* 1920px (120rem = 1920px) */
-    margin: 0 auto 72px;
+    margin-inline: auto;
     /* Centrování */
     padding: 0 1rem;
     /* Okraje z boků (volitelné) */
@@ -100,11 +100,6 @@
 }
 
 .process-label {
-    font-size: var(--font-size-eyebrow);
-    line-height: var(--font-line-height-eyebrow);
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
     margin: 0;
 }
 
