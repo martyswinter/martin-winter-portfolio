@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>O mně · Martin Winter | Winter UX</title>
+    <meta name="description" content="Martin Winter, Product Designer. Moje cesta od zákaznické podpory k návrhu digitálních produktů a spolupráci s vývojem.">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&amp;family=Sansation:wght@400;700&amp;display=swap">
+</head>
+
+<body id="uvod">
+
+    <!-- Navbar -->
+    <header class="landing-header">
+        <nav class="navbar landing-nav" aria-label="Hlavní navigace">
+            <div class="navbar-left">
+                <a class="landing-brand" href="../#uvod" aria-label="Winter UX – úvod">
+                    <img class="navbar-logo-image" src="../../Pictures/logo_wux.png" alt="">
+                </a>
+                <div class="navbar-links">
+                    <a class="btn-text" href="../#sluzby">Služby</a>
+                    <a class="btn-text" href="../portfolio/">Portfolio</a>
+                    <a class="btn-text" href="./" aria-current="page">O mně</a>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <button type="button" class="btn-full navbar-email" data-contact-open aria-label="Napiš mi" aria-haspopup="dialog"
+                    aria-controls="contactModal">
+
+                    <svg class="navbar-email-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 6H21V18H3V6Z" stroke="currentColor" stroke-width="2" />
+                        <path d="M3 7L12 14L21 7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+
+                    <span class="navbar-email-text">
+                        Napiš mi
+                    </span>
+
+                </button>
+                <button class="burger" type="button" aria-label="Otevřít navigaci">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+<main class="page-content">
+
+    <section id="about" class="container prose hero" aria-labelledby="about-title">
+        <h1 id="about-title">O mně</h1>
+
+        <div class="about-intro">
+            <img class="about-intro-photo" src="../../Pictures/martin-winter-hero.png" alt="Martin Winter" width="362"
+                height="362">
+
+            <div class="prose">
+                <p>Zdravím, jmenuji se Martin Winter a jsem Product Designer.</p>
+                <p>Moje cesta k designu vedla přes zákaznickou podporu, onboarding klientů a testování softwaru. Díky těmto zkušenostem
+                    se na produkty dívám nejen z pohledu designéra, ale také jejich uživatelů, provozovatelů a lidí, kteří je vyvíjejí.
+                </p>
+                <p>Specializuji se na návrh a rozvoj podnikových SaaS aplikací. Baví mě porozumět složitým pracovním postupům, hledat
+                    jejich slabá místa a navrhovat srozumitelnější řešení. Věnuji se uživatelským tokům, informační architektuře, design
+                    systémům, přístupnosti a uživatelskému testování.</p>
+                <p>Při realizaci úzce spolupracuji s Product Ownery a vývojáři. U menších projektů dokážu celý proces od návrhu až po
+                    vývoj s podporou AI a nasazení zajistit samostatně. Rád také spolupracuji s malými podnikateli, kteří hledají
+                    osobité řešení namísto univerzálních šablon.</p>
+                <p>Mluvím česky, anglicky a německy. Ve volném čase běhám, jezdím na kole nebo trávím čas v přírodě.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TOOLS ===== -->
+    <section class="tools">
+        <div class="tools-grid">
+
+            <!-- Tools -->
+            <div class="tools-item">
+                <h3>Nástroje</h3>
+
+                <div class="tools-icons">
+                    <img src="../../Pictures/figma.svg" alt="Figma">
+                    <img src="../../Pictures/jira.svg" alt="Jira">
+                    <img src="../../Pictures/notion.svg" alt="Notion">
+                    <img src="../../Pictures/confluence.svg" alt="Confluence">
+                    <img src="../../Pictures/Open AI Logo.svg" alt="OpenAI">
+                </div>
+            </div>
+
+            <!-- Socials -->
+            <div id="socials" class="tools-item">
+                <h3>Profily</h3>
+
+                <div class="tools-icons">
+                    <a href="https://www.linkedin.com/in/martin-winter1/" target="_blank" rel="noopener noreferrer"
+                        aria-label="Navštívit profil na LinkedIn">
+                        <img src="../../Pictures/linkedin.svg" alt="LinkedIn">
+                    </a>
+                    <a href="https://www.malt.de/profile/martinwinter2" target="_blank" rel="noopener noreferrer"
+                        aria-label="Navštívit profil na Malt">
+                        <img src="../../Pictures/malt.svg" alt="Malt">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="tools-item">
+                <h3>Dostupnost</h3>
+
+                <p class="header">
+                    Na volné noze · Plný úvazek
+                </p>
+            </div>
+
+            <!-- Languages -->
+            <div class="tools-item">
+                <h3>Jazyky</h3>
+
+                <div class="tools-icons">
+                    <img src="../../Pictures/czech.png" alt="Česky">
+                    <img src="../../Pictures/english.png" alt="English">
+                    <img src="../../Pictures/german.png" alt="Deutsch">
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="landing-footer-inner container">
+            <div class="landing-footer-actions">
+                <a class="btn-text" href="#uvod">Zpět nahoru</a>
+
+                <button class="btn-text" type="button" id="openCookieSettings">Nastavení cookies</button>
+            </div>
+
+            <div class="landing-footer-signature">
+                <p lang="en">Thank you for your time</p>
+                <img src="../../Pictures/icon_heart.png" alt="" width="48" height="48">
+                <p>© winter-ux.eu</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====================================
+     CONTACT MODAL
+     ==================================== -->
+
+    <dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+        <div class="contact-modal-content">
+
+            <header class="contact-modal-header">
+                <h2 id="contactModalTitle">Pojďme si promluvit</h2>
+
+                <button class="contact-modal-close" type="button" data-contact-close aria-label="Zavřít kontaktní formulář">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </header>
+
+            <hr class="contact-modal-divider">
+
+            <form id="contact-form" action="../../send-contact.php" method="post">
+
+
+                <p class="contact-modal-intro">
+                    Máš v hlavě projekt nebo otázku? Napiš mi a já se ti ozvu.
+                </p>
+
+                <p class="contact-form-hint">
+                    Všechna pole jsou povinná.
+                </p>
+
+                <div class="contact-form-grid">
+
+                    <div class="contact-field">
+                        <label for="contactName">
+                            Jak tě mám oslovovat?
+                        </label>
+
+                        <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                            aria-describedby="contactNameHint" required autofocus>
+
+                        <span class="contact-field-hint" id="contactNameHint">
+                            Díky tvému jménu tě mohu v odpovědi oslovit osobně.
+                        </span>
+
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contactEmail">
+                            Tvůj e-mail
+                        </label>
+
+                        <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                            aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                        <span class="contact-field-hint" id="contactEmailHint">
+                            Na tuto adresu ti pošlu potvrzení a odpověď.
+                        </span>
+                    </div>
+
+                    <div class="contact-field contact-field-wide">
+                        <label for="contactMessage">
+                            Tvoje zpráva
+                        </label>
+
+                        <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                    </div>
+
+                </div>
+
+                <p>Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu a případné navazující komunikaci. Tyto údaje uchovávám 12 měsíců od vyřízení dotazu.</p>
+
+                <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
+
+                <!-- Chybu zobrazíme, pokud odeslání selže. -->
+                <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
+
+                <div class="contact-actions">
+                    <button class="btn-text btn-danger" type="button" data-contact-close>
+                        Zrušit
+                    </button>
+
+                    <button class="btn-full" type="submit" id="contactSubmit" disabled>
+                        <span class="contact-submit-label">
+                            Odeslat zprávu
+                        </span>
+
+                        <span class="contact-submit-loader" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
+            <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
+                <h3>Děkuji za zprávu!</h3>
+
+                <p>
+                    Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
+                </p>
+
+                <div class="contact-actions">
+                    <button class="btn-full" type="button" data-contact-close>
+                        Zavřít
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </dialog>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lenqt4tAAAAALaF6XeiJVHCsxN5cpFKDGJKPlyk"></script>
+
+
+<!-- Analytics consent -->
+<section class="cookie-banner" id="cookieBanner" aria-labelledby="cookieTitle" hidden>
+
+    <h2 id="cookieTitle">Analytické cookies</h2>
+
+    <p>
+        S vaším souhlasem používám Google Analytics, abych zjistil, jak návštěvníci web používají a co můžu zlepšit. Analytické cookies můžete přijmout nebo odmítnout. Svou volbu můžete kdykoli změnit přes „Nastavení cookies“ v patičce.
+    </p>
+
+    <div class="cookie-actions">
+        <button class="btn-outlined" type="button" id="rejectAnalytics">
+            Odmítnout analytiku
+        </button>
+
+        <button class="btn-outlined" type="button" id="acceptAnalytics">
+            Přijmout analytiku
+        </button>
+    </div>
+</section>
+
+<script src="../../script.js?v=20261020-1625"></script>
+</body>
+
+</html>

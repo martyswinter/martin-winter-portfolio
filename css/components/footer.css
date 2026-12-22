@@ -67,3 +67,40 @@
     }
 
 }
+
+/* ===== Shared footer for the redesigned pages ===== */
+
+.landing-footer {
+    padding-block-end: var(--space-section-lg);
+}
+
+.landing-footer-inner {
+    display: grid;
+    gap: var(--space-16);
+    max-width: var(--max-width);
+}
+
+.landing-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: var(--space-8) var(--space-16);
+    padding-block-start: var(--space-16);
+    border-block-start: 1px solid var(--color-border-subtle);
+}
+
+.landing-footer-signature {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-12);
+    text-align: center;
+}
+
+.landing-footer-signature p {
+    margin: 0;
+}
+
+.landing-footer-signature img {
+    display: block;
+    object-fit: contain;
+}
