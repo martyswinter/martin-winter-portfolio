@@ -94,28 +94,69 @@ window.addEventListener("load", () => {
 const burger = document.querySelector(".burger");
 const menu = document.querySelector(".navbar-links");
 
+const navLanguage = menu?.querySelector(".nav-language");
+
+function setMobileMenuOpen(open) {
+    if (!menu || !burger) return;
+
+    menu.classList.toggle("open", open);
+    if (burger.hasAttribute("aria-controls")) {
+        burger.setAttribute("aria-expanded", String(open));
+    }
+    if (!open && navLanguage) navLanguage.open = false;
+}
+
 if (burger && menu) {
     burger.addEventListener("click", () => {
-        menu.classList.toggle("open");
+        setMobileMenuOpen(!menu.classList.contains("open"));
     });
 
-    const navLinks = document.querySelectorAll(".navbar-links a");
-
-    navLinks.forEach(link => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("open");
-        });
+    menu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => setMobileMenuOpen(false));
     });
 
     document.addEventListener("click", (event) => {
-        if (
-            menu.classList.contains("open") &&
-            !menu.contains(event.target) &&
-            !burger.contains(event.target)
-        ) {
-            menu.classList.remove("open");
+        if (navLanguage?.open && !navLanguage.contains(event.target)) {
+            navLanguage.open = false;
+        }
+
+        if (menu.classList.contains("open") && !menu.contains(event.target) && !burger.contains(event.target)) {
+            setMobileMenuOpen(false);
         }
     });
+
+    if (navLanguage) {
+        const mobileNav = window.matchMedia("(max-width: 768px)");
+        const languageToggle = navLanguage.querySelector("summary");
+
+        function positionLanguage() {
+            const hadFocus = navLanguage.contains(document.activeElement);
+            setMobileMenuOpen(false);
+
+            if (mobileNav.matches) {
+                menu.append(navLanguage);
+                if (hadFocus) burger.focus();
+            } else {
+                burger.before(navLanguage);
+                if (hadFocus) languageToggle.focus();
+            }
+        }
+
+        positionLanguage();
+        mobileNav.addEventListener("change", positionLanguage);
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape") return;
+
+            if (navLanguage.open) {
+                navLanguage.open = false;
+                if (navLanguage.contains(event.target)) languageToggle.focus();
+            } else if (menu.classList.contains("open") && burger.getClientRects().length) {
+                setMobileMenuOpen(false);
+                burger.focus();
+            }
+        });
+    }
 }
 
 // ===== Contact modal =====
@@ -138,9 +179,7 @@ if (contactModal && openContactButtons.length) {
         document.documentElement.style.overflow = "hidden";
 
         // Zavření mobilního menu
-        if (menu) {
-            menu.classList.remove("open");
-        }
+        setMobileMenuOpen(false);
     }
 
     openContactButtons.forEach(button => {
