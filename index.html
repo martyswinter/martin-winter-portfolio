@@ -110,7 +110,7 @@
         </nav>
     </header>
 
-    <main id="top">
+    <main id="top" class="page-content">
         <section class="landing-hero container" aria-labelledby="landing-title">
             <h1 id="landing-title">
                 <span>Complex workflows</span>
@@ -161,19 +161,18 @@
                 </article>
 
                 <article class="landing-service">
-                    <h3>Custom web design</h3>
+                    <h3>Custom websites</h3>
 
                     <div class="landing-service-content">
-                        <p class="eyebrow">Website design and development</p>
+                        <p class="eyebrow">From your content to a finished website</p>
 
                         <div class="landing-service-description">
-                            <p>I design and build websites that help visitors quickly understand what you offer
-                                and how to get in touch. We agree on what the site needs to do, then decide what
-                                to build. If you already have a website, we build on what works.</p>
+                            <p>First, we’ll agree on what people need to find on your website and what they should do next.
+                                Then I’ll organise the pages around those needs and give your copy and photos the space they need.</p>
                             <ul>
-                                <li>Structuring pages and content around visitor needs</li>
-                                <li>Visual design that fits your brand</li>
-                                <li>Building the agreed website for desktop and mobile</li>
+                                <li>You’ll review the desktop and mobile designs in Figma.</li>
+                                <li>Once you approve the design, I’ll build the website.</li>
+                                <li>The finished website is yours. I’ll hand over the source code, which you can share with any developer.</li>
                             </ul>
                         </div>
                     </div>
@@ -181,6 +180,29 @@
                     <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
                         aria-haspopup="dialog">
                         Discuss your website
+                    </button>
+                </article>
+
+                <article class="landing-service">
+                    <h3>UX analysis</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Where users get stuck and what to improve first</p>
+
+                        <div class="landing-service-description">
+                            <p>I’ll review your website or app from a user’s perspective. I’ll focus on key tasks, such as
+                                finding the right service, sending an enquiry or completing a task in the app.</p>
+                            <ul>
+                                <li>A review of the key steps users take on your website or app</li>
+                                <li>Specific points where users may run into problems</li>
+                                <li>Recommendations in the order that makes most sense to tackle them</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        Discuss a UX analysis
                     </button>
                 </article>
             </div>
@@ -417,7 +439,7 @@
         </div>
     </footer>
 
-    <dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+    <dialog class="contact-modal contact-modal--scroll-body" id="contactModal" aria-labelledby="contactModalTitle">
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
@@ -430,64 +452,62 @@
                 </button>
             </header>
 
-            <hr class="contact-modal-divider">
-
             <form id="contact-form" action="send-contact.php" method="post">
+                <div class="contact-modal-scroll">
+                    <p class="contact-modal-intro">
+                        Have a project in mind or a question? Send me a message and I’ll get back to you within two working days.
+                    </p>
 
+                    <p class="contact-form-hint">
+                        All fields are required.
+                    </p>
 
-                <p class="contact-modal-intro">
-                    Have a project in mind or a question? Send me a message and I’ll get back to you.
-                </p>
+                    <div class="contact-form-grid">
 
-                <p class="contact-form-hint">
-                    All fields are required.
-                </p>
+                        <div class="contact-field">
+                            <label for="contactName">
+                                What should I call you?
+                            </label>
 
-                <div class="contact-form-grid">
+                            <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                                aria-describedby="contactNameHint" required autofocus>
 
-                    <div class="contact-field">
-                        <label for="contactName">
-                            What should I call you?
-                        </label>
+                            <span class="contact-field-hint" id="contactNameHint">
+                                Your name helps me address you personally in my reply.
+                            </span>
 
-                        <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                            aria-describedby="contactNameHint" required autofocus>
+                        </div>
 
-                        <span class="contact-field-hint" id="contactNameHint">
-                            Your name helps me address you personally in my reply.
-                        </span>
+                        <div class="contact-field">
+                            <label for="contactEmail">
+                                Your email
+                            </label>
+
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                            <span class="contact-field-hint" id="contactEmailHint">
+                                I’ll send a confirmation and reply to this address.
+                            </span>
+                        </div>
+
+                        <div class="contact-field contact-field-wide">
+                            <label for="contactMessage">
+                                Your message
+                            </label>
+
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                        </div>
 
                     </div>
 
-                    <div class="contact-field">
-                        <label for="contactEmail">
-                            Your email
-                        </label>
+                    <p class="contact-privacy">When you contact me, I use your email address and message to respond to your enquiry and follow up if needed. I keep this information for 12 months after your enquiry is resolved.</p>
 
-                        <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                            aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                    <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
 
-                        <span class="contact-field-hint" id="contactEmailHint">
-                            I’ll send a confirmation and reply to this address.
-                        </span>
-                    </div>
-
-                    <div class="contact-field contact-field-wide">
-                        <label for="contactMessage">
-                            Your message
-                        </label>
-
-                        <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
-                    </div>
-
+                    <!-- Show the error if submission fails. -->
+                    <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
                 </div>
-
-                <p>When you contact me, I use your email address and message to respond to your enquiry and follow up if needed. I keep this information for 12 months after your enquiry is resolved.</p>
-
-                <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
-
-                <!-- Show the error if submission fails. -->
-                <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
 
                 <div class="contact-actions">
                     <button class="btn-text btn-danger" type="button" data-contact-close>
@@ -507,12 +527,14 @@
 
             <!-- Show only after the server confirms success. -->
             <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
-                <h3>Thanks for reaching out!</h3>
+                <div class="contact-modal-scroll">
+                    <h3>Thanks for reaching out!</h3>
 
-                <p>
-                    Your message has been sent. You’ll receive an email confirmation shortly. I’ll get back to you as
-                    soon as I can.
-                </p>
+                    <p>
+                        Your message has been sent. You’ll receive an email confirmation shortly. I’ll get back to you as
+                        soon as I can.
+                    </p>
+                </div>
 
                 <div class="contact-actions">
                     <button class="btn-full" type="button" data-contact-close>

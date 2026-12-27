@@ -64,7 +64,7 @@
                 width="362" height="362">
 
             <div class="prose">
-                <p>Hi, I’m Martin Winter, a Product Designer based in Berlin.</p>
+                <p>Hi, I’m Martin Winter, a Product Designer based in Berlin and Prague.</p>
                 <p>My path into design began with customer support, client onboarding and software testing. This
                     background helps me see products through the eyes of designers, users, operators and developers.</p>
                 <p>I specialise in designing and improving enterprise SaaS applications. I enjoy understanding complex
@@ -80,7 +80,7 @@
     </section>
 
     <!-- ===== TOOLS ===== -->
-    <section class="tools">
+    <section class="tools" hidden>
         <div class="tools-grid">
 
             <!-- Tools -->
@@ -152,7 +152,7 @@
         </div>
     </footer>
 
-    <dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+    <dialog class="contact-modal contact-modal--scroll-body" id="contactModal" aria-labelledby="contactModalTitle">
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
@@ -165,64 +165,62 @@
                 </button>
             </header>
 
-            <hr class="contact-modal-divider">
-
             <form id="contact-form" action="../send-contact.php" method="post">
+                <div class="contact-modal-scroll">
+                    <p class="contact-modal-intro">
+                        Have a project in mind or a question? Send me a message and I’ll get back to you within two working days.
+                    </p>
 
+                    <p class="contact-form-hint">
+                        All fields are required.
+                    </p>
 
-                <p class="contact-modal-intro">
-                    Have a project in mind or a question? Send me a message and I’ll get back to you.
-                </p>
+                    <div class="contact-form-grid">
 
-                <p class="contact-form-hint">
-                    All fields are required.
-                </p>
+                        <div class="contact-field">
+                            <label for="contactName">
+                                What should I call you?
+                            </label>
 
-                <div class="contact-form-grid">
+                            <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                                aria-describedby="contactNameHint" required autofocus>
 
-                    <div class="contact-field">
-                        <label for="contactName">
-                            What should I call you?
-                        </label>
+                            <span class="contact-field-hint" id="contactNameHint">
+                                Your name helps me address you personally in my reply.
+                            </span>
 
-                        <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                            aria-describedby="contactNameHint" required autofocus>
+                        </div>
 
-                        <span class="contact-field-hint" id="contactNameHint">
-                            Your name helps me address you personally in my reply.
-                        </span>
+                        <div class="contact-field">
+                            <label for="contactEmail">
+                                Your email
+                            </label>
+
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                            <span class="contact-field-hint" id="contactEmailHint">
+                                I’ll send a confirmation and reply to this address.
+                            </span>
+                        </div>
+
+                        <div class="contact-field contact-field-wide">
+                            <label for="contactMessage">
+                                Your message
+                            </label>
+
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                        </div>
 
                     </div>
 
-                    <div class="contact-field">
-                        <label for="contactEmail">
-                            Your email
-                        </label>
+                    <p class="contact-privacy">When you contact me, I use your email address and message to respond to your enquiry and follow up if needed. I keep this information for 12 months after your enquiry is resolved.</p>
 
-                        <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                            aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                    <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
 
-                        <span class="contact-field-hint" id="contactEmailHint">
-                            I’ll send a confirmation and reply to this address.
-                        </span>
-                    </div>
-
-                    <div class="contact-field contact-field-wide">
-                        <label for="contactMessage">
-                            Your message
-                        </label>
-
-                        <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
-                    </div>
-
+                    <!-- Show the error if submission fails. -->
+                    <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
                 </div>
-
-                <p>When you contact me, I use your email address and message to respond to your enquiry and follow up if needed. I keep this information for 12 months after your enquiry is resolved.</p>
-
-                <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
-
-                <!-- Show the error if submission fails. -->
-                <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
 
                 <div class="contact-actions">
                     <button class="btn-text btn-danger" type="button" data-contact-close>
@@ -242,12 +240,14 @@
 
             <!-- Show only after the server confirms success. -->
             <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
-                <h3>Thanks for reaching out!</h3>
+                <div class="contact-modal-scroll">
+                    <h3>Thanks for reaching out!</h3>
 
-                <p>
-                    Your message has been sent. You’ll receive an email confirmation shortly. I’ll get back to you as
-                    soon as I can.
-                </p>
+                    <p>
+                        Your message has been sent. You’ll receive an email confirmation shortly. I’ll get back to you as
+                        soon as I can.
+                    </p>
+                </div>
 
                 <div class="contact-actions">
                     <button class="btn-full" type="button" data-contact-close>

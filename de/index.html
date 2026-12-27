@@ -711,7 +711,7 @@
 <!-- ====================================
      CONTACT MODAL
      ==================================== -->
-<dialog aria-labelledby="contactModalTitle" class="contact-modal" id="contactModal">
+<dialog aria-labelledby="contactModalTitle" class="contact-modal contact-modal--scroll-body" id="contactModal">
 <div class="contact-modal-content">
 <header class="contact-modal-header">
 <h2 id="contactModalTitle">Lass uns sprechen</h2>
@@ -721,43 +721,45 @@
 </svg>
 </button>
 </header>
-<hr class="contact-modal-divider"/>
 <form id="contact-form" method="post">
-<p class="contact-modal-intro">
-                    Du hast ein Projekt im Kopf oder eine Frage? Schreib mir, ich melde mich bei dir.
-                </p>
-<p class="contact-form-hint">
-                    Alle Felder sind Pflichtfelder.
-                </p>
-<div class="contact-form-grid">
-<div class="contact-field">
-<label for="contactName">
-                            Wie darf ich dich nennen?
-                        </label>
-<input aria-describedby="contactNameHint" autocomplete="name" autofocus="" id="contactName" maxlength="100" name="name" required="" type="text"/>
-<span class="contact-field-hint" id="contactNameHint">
-                            Mit deinem Namen kann ich dich in meiner Antwort persönlich ansprechen.
-                        </span>
+<div class="contact-modal-scroll">
+    <p class="contact-modal-intro">
+                        Du hast ein Projekt im Kopf oder eine Frage? Schreib mir, ich melde mich bei dir.
+                    </p>
+    <p class="contact-form-hint">
+                        Alle Felder sind Pflichtfelder.
+                    </p>
+    <div class="contact-form-grid">
+    <div class="contact-field">
+    <label for="contactName">
+                                Wie darf ich dich nennen?
+                            </label>
+    <input aria-describedby="contactNameHint" autocomplete="name" autofocus="" id="contactName" maxlength="100" name="name" required="" type="text"/>
+    <span class="contact-field-hint" id="contactNameHint">
+                                Mit deinem Namen kann ich dich in meiner Antwort persönlich ansprechen.
+                            </span>
+    </div>
+    <div class="contact-field">
+    <label for="contactEmail">
+                                Deine E-Mail-Adresse
+                            </label>
+    <input aria-describedby="contactEmailHint" autocomplete="email" id="contactEmail" maxlength="254" name="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required="" type="email"/>
+    <span class="contact-field-hint" id="contactEmailHint">
+                                An diese Adresse schicke ich dir die Bestätigung und meine Antwort.
+                            </span>
+    </div>
+    <div class="contact-field contact-field-wide">
+    <label for="contactMessage">
+                                Deine Nachricht
+                            </label>
+    <textarea id="contactMessage" maxlength="5000" name="message" required="" rows="6"></textarea>
+    </div>
+    </div>
+    <input id="contactRecaptchaToken" name="recaptcha_token" type="hidden"/>
+    <!-- Chybu zobrazíme, pokud odeslání selže. -->
+    <p class="contact-form-error" hidden="" id="contactFormError" role="alert"></p>
 </div>
-<div class="contact-field">
-<label for="contactEmail">
-                            Deine E-Mail-Adresse
-                        </label>
-<input aria-describedby="contactEmailHint" autocomplete="email" id="contactEmail" maxlength="254" name="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required="" type="email"/>
-<span class="contact-field-hint" id="contactEmailHint">
-                            An diese Adresse schicke ich dir die Bestätigung und meine Antwort.
-                        </span>
-</div>
-<div class="contact-field contact-field-wide">
-<label for="contactMessage">
-                            Deine Nachricht
-                        </label>
-<textarea id="contactMessage" maxlength="5000" name="message" required="" rows="6"></textarea>
-</div>
-</div>
-<input id="contactRecaptchaToken" name="recaptcha_token" type="hidden"/>
-<!-- Chybu zobrazíme, pokud odeslání selže. -->
-<p class="contact-form-error" hidden="" id="contactFormError" role="alert"></p>
+
 <div class="contact-actions">
 <button class="btn-text btn-danger" data-contact-close="" type="button">
                         Abbrechen
@@ -772,11 +774,14 @@
 </form>
 <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
 <div class="contact-success" hidden="" id="contactSuccess" tabindex="-1">
-<h3>Vielen Dank für deine Nachricht!</h3>
-<p>
-                    Deine Nachricht wurde gesendet. Du erhältst in Kürze eine Bestätigung per E-Mail. Ich melde mich so
-                    bald wie möglich bei dir.
-                </p>
+<div class="contact-modal-scroll">
+    <h3>Vielen Dank für deine Nachricht!</h3>
+    <p>
+                        Deine Nachricht wurde gesendet. Du erhältst in Kürze eine Bestätigung per E-Mail. Ich melde mich so
+                        bald wie möglich bei dir.
+                    </p>
+</div>
+
 <div class="contact-actions">
 <button class="btn-full" data-contact-close="" type="button">
                         Schließen

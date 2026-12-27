@@ -115,6 +115,9 @@
 
     <section class="container prose hero">
         <h1>Portfolio</h1>
+        <p>Na vybraných projektech ukazuji, jak zjednodušuji pracovní postupy, zlepšuji stávající produkty a navrhuji weby na míru.
+        Uděláte si představu, jak pracuji a s čím vám můžu pomoct.</p>
+        <p>Některé detaily v ukázkách jsou záměrně rozostřené kvůli ochraně know-how.</p>
     </section>
     <!-- Tile Accordion Fleet Audit Platform -->
     <section class="expansive-tile" id="fleet-audit">
@@ -992,7 +995,7 @@
             </div>
 
             <div class="landing-footer-signature">
-                <p lang="en">Thank you for your time</p>
+                <p lang="cs">Díky za váš čas</p>
                 <img src="../../Pictures/icon_heart.png" alt="" width="48" height="48">
                 <p>© winter-ux.eu</p>
             </div>
@@ -1003,11 +1006,11 @@
      CONTACT MODAL
      ==================================== -->
 
-    <dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+    <dialog class="contact-modal contact-modal--scroll-body" id="contactModal" aria-labelledby="contactModalTitle">
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
-                <h2 id="contactModalTitle">Pojďme si promluvit</h2>
+                <h2 id="contactModalTitle">Proberme váš projekt</h2>
 
                 <button class="contact-modal-close" type="button" data-contact-close aria-label="Zavřít kontaktní formulář">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1016,64 +1019,62 @@
                 </button>
             </header>
 
-            <hr class="contact-modal-divider">
-
             <form id="contact-form" action="../../send-contact.php" method="post">
+                <div class="contact-modal-scroll">
+                    <p class="contact-modal-intro">
+                        Máš v hlavě projekt nebo otázku? Napiš mi a já se ti do dvou pracovních dnů ozvu.
+                    </p>
 
+                    <p class="contact-form-hint">
+                        Všechna pole jsou povinná.
+                    </p>
 
-                <p class="contact-modal-intro">
-                    Máš v hlavě projekt nebo otázku? Napiš mi a já se ti ozvu.
-                </p>
+                    <div class="contact-form-grid">
 
-                <p class="contact-form-hint">
-                    Všechna pole jsou povinná.
-                </p>
+                        <div class="contact-field">
+                            <label for="contactName">
+                                Jak tě mám oslovovat?
+                            </label>
 
-                <div class="contact-form-grid">
+                            <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                                aria-describedby="contactNameHint" required autofocus>
 
-                    <div class="contact-field">
-                        <label for="contactName">
-                            Jak tě mám oslovovat?
-                        </label>
+                            <span class="contact-field-hint" id="contactNameHint">
+                                Díky tvému jménu tě mohu v odpovědi oslovit osobně.
+                            </span>
 
-                        <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                            aria-describedby="contactNameHint" required autofocus>
+                        </div>
 
-                        <span class="contact-field-hint" id="contactNameHint">
-                            Díky tvému jménu tě mohu v odpovědi oslovit osobně.
-                        </span>
+                        <div class="contact-field">
+                            <label for="contactEmail">
+                                Tvůj e-mail
+                            </label>
+
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                            <span class="contact-field-hint" id="contactEmailHint">
+                                Na tuto adresu ti pošlu potvrzení a odpověď.
+                            </span>
+                        </div>
+
+                        <div class="contact-field contact-field-wide">
+                            <label for="contactMessage">
+                                Tvoje zpráva
+                            </label>
+
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                        </div>
 
                     </div>
 
-                    <div class="contact-field">
-                        <label for="contactEmail">
-                            Tvůj e-mail
-                        </label>
+                    <p class="contact-privacy">Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu a případné navazující komunikaci. Tyto údaje uchovávám 12 měsíců od vyřízení dotazu.</p>
 
-                        <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                            aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                    <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
 
-                        <span class="contact-field-hint" id="contactEmailHint">
-                            Na tuto adresu ti pošlu potvrzení a odpověď.
-                        </span>
-                    </div>
-
-                    <div class="contact-field contact-field-wide">
-                        <label for="contactMessage">
-                            Tvoje zpráva
-                        </label>
-
-                        <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
-                    </div>
-
+                    <!-- Chybu zobrazíme, pokud odeslání selže. -->
+                    <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
                 </div>
-
-                <p>Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu a případné navazující komunikaci. Tyto údaje uchovávám 12 měsíců od vyřízení dotazu.</p>
-
-                <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
-
-                <!-- Chybu zobrazíme, pokud odeslání selže. -->
-                <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
 
                 <div class="contact-actions">
                     <button class="btn-text btn-danger" type="button" data-contact-close>
@@ -1093,11 +1094,13 @@
 
             <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
             <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
-                <h3>Děkuji za zprávu!</h3>
+                <div class="contact-modal-scroll">
+                    <h3>Děkuji za zprávu!</h3>
 
-                <p>
-                    Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
-                </p>
+                    <p>
+                        Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
+                    </p>
+                </div>
 
                 <div class="contact-actions">
                     <button class="btn-full" type="button" data-contact-close>

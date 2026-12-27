@@ -61,7 +61,7 @@
         </nav>
     </header>
 
-    <main id="uvod">
+    <main id="uvod" class="page-content">
         <section class="landing-hero container" aria-labelledby="landing-title">
             <h1 id="landing-title">
                 <span>Složité procesy</span>
@@ -71,7 +71,10 @@
             <figure class="landing-portrait">
                 <img src="../Pictures/martin-winter-hero.png" alt="Martin Winter Profile Image" width="362"
                     height="362">
-                <figcaption>Martin Winter</figcaption>
+                <figcaption class="portrait-caption">
+                    <span>Martin Winter</span>
+                    <span>Praha &amp; Berlín</span>
+                </figcaption>
             </figure>
 
             <div class="landing-hero-action">
@@ -114,21 +117,18 @@
                 </article>
 
                 <article class="landing-service">
-                    <h3>Individuální webdesign</h3>
+                    <h3>Weby na míru</h3>
 
                     <div class="landing-service-content">
-                        <p class="eyebrow">Návrh a realizace webů na míru</p>
+                        <p class="eyebrow">Od vašeho obsahu po hotový web</p>
 
                         <div class="landing-service-description">
-                            <p>Navrhuji a realizuji weby, které návštěvníkům rychle ukážou, co nabízíte a jak vás mohou
-                                oslovit.
-                                Společně ujasníme, co má web splnit, a podle toho zvolíme jeho rozsah. Pokud už web
-                                máte,
-                                navážeme na to, co funguje.</p>
+                            <p>Nejdřív si ujasníme, co mají lidé na vašem webu najít a jaký krok mají udělat dál.
+                                Podle toho uspořádám stránky a dám vašim textům a fotkám prostor, který potřebují.</p>
                             <ul>
-                                <li>Struktura stránek a uspořádání obsahu podle potřeb návštěvníků</li>
-                                <li>Vizuální návrh v návaznosti na vaši značku</li>
-                                <li>Realizace webu pro počítač i mobil v domluveném rozsahu</li>
+                                <li>Návrh designu webu pro počítač i mobil si prohlédnete ve Figmě.</li>
+                                <li>Jakmile ho schválíte, web nakóduji.</li>
+                                <li>Hotový web je váš. Zdrojový kód dostanete při předání a můžete ho dát kterémukoli vývojáři.</li>
                             </ul>
                         </div>
                     </div>
@@ -136,6 +136,29 @@
                     <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
                         aria-haspopup="dialog">
                         Probrat váš web
+                    </button>
+                </article>
+
+                <article class="landing-service">
+                    <h3>UX analýza</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Kde se lidé ztrácejí a co zlepšit jako první</p>
+
+                        <div class="landing-service-description">
+                            <p>Projdu váš web nebo aplikaci z pohledu uživatele. Zaměřím se na klíčové úkoly, třeba jak lidé
+                                najdou správnou službu, odešlou poptávku nebo dokončí práci v aplikaci.</p>
+                            <ul>
+                                <li>Rozbor klíčových kroků na webu nebo v aplikaci</li>
+                                <li>Přehled konkrétních míst, kde mohou lidé narazit</li>
+                                <li>Doporučení seřazená podle toho, co má smysl upravit jako první</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        Probrat UX analýzu
                     </button>
                 </article>
             </div>
@@ -374,7 +397,7 @@
             </div>
 
             <div class="landing-footer-signature">
-                <p lang="en">Thank you for your time</p>
+                <p lang="en">Díky za váš čas</p>
                 <img src="../Pictures/icon_heart.png" alt="" width="48" height="48">
                 <p>© winter-ux.eu</p>
             </div>
@@ -387,11 +410,11 @@
      CONTACT MODAL
      ==================================== -->
 
-    <dialog class="contact-modal" id="contactModal" aria-labelledby="contactModalTitle">
+    <dialog class="contact-modal contact-modal--scroll-body" id="contactModal" aria-labelledby="contactModalTitle">
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
-                <h2 id="contactModalTitle">Pojďme si promluvit</h2>
+                <h2 id="contactModalTitle">Proberme váš projekt</h2>
 
                 <button class="contact-modal-close" type="button" data-contact-close
                     aria-label="Zavřít kontaktní formulář">
@@ -401,65 +424,63 @@
                 </button>
             </header>
 
-            <hr class="contact-modal-divider">
-
             <form id="contact-form" action="../send-contact.php" method="post">
+                <div class="contact-modal-scroll">
+                    <p class="contact-modal-intro">
+                        Máš v hlavě projekt nebo otázku? Napiš mi a já se ti do dvou pracovních dnů ozvu.
+                    </p>
 
+                    <p class="contact-form-hint">
+                        Všechna pole jsou povinná.
+                    </p>
 
-                <p class="contact-modal-intro">
-                    Máš v hlavě projekt nebo otázku? Napiš mi a já se ti ozvu.
-                </p>
+                    <div class="contact-form-grid">
 
-                <p class="contact-form-hint">
-                    Všechna pole jsou povinná.
-                </p>
+                        <div class="contact-field">
+                            <label for="contactName">
+                                Jak tě mám oslovovat?
+                            </label>
 
-                <div class="contact-form-grid">
+                            <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                                aria-describedby="contactNameHint" required autofocus>
 
-                    <div class="contact-field">
-                        <label for="contactName">
-                            Jak tě mám oslovovat?
-                        </label>
+                            <span class="contact-field-hint" id="contactNameHint">
+                                Díky tvému jménu tě mohu v odpovědi oslovit osobně.
+                            </span>
 
-                        <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                            aria-describedby="contactNameHint" required autofocus>
+                        </div>
 
-                        <span class="contact-field-hint" id="contactNameHint">
-                            Díky tvému jménu tě mohu v odpovědi oslovit osobně.
-                        </span>
+                        <div class="contact-field">
+                            <label for="contactEmail">
+                                Tvůj e-mail
+                            </label>
+
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+
+                            <span class="contact-field-hint" id="contactEmailHint">
+                                Na tuto adresu ti pošlu potvrzení a odpověď.
+                            </span>
+                        </div>
+
+                        <div class="contact-field contact-field-wide">
+                            <label for="contactMessage">
+                                Tvoje zpráva
+                            </label>
+
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                        </div>
 
                     </div>
 
-                    <div class="contact-field">
-                        <label for="contactEmail">
-                            Tvůj e-mail
-                        </label>
+                    <p class="contact-privacy">Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu a případné navazující
+                        komunikaci. Tyto údaje uchovávám 12 měsíců od vyřízení dotazu.</p>
 
-                        <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                            aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                    <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
 
-                        <span class="contact-field-hint" id="contactEmailHint">
-                            Na tuto adresu ti pošlu potvrzení a odpověď.
-                        </span>
-                    </div>
-
-                    <div class="contact-field contact-field-wide">
-                        <label for="contactMessage">
-                            Tvoje zpráva
-                        </label>
-
-                        <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
-                    </div>
-
+                    <!-- Chybu zobrazíme, pokud odeslání selže. -->
+                    <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
                 </div>
-
-                <p>Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu a případné navazující
-                    komunikaci. Tyto údaje uchovávám 12 měsíců od vyřízení dotazu.</p>
-
-                <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
-
-                <!-- Chybu zobrazíme, pokud odeslání selže. -->
-                <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
 
                 <div class="contact-actions">
                     <button class="btn-text btn-danger" type="button" data-contact-close>
@@ -479,11 +500,13 @@
 
             <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
             <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
-                <h3>Děkuji za zprávu!</h3>
+                <div class="contact-modal-scroll">
+                    <h3>Děkuji za zprávu!</h3>
 
-                <p>
-                    Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
-                </p>
+                    <p>
+                        Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
+                    </p>
+                </div>
 
                 <div class="contact-actions">
                     <button class="btn-full" type="button" data-contact-close>

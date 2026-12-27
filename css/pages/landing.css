@@ -12,7 +12,7 @@
         ".      portrait";
     align-items: center;
     column-gap: clamp(var(--space-32), 5vw, var(--space-64));
-    padding-block: var(--space-section);
+    padding-block-start: var(--space-section);
 }
 
 .landing-hero-action,
@@ -92,16 +92,17 @@
 .landing-services {
     display: grid;
     gap: var(--space-after-h2);
-    padding-block-end: var(--space-section);
 }
 
 .landing-services-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-card-gap);
 }
 
 .landing-service {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -109,7 +110,17 @@
     padding: var(--space-card-padding);
     border: 1px solid var(--color-border-subtle);
     border-radius: 0.75rem;
-    background: var(--color-surface);
+}
+
+.landing-service::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+    pointer-events: none;
 }
 
 .landing-services>h2,
@@ -152,7 +163,6 @@
     display: grid;
     justify-items: start;
     gap: var(--space-section-lg);
-    padding-block-end: var(--space-section);
 }
 
 /* ===== Design v praxi ===== */
@@ -160,7 +170,6 @@
 .landing-projects {
     display: grid;
     gap: var(--space-after-h2);
-    padding-block-end: var(--space-section);
 }
 
 .landing-projects-header {
@@ -219,7 +228,6 @@
     max-width: 59.0625rem;
     display: grid;
     gap: var(--space-after-h2);
-    padding-block-end: var(--space-section);
 }
 
 .landing-testimonials>h2 {
@@ -259,7 +267,6 @@
     max-width: 59.0625rem;
     display: grid;
     gap: var(--space-after-h2);
-    padding-block-end: var(--space-section);
 }
 
 .landing-options>h2 {
@@ -275,7 +282,6 @@
 
 .landing-contact {
     max-width: 59.0625rem;
-    padding-block-end: var(--space-section);
 }
 
 .landing-contact-panel {
@@ -301,15 +307,13 @@
     max-width: 90rem;
 }
 
-/* Výplň služeb a projektových karet podle Figmy */
-.landing-services,
+/* Výplň projektových karet podle Figmy */
 .landing-projects {
     --landing-card-gradient: linear-gradient(180deg,
             rgb(202 195 211 / 20%),
             rgb(197 216 216 / 20%));
 }
 
-.landing-service,
 .landing-project-card {
     background: var(--landing-card-gradient);
 }
@@ -321,8 +325,8 @@
 .landing-project-card {
     align-items: stretch;
     gap: var(--space-section-md);
-    padding: var(--space-16);
-    padding-inline-start: var(--space-32);
+    padding: var(--space-24);
+    padding-block-end: var(--space-16);
     border-radius: 0.75rem;
 }
 
@@ -395,7 +399,6 @@
 .landing-process {
     display: grid;
     gap: var(--space-after-h2);
-    padding-block-end: var(--space-section);
 }
 
 .landing-process>h2 {
@@ -418,7 +421,6 @@
     padding: var(--space-24);
     border: 1px solid var(--color-border-subtle);
     border-radius: 0.75rem;
-    background: var(--color-surface);
 }
 
 .landing-process-step :is(h3, p) {
@@ -455,4 +457,10 @@
     .landing-process-step {
         padding: var(--space-16);
     }
+}
+
+.portrait-caption {
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
 }

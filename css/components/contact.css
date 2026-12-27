@@ -300,3 +300,56 @@
     overflow-wrap: anywhere;
     text-align: center;
 }
+
+.contact-modal--scroll-body {
+    --contact-padding-inline: var(--space-32);
+    overflow: hidden;
+}
+
+.contact-modal--scroll-body .contact-modal-content {
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100vh - 34px);
+    max-block-size: calc(100dvh - 34px);
+    padding: 0;
+}
+
+.contact-modal--scroll-body .contact-modal-header {
+    flex-shrink: 0;
+    margin: 0;
+    padding: var(--space-16) var(--contact-padding-inline);
+    border-block-end: 1px solid var(--color-border-subtle);
+}
+
+.contact-modal--scroll-body :is(#contact-form, #contactSuccess) {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+}
+
+.contact-modal-scroll {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color-scheme: dark;
+    padding: var(--space-16) var(--contact-padding-inline);
+}
+
+.contact-modal--scroll-body .contact-actions {
+    flex-shrink: 0;
+    margin: 0;
+    padding: var(--space-16) var(--contact-padding-inline);
+    border-block-start: 1px solid var(--color-border-subtle);
+}
+
+.contact-privacy {
+    margin: var(--space-24) 0 0;
+    font-size: var(--font-size-caption);
+    line-height: var(--font-line-height-caption);
+}
+
+@media (max-width: 600px) {
+    .contact-modal--scroll-body {
+        --contact-padding-inline: var(--space-20);
+    }
+}
