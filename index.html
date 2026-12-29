@@ -75,14 +75,22 @@
                     <img class="navbar-logo-image" src="Pictures/logo_wux.png" alt="">
                 </a>
                 <div class="navbar-links" id="primary-navigation">
-                    <a class="btn-text" href="#services">Services</a>
+                    <a class="btn-text" href="#top" aria-current="page">Home</a>
+                    <details class="nav-services">
+                        <summary class="btn-text">Services</summary>
+                        <ul class="nav-services-options">
+                            <li><a class="btn-text" href="#product-design">Product design</a></li>
+                            <li><a class="btn-text" href="./websites/">Custom websites</a></li>
+                            <li><a class="btn-text" href="#ux-analysis">UX analysis</a></li>
+                        </ul>
+                    </details>
                     <a class="btn-text" href="./portfolio/">Portfolio</a>
-                    <a class="btn-text" href="./about/">About Me</a>
+                    <a class="btn-text" href="./about/">About me</a>
                     <details class="nav-language">
                         <summary class="btn-text" aria-label="Language: English">EN</summary>
                         <ul class="nav-language-options">
                             <li><a class="btn-text" href="./cs/" lang="cs" hreflang="cs" aria-label="Čeština">CZ</a></li>
-                            <li><a class="btn-text" href="./de/neu/" lang="de" hreflang="de" aria-label="Deutsch">DE</a></li>
+                            <li><a class="btn-text" href="./de/" lang="de" hreflang="de" aria-label="Deutsch">DE</a></li>
                             <li><span class="btn-text nav-language-current" aria-current="true" aria-label="English">EN</span></li>
                         </ul>
                     </details>
@@ -342,58 +350,46 @@
         </section>
 
         <section id="how-i-work" class="landing-process container" aria-labelledby="process-title">
-            <h2 id="process-title">How I work</h2>
+            <h2 id="process-title">How we work together</h2>
 
             <ol class="landing-process-grid" role="list">
                 <li class="landing-process-step">
-                    <h3 class="eyebrow">1. Agree on what you need</h3>
-                    <p>We discuss what the project should achieve, who will use the product or website and what
-                        scope makes sense.
-                    </p>
+                    <h3 class="eyebrow">1. We clarify what you need</h3>
+                    <p>We discuss what the project should achieve, who will use the product or website,
+                        and what scope makes sense.</p>
                 </li>
 
                 <li class="landing-process-step">
-                    <h3 class="eyebrow">2. Review what’s in place</h3>
+                    <h3 class="eyebrow">2. I review what you already have</h3>
                     <p>If you already have a product or website, we review it together to decide what to build
                         on and where a change would help most.</p>
                 </li>
 
                 <li class="landing-process-step">
-                    <h3 class="eyebrow">3. Review the design together</h3>
+                    <h3 class="eyebrow">3. We review the design together</h3>
                     <p>Depending on the project, I create a sketch, a visual design or a clickable prototype.
                         We walk through real scenarios together, and I refine the design based on your feedback.</p>
                 </li>
 
                 <li class="landing-process-step">
-                    <h3 class="eyebrow">4. Prepare for handoff or build</h3>
-                    <p>For a product, I hand the designs over to developers and can help check the
-                        implementation. For a website, I can also build what we’ve agreed on.</p>
+                    <h3 class="eyebrow">4. I hand the design over to your developers</h3>
+                    <p>If your team is building the project, I hand over the approved design and the materials
+                        they need. If we agree, I can also answer questions during development and review the result.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">5. I build and deliver the finished product</h3>
+                    <p>If we agree that I’ll also handle development, I build the website or digital product
+                        to the agreed scope and approved design. I check that it works and hand it over ready
+                        to launch, or we launch it together.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">6. I help maintain and improve it</h3>
+                    <p>If we continue working together after launch, I can update content, fix technical issues
+                        or help your team design new features and test changes with users.</p>
                 </li>
             </ol>
-        </section>
-
-        <section class="landing-options container" aria-labelledby="options-title">
-            <h2 id="options-title">Ways to work together</h2>
-
-            <div class="landing-options-list">
-                <article class="prose">
-                    <h3 class="header-text">One-off consultation</h3>
-                    <p>A good fit if you have a specific question about a website or product. We review what
-                        you need, look at the options and decide what to tackle first.</p>
-                </article>
-
-                <article class="prose">
-                    <h3 class="header-text">Project collaboration</h3>
-                    <p>I can help design a new feature, improve a complex workflow or build a custom website.
-                        We agree on the scope and deliverables at the start.</p>
-                </article>
-
-                <article class="prose">
-                    <h3 class="header-text">Ongoing collaboration</h3>
-                    <p>As your product evolves, I can support your team’s priorities, from designing new
-                        features to improving existing ones and testing changes with users.</p>
-                </article>
-            </div>
         </section>
 
         <section id="contact" class="landing-contact container" aria-labelledby="contact-title">
@@ -401,10 +397,10 @@
                 <div class="prose">
                     <h2 id="contact-title">Let’s discuss your project</h2>
                     <p>
-                        Tell me a little about what you’d like to build or improve, where you are now and what
-                        you need help with. I’ll read your message and get back to you to discuss how I can
-                        help.
+                        Tell me in a few sentences what you’d like to build or improve.
+                        A brief note about where things stand and what you need help with is enough.
                     </p>
+                    <p>I’ll look it over and get back to you within two working days to discuss how I can help.</p>
                 </div>
 
                 <button class="btn-full landing-contact-button" type="button" data-contact-open
@@ -440,7 +436,7 @@
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
-                <h2 id="contactModalTitle">Let’s talk</h2>
+                <h2 id="contactModalTitle">Let’s talk about your project</h2>
 
                 <button class="contact-modal-close" type="button" data-contact-close aria-label="Close contact form">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -452,8 +448,10 @@
             <form id="contact-form" action="send-contact.php" method="post">
                 <div class="contact-modal-scroll">
                     <p class="contact-modal-intro">
-                        Have a project in mind or a question? Send me a message and I’ll get back to you within two working days.
+                        Have a general question? Send me a message and I’ll get back to you within two working days.
                     </p>
+                    <p class="contact-modal-intro">Looking for a custom website?
+                        <a class="contact-dialog-link" data-contact-web-inquiry href="./websites/?inquiry=website">Open the website enquiry form</a>.</p>
 
                     <p class="contact-form-hint">
                         All fields are required.

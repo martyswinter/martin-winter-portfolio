@@ -347,8 +347,7 @@
 /* Široké sekce landing page */
 .landing-hero,
 .landing-services,
-.landing-projects,
-.landing-process {
+.landing-projects {
     max-width: 90rem;
 }
 
@@ -443,6 +442,7 @@
 
 .landing-process {
     display: grid;
+    max-width: 59.0625rem;
     gap: var(--space-after-h2);
 }
 
@@ -452,19 +452,11 @@
 
 .landing-process-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-16);
     list-style: none;
     margin: 0;
     padding: 0;
-}
-
-#jak-spoluprace-probiha {
-    max-width: 59.0625rem;
-}
-
-#jak-spoluprace-probiha .landing-process-grid {
-    grid-template-columns: minmax(0, 1fr);
 }
 
 .landing-process-step {
@@ -504,17 +496,7 @@
     color: #ffcaec;
 }
 
-@media (max-width: 1024px) {
-    .landing-process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (max-width: 600px) {
-    .landing-process-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .landing-process-step {
         padding: var(--space-16);
     }

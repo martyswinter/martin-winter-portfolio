@@ -16,18 +16,26 @@
     <header class="landing-header">
         <nav class="navbar landing-nav" aria-label="Main navigation">
             <div class="navbar-left">
-                <a class="landing-brand" href="../" aria-label="Winter UX – home">
+                <a class="landing-brand" href="../#top" aria-label="Winter UX – home">
                     <img class="navbar-logo-image" src="../Pictures/logo_wux.png" alt="">
                 </a>
                 <div class="navbar-links" id="primary-navigation">
-                    <a class="btn-text" href="../#services">Services</a>
+                    <a class="btn-text" href="../">Home</a>
+                    <details class="nav-services">
+                        <summary class="btn-text">Services</summary>
+                        <ul class="nav-services-options">
+                            <li><a class="btn-text" href="../#product-design">Product design</a></li>
+                            <li><a class="btn-text" href="../websites/">Custom websites</a></li>
+                            <li><a class="btn-text" href="../#ux-analysis">UX analysis</a></li>
+                        </ul>
+                    </details>
                     <a class="btn-text" href="../portfolio/">Portfolio</a>
-                    <a class="btn-text" href="./" aria-current="page">About Me</a>
+                    <a class="btn-text" href="./" aria-current="page">About me</a>
                     <details class="nav-language">
                         <summary class="btn-text" aria-label="Language: English">EN</summary>
                         <ul class="nav-language-options">
                             <li><a class="btn-text" href="../cs/o-mne/" lang="cs" hreflang="cs" aria-label="Čeština">CZ</a></li>
-                            <li><a class="btn-text" href="../de/neu/ueber-mich/" lang="de" hreflang="de" aria-label="Deutsch">DE</a></li>
+                            <li><a class="btn-text" href="../de/ueber-mich/" lang="de" hreflang="de" aria-label="Deutsch">DE</a></li>
                             <li><span class="btn-text nav-language-current" aria-current="true" aria-label="English">EN</span></li>
                         </ul>
                     </details>
@@ -156,7 +164,7 @@
         <div class="contact-modal-content">
 
             <header class="contact-modal-header">
-                <h2 id="contactModalTitle">Let’s talk</h2>
+                <h2 id="contactModalTitle">Let’s talk about your project</h2>
 
                 <button class="contact-modal-close" type="button" data-contact-close aria-label="Close contact form">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -168,8 +176,10 @@
             <form id="contact-form" action="../send-contact.php" method="post">
                 <div class="contact-modal-scroll">
                     <p class="contact-modal-intro">
-                        Have a project in mind or a question? Send me a message and I’ll get back to you within two working days.
+                        Have a general question? Send me a message and I’ll get back to you within two working days.
                     </p>
+                    <p class="contact-modal-intro">Looking for a custom website?
+                        <a class="contact-dialog-link" data-contact-web-inquiry href="../websites/?inquiry=website">Open the website enquiry form</a>.</p>
 
                     <p class="contact-form-hint">
                         All fields are required.
