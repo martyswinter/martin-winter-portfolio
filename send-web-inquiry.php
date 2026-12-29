@@ -10,9 +10,68 @@ function inquiryResponse($status, $data)
     exit;
 }
 
+function inquiryCopy($text)
+{
+    if (($_POST['language'] ?? '') !== 'en') {
+        return $text;
+    }
+
+    static $translations = [
+        'Poptávku je potřeba odeslat z formuláře.' => 'Please send your enquiry using the form.',
+        'Chybí některé povinné údaje.' => 'Some required information is missing.',
+        'E-mail pro odpověď nemá platný formát.' => 'Enter a valid email address for replies.',
+        'Adresa stávajícího webu musí začínat http:// nebo https://.' => 'The existing website address must start with http:// or https://.',
+        'Některá odpověď má neplatnou hodnotu nebo je příliš dlouhá.' => 'One of the answers is invalid or too long.',
+        'Ověření proti spamu se nepodařilo. Zkuste odeslání znovu.' => 'Spam verification failed. Please try again.',
+        'Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.' => 'Your enquiry couldn’t be sent. Please try again.',
+        'Jméno nebo název firmy' => 'Name or company name',
+        'Typ projektu' => 'Project type',
+        'Adresa stávajícího webu' => 'Current website address',
+        'Co má web přinést a co na něm mají návštěvníci udělat?' => 'What should the website achieve, and what should visitors be able to do?',
+        'E-mail pro odpověď' => 'Email address for replies',
+        'Jaký rozsah připadá v úvahu?' => 'How many pages do you have in mind?',
+        'Co by měl web umět?' => 'What should the website do?',
+        'Jaké další funkce má web mít?' => 'What other features do you need?',
+        'Jaké další služby připadají v úvahu?' => 'Which additional services might you need?',
+        'V jakém stavu jsou texty a fotky?' => 'How much of the copy and photography is ready?',
+        'Termín' => 'Target date',
+        'Orientační rozpočet' => 'Estimated budget',
+        'Nový web' => 'A new website',
+        'Úpravu stávajícího webu' => 'Changes to an existing website',
+        'Zatím si nejsem jistý/á' => 'I’m not sure yet',
+        'Jedna stránka' => 'One page',
+        'Více stránek' => 'Multiple pages',
+        'Zatím nevím' => 'I’m not sure yet',
+        'Přijímat poptávky přes formulář' => 'Accept enquiries through a form',
+        'Umožnit mi upravovat obsah' => 'Let me edit the content',
+        'Přijímat rezervace' => 'Accept booking requests',
+        'Něco jiného' => 'Something else',
+        'Zajištění hostingu nebo domény' => 'Hosting or domain setup',
+        'Základní SEO' => 'Basic SEO',
+        'Nastavení Google Search Console' => 'Google Search Console setup',
+        'Nastavení Google Analytics' => 'Google Analytics setup',
+        'Příprava nebo úprava textů či grafiky' => 'Writing or editing copy or preparing graphics',
+        'Rešerše a analýza konkurence' => 'Research and competitor analysis',
+        'Zapracování povinných informací' => 'Adding required website information',
+        'Propojení s dalšími službami nebo automatizace' => 'Integrations or automation',
+        'Průběžná správa a údržba webu' => 'Ongoing website management and maintenance',
+        'Hotové' => 'Everything is ready',
+        'Částečně připravené' => 'Some of it is ready',
+        'Potřebuji s nimi pomoct' => 'I need help with it',
+        'Potvrzení poptávky webu na míru' => 'Confirmation of your website enquiry',
+        'Děkuji za poptávku webu na míru. Ozvu se do dvou pracovních dnů, abychom probrali rozsah projektu a další postup.' => 'Thank you for your enquiry about a custom website. I’ll get back to you within two working days to discuss the scope and next steps.',
+        'Pokud je potřeba něco doplnit, stačí odpovědět na tento e-mail.' => 'If you’d like to add anything, just reply to this email.',
+        'Dobrý den,' => 'Hello,',
+        'Přehled vyplněných odpovědí' => 'A copy of your answers',
+        'S pozdravem' => 'Kind regards',
+    ];
+
+    return $translations[$text] ?? $text;
+}
+
 function inquiryError($status, $message)
 {
-    inquiryResponse($status, ['success' => false, 'message' => $message]);
+    inquiryResponse($status, ['success' => false, 'message' => inquiryCopy($message)]);
 }
 
 function inquiryText($key, $maxLength, $multiline = false)
@@ -36,7 +95,7 @@ function inquiryChoice($key, $options)
     if ($value !== '' && !array_key_exists($value, $options)) {
         throw new InvalidArgumentException();
     }
-    return $options[$value] ?? '';
+    return inquiryCopy($options[$value] ?? '');
 }
 
 function inquiryChoices($key, $options)
@@ -51,7 +110,7 @@ function inquiryChoices($key, $options)
         if (!is_string($value) || !array_key_exists($value, $options)) {
             throw new InvalidArgumentException();
         }
-        $labels[$value] = $options[$value];
+        $labels[$value] = inquiryCopy($options[$value]);
     }
     return implode(', ', $labels);
 }
@@ -142,6 +201,7 @@ foreach ($answers as $label => $answer) {
         continue;
     }
 
+    $label = inquiryCopy($label);
     $textSummary[] = "{$label}\n{$answer}";
     $htmlSummary[] = '<p><strong>' . inquiryHtml($label) . '</strong><br>' . inquiryHtml($answer) . '</p>';
 }
@@ -171,7 +231,7 @@ try {
     $confirmation = createContactMailer($smtpHost, $smtpPort, $smtpUsername, $smtpPassword);
     $confirmation->addAddress($email, $name);
     $confirmation->addReplyTo($recipientEmail, 'Martin Winter');
-    $confirmation->Subject = 'Potvrzení poptávky webu na míru';
+    $confirmation->Subject = inquiryCopy('Potvrzení poptávky webu na míru');
     $confirmation->isHTML(true);
     $confirmation->addEmbeddedImage(__DIR__ . '/logo_wux_signature.png', 'winter-ux-logo', 'logo_wux_signature.png');
     $signature = file_get_contents(__DIR__ . '/web-inquiry-signature.html');
@@ -179,16 +239,20 @@ try {
         throw new RuntimeException('Web inquiry signature unavailable.');
     }
 
-    $intro = 'Děkuji za poptávku webu na míru. Ozvu se do dvou pracovních dnů, abychom probrali rozsah projektu a další postup.';
-    $reply = 'Pokud je potřeba něco doplnit, stačí odpovědět na tento e-mail.';
-    $confirmation->Body = '<!doctype html><html lang="cs"><head><meta charset="utf-8"></head>'
+    $intro = inquiryCopy('Děkuji za poptávku webu na míru. Ozvu se do dvou pracovních dnů, abychom probrali rozsah projektu a další postup.');
+    $reply = inquiryCopy('Pokud je potřeba něco doplnit, stačí odpovědět na tento e-mail.');
+    $greeting = inquiryCopy('Dobrý den,');
+    $heading = inquiryCopy('Přehled vyplněných odpovědí');
+    $regards = inquiryCopy('S pozdravem');
+    $language = ($_POST['language'] ?? '') === 'en' ? 'en' : 'cs';
+    $confirmation->Body = '<!doctype html><html lang="' . $language . '"><head><meta charset="utf-8"></head>'
         . '<body style="font-family:Arial,sans-serif;color:#212121">'
-        . '<p>Dobrý den,</p><p>' . inquiryHtml($intro) . '</p>'
-        . '<h2 style="font-size:20px">Přehled vyplněných odpovědí</h2>'
+        . '<p>' . inquiryHtml($greeting) . '</p><p>' . inquiryHtml($intro) . '</p>'
+        . '<h2 style="font-size:20px">' . inquiryHtml($heading) . '</h2>'
         . implode('', $htmlSummary)
-        . '<p>' . inquiryHtml($reply) . '</p><p>S pozdravem</p>' . $signature . '</body></html>';
-    $confirmation->AltBody = "Dobrý den,\n\n{$intro}\n\nPřehled vyplněných odpovědí\n\n{$summary}\n\n{$reply}"
-        . "\n\nS pozdravem\nMartin Winter\nwinter-ux.eu";
+        . '<p>' . inquiryHtml($reply) . '</p><p>' . inquiryHtml($regards) . '</p>' . $signature . '</body></html>';
+    $confirmation->AltBody = "{$greeting}\n\n{$intro}\n\n{$heading}\n\n{$summary}\n\n{$reply}"
+        . "\n\n{$regards}\nMartin Winter\nwinter-ux.eu";
     $confirmation->send();
     $confirmationSent = true;
 } catch (Throwable $error) {

@@ -1173,7 +1173,10 @@ if (contactModal && openContactButtons.length) {
     const allOpen = () => steps.every(step => step.open);
 
     function updateButtonLabel() {
-        button.textContent = allOpen() ? "Zavřít všechny kroky" : "Otevřít všechny kroky";
+        const english = document.documentElement.lang === "en";
+        const openLabel = english ? "Open all steps" : "Otevřít všechny kroky";
+        const closeLabel = english ? "Close all steps" : "Zavřít všechny kroky";
+        button.textContent = allOpen() ? closeLabel : openLabel;
     }
 
     button.addEventListener("click", () => {
@@ -1196,6 +1199,9 @@ if (contactModal && openContactButtons.length) {
 (() => {
     const dialog = document.getElementById("webInquiry");
     if (!dialog) return;
+
+    const english = document.documentElement.lang === "en";
+    const copy = (cs, en) => english ? en : cs;
 
     const form = dialog.querySelector(".web-inquiry-form");
     const status = dialog.querySelector(".web-inquiry-status");
@@ -1230,9 +1236,9 @@ if (contactModal && openContactButtons.length) {
     }
 
     const requiredFields = new Map([
-        [name, "Chybí jméno nebo název firmy."],
-        [goal, "Chybí popis toho, co má web splnit."],
-        [email, "Chybí e-mail pro odpověď."]
+        [name, copy("Chybí jméno nebo název firmy.", "Enter a name or company name.")],
+        [goal, copy("Chybí popis toho, co má web splnit.", "Describe what the website needs to achieve.")],
+        [email, copy("Chybí e-mail pro odpověď.", "Enter an email address for replies.")]
     ]);
 
     function showFieldError(control, message = "") {
@@ -1247,9 +1253,9 @@ if (contactModal && openContactButtons.length) {
         if (!field.value.trim()) {
             showFieldError(field, missingMessage);
         } else if (field === email && !field.validity.valid) {
-            showFieldError(field, "Je potřeba zadat platnou e-mailovou adresu.");
+            showFieldError(field, copy("Je potřeba zadat platnou e-mailovou adresu.", "Enter a valid email address."));
         } else {
-            showFieldError(field, field.validity.tooLong ? "Text je příliš dlouhý." : "");
+            showFieldError(field, field.validity.tooLong ? copy("Text je příliš dlouhý.", "This text is too long.") : "");
         }
     }
 
@@ -1262,7 +1268,7 @@ if (contactModal && openContactButtons.length) {
 
     projectGroup.addEventListener("focusout", event => {
         if (!projectGroup.contains(event.relatedTarget) && !projectGroup.querySelector("input:checked")) {
-            showFieldError(projectGroup, "Chybí výběr typu projektu.");
+            showFieldError(projectGroup, copy("Chybí výběr typu projektu.", "Choose a project type."));
         }
     });
 
@@ -1295,7 +1301,8 @@ if (contactModal && openContactButtons.length) {
         contactModal.close();
     });
 
-    if (new URLSearchParams(window.location.search).get("poptavka") === "web") {
+    const query = new URLSearchParams(window.location.search);
+    if (english ? query.get("inquiry") === "website" : query.get("poptavka") === "web") {
         openInquiry(inquiryButtons[0]);
     }
 
@@ -1359,7 +1366,7 @@ if (contactModal && openContactButtons.length) {
         updateSubmitState();
         submitButton.classList.add("is-loading");
         form.setAttribute("aria-busy", "true");
-        submitLabel.textContent = "Odesílám…";
+        submitLabel.textContent = copy("Odesílám…", "Sending…");
         clearStatus();
 
         try {
@@ -1367,7 +1374,7 @@ if (contactModal && openContactButtons.length) {
             try {
                 payload.set("recaptcha_token", await getContactRecaptchaToken("web_inquiry"));
             } catch {
-                status.textContent = "Ověření proti spamu se nepodařilo načíst. Obnovte stránku a zkuste to znovu.";
+                status.textContent = copy("Ověření proti spamu se nepodařilo načíst. Obnovte stránku a zkuste to znovu.", "Spam verification couldn’t load. Reload the page and try again.");
                 return;
             }
 
@@ -1379,7 +1386,7 @@ if (contactModal && openContactButtons.length) {
             const result = await response.json();
 
             if (!response.ok || result.success !== true) {
-                status.textContent = result.message || "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.";
+                status.textContent = result.message || copy("Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.", "Your enquiry couldn’t be sent. Please try again.");
                 return;
             }
 
@@ -1388,15 +1395,15 @@ if (contactModal && openContactButtons.length) {
             showFieldError(projectGroup);
             updateFollowups();
             status.textContent = result.confirmationSent
-                ? "Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů."
-                : "Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.";
+                ? copy("Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. You’ll receive a copy of your answers by email. I’ll get back to you within two working days.")
+                : copy("Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. The confirmation email couldn’t be sent. I’ll get back to you within two working days.");
         } catch {
-            status.textContent = "Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.";
+            status.textContent = copy("Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.", "I couldn’t confirm delivery. If you don’t receive a confirmation, please get in touch through the contact form.");
         } finally {
             isSending = false;
             submitButton.classList.remove("is-loading");
             form.removeAttribute("aria-busy");
-            submitLabel.textContent = "Odeslat poptávku";
+            submitLabel.textContent = copy("Odeslat poptávku", "Send enquiry");
             updateSubmitState();
         }
     });
