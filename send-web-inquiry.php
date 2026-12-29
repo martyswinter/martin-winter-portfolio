@@ -10,10 +10,71 @@ function inquiryResponse($status, $data)
     exit;
 }
 
+function inquiryLanguage()
+{
+    $language = $_POST['language'] ?? '';
+    return in_array($language, ['en', 'de'], true) ? $language : 'cs';
+}
+
 function inquiryCopy($text)
 {
-    if (($_POST['language'] ?? '') !== 'en') {
+    $language = inquiryLanguage();
+    if ($language === 'cs') {
         return $text;
+    }
+
+    static $german = [
+        'Poptávku je potřeba odeslat z formuláře.' => 'Bitte senden Sie Ihre Anfrage über das Formular.',
+        'Chybí některé povinné údaje.' => 'Einige Pflichtangaben fehlen.',
+        'E-mail pro odpověď nemá platný formát.' => 'Bitte geben Sie eine gültige E-Mail-Adresse für die Antwort ein.',
+        'Adresa stávajícího webu musí začínat http:// nebo https://.' => 'Die Adresse der bestehenden Website muss mit http:// oder https:// beginnen.',
+        'Některá odpověď má neplatnou hodnotu nebo je příliš dlouhá.' => 'Eine Antwort ist ungültig oder zu lang.',
+        'Ověření proti spamu se nepodařilo. Zkuste odeslání znovu.' => 'Die Spamprüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.',
+        'Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.' => 'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
+        'Jméno nebo název firmy' => 'Name oder Unternehmen',
+        'Typ projektu' => 'Projektart',
+        'Adresa stávajícího webu' => 'Adresse der bestehenden Website',
+        'Co má web přinést a co na něm mají návštěvníci udělat?' => 'Was soll die Website für Sie erreichen und was sollen Besucher dort tun können?',
+        'E-mail pro odpověď' => 'E-Mail-Adresse für die Antwort',
+        'Jaký rozsah připadá v úvahu?' => 'Welchen Umfang stellen Sie sich vor?',
+        'Co by měl web umět?' => 'Was soll die Website können?',
+        'Jaké další funkce má web mít?' => 'Welche weiteren Funktionen soll die Website haben?',
+        'Jaké další služby připadají v úvahu?' => 'Welche zusätzlichen Leistungen kommen infrage?',
+        'V jakém stavu jsou texty a fotky?' => 'Wie weit sind Texte und Fotos?',
+        'Termín' => 'Wunschtermin',
+        'Orientační rozpočet' => 'Ungefähres Budget',
+        'Nový web' => 'Neue Website',
+        'Úpravu stávajícího webu' => 'Bestehende Website überarbeiten',
+        'Zatím si nejsem jistý/á' => 'Ich bin noch unsicher',
+        'Jedna stránka' => 'Eine Seite',
+        'Více stránek' => 'Mehrere Seiten',
+        'Zatím nevím' => 'Noch offen',
+        'Přijímat poptávky přes formulář' => 'Anfragen per Formular entgegennehmen',
+        'Umožnit mi upravovat obsah' => 'Inhalte selbst bearbeiten lassen',
+        'Přijímat rezervace' => 'Reservierungen entgegennehmen',
+        'Něco jiného' => 'Etwas anderes',
+        'Zajištění hostingu nebo domény' => 'Hosting oder Domain einrichten',
+        'Základní SEO' => 'Grundlegende SEO',
+        'Nastavení Google Search Console' => 'Google Search Console einrichten',
+        'Nastavení Google Analytics' => 'Google Analytics einrichten',
+        'Příprava nebo úprava textů či grafiky' => 'Texte oder Grafiken erstellen oder bearbeiten',
+        'Rešerše a analýza konkurence' => 'Recherche und Wettbewerbsanalyse',
+        'Zapracování povinných informací' => 'Pflichtinformationen einarbeiten',
+        'Propojení s dalšími službami nebo automatizace' => 'Weitere Dienste anbinden oder Abläufe automatisieren',
+        'Průběžná správa a údržba webu' => 'Laufende Betreuung und Pflege',
+        'Hotové' => 'Fertig',
+        'Částečně připravené' => 'Teilweise fertig',
+        'Potřebuji s nimi pomoct' => 'Ich brauche Unterstützung',
+        'Potvrzení poptávky webu na míru' => 'Bestätigung Ihrer Website-Anfrage',
+        'Děkuji za poptávku webu na míru. Ozvu se do dvou pracovních dnů, abychom probrali rozsah projektu a další postup.' => 'Vielen Dank für Ihre Anfrage. Ich melde mich innerhalb von zwei Werktagen, um den Projektumfang und die nächsten Schritte zu besprechen.',
+        'Pokud je potřeba něco doplnit, stačí odpovědět na tento e-mail.' => 'Wenn Sie noch etwas ergänzen möchten, antworten Sie einfach auf diese E-Mail.',
+        'Dobrý den,' => 'Guten Tag,',
+        'Přehled vyplněných odpovědí' => 'Ihre Antworten im Überblick',
+        'S pozdravem' => 'Viele Grüße',
+    ];
+
+    if ($language === 'de') {
+        return $german[$text] ?? $text;
     }
 
     static $translations = [
@@ -244,7 +305,7 @@ try {
     $greeting = inquiryCopy('Dobrý den,');
     $heading = inquiryCopy('Přehled vyplněných odpovědí');
     $regards = inquiryCopy('S pozdravem');
-    $language = ($_POST['language'] ?? '') === 'en' ? 'en' : 'cs';
+    $language = inquiryLanguage();
     $confirmation->Body = '<!doctype html><html lang="' . $language . '"><head><meta charset="utf-8"></head>'
         . '<body style="font-family:Arial,sans-serif;color:#212121">'
         . '<p>' . inquiryHtml($greeting) . '</p><p>' . inquiryHtml($intro) . '</p>'

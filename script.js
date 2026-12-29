@@ -285,6 +285,7 @@ if (contactModal && openContactButtons.length) {
 
         const lang = document.documentElement.lang || 'en';
         const requiredMessages = messages[lang] || messages.en;
+        const german = contactForm.elements.language?.value === "de";
 
         contactForm.noValidate = true;
 
@@ -332,9 +333,9 @@ if (contactModal && openContactButtons.length) {
             error.textContent = valid
                 ? ""
                 : (input.validity.typeMismatch || input.validity.patternMismatch)
-                    ? "Please enter a valid email address."
+                    ? (german ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "Please enter a valid email address.")
                     : input.validity.tooLong
-                        ? "Please shorten this text."
+                        ? (german ? "Bitte kürzen Sie diesen Text." : "Please shorten this text.")
                         : requiredMessages[input.id];
 
             return valid;
@@ -454,7 +455,7 @@ if (contactModal && openContactButtons.length) {
             contactForm.setAttribute("aria-busy", "true");
 
             if (submitLabel) {
-                submitLabel.textContent = lang === "cs" ? "Odesílám…" : "Sending…";
+                submitLabel.textContent = german ? "Wird gesendet …" : lang === "cs" ? "Odesílám…" : "Sending…";
             }
 
             try {
@@ -481,7 +482,11 @@ if (contactModal && openContactButtons.length) {
                 const successText = success.querySelector("p");
 
                 if (successText) {
-                    if (lang === "cs") {
+                    if (german) {
+                        successText.textContent = result.confirmationSent
+                            ? "Die Nachricht wurde gesendet. Eine Bestätigung folgt per E-Mail. Ich melde mich innerhalb von zwei Werktagen."
+                            : "Die Nachricht wurde gesendet. Die Bestätigung konnte nicht per E-Mail verschickt werden. Ich melde mich innerhalb von zwei Werktagen.";
+                    } else if (lang === "cs") {
                         successText.textContent = result.confirmationSent
                             ? "Zpráva byla odeslána. Potvrzení přijde e-mailem. Ozvu se do dvou pracovních dnů."
                             : "Zpráva byla odeslána. Potvrzení e-mailem se nepodařilo poslat. Ozvu se do dvou pracovních dnů.";
@@ -505,8 +510,9 @@ if (contactModal && openContactButtons.length) {
 
                 console.error("Contact form submission failed:", error);
 
-                formError.textContent =
-                    error instanceof Error &&
+                formError.textContent = german
+                    ? "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
+                    : error instanceof Error &&
                         (
                             error.message.startsWith("Verification") ||
                             error.message.startsWith("Please") ||
@@ -607,6 +613,8 @@ if (contactModal && openContactButtons.length) {
     }
 
 
+    const localizedWorkflow = document.documentElement.lang === "de" && document.querySelector(".landing-nav");
+
     function animateSlide(element, direction) {
         if (
             !element ||
@@ -678,11 +686,11 @@ if (contactModal && openContactButtons.length) {
                 <div class="workflow-lightbox-view"><img alt=""></div>
                 <p class="workflow-lightbox-caption"></p>
                 <div class="workflow-lightbox-controls">
-                    <button class="workflow-lightbox-arrow" data-preview-prev type="button" aria-label="Previous screenshot">
+                    <button class="workflow-lightbox-arrow" data-preview-prev type="button" aria-label="${localizedWorkflow ? "Vorheriges Bild" : "Previous screenshot"}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6 9 12 15 18" /></svg>
                     </button>
-                    <div class="workflow-lightbox-dots" role="group" aria-label="Choose screenshot"></div>
-                    <button class="workflow-lightbox-arrow" data-preview-next type="button" aria-label="Next screenshot">
+                    <div class="workflow-lightbox-dots" role="group" aria-label="${localizedWorkflow ? "Bild auswählen" : "Choose screenshot"}"></div>
+                    <button class="workflow-lightbox-arrow" data-preview-next type="button" aria-label="${localizedWorkflow ? "Nächstes Bild" : "Next screenshot"}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>
                     </button>
                 </div>
@@ -714,7 +722,7 @@ if (contactModal && openContactButtons.length) {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'workflow-dot';
-                dot.setAttribute('aria-label', `Show screenshot ${i + 1} of ${activePreview.slides.length}`);
+                dot.setAttribute('aria-label', `${localizedWorkflow ? "Bild" : "Show screenshot"} ${i + 1} ${localizedWorkflow ? "von" : "of"} ${activePreview.slides.length}`);
                 dot.addEventListener('click', () => {
                     activePreview.show(i);
                     renderPreview(slide);
@@ -909,7 +917,7 @@ if (contactModal && openContactButtons.length) {
 
                 dot.setAttribute(
                     'aria-label',
-                    `Show screenshot ${i + 1} of ${slides.length}`
+                    `${localizedWorkflow ? "Bild" : "Show screenshot"} ${i + 1} ${localizedWorkflow ? "von" : "of"} ${slides.length}`
                 );
 
                 dot.addEventListener('click', () => show(i));
@@ -1174,8 +1182,9 @@ if (contactModal && openContactButtons.length) {
 
     function updateButtonLabel() {
         const english = document.documentElement.lang === "en";
-        const openLabel = english ? "Open all steps" : "Otevřít všechny kroky";
-        const closeLabel = english ? "Close all steps" : "Zavřít všechny kroky";
+        const german = document.documentElement.lang === "de";
+        const openLabel = german ? "Alle Schritte öffnen" : english ? "Open all steps" : "Otevřít všechny kroky";
+        const closeLabel = german ? "Alle Schritte schließen" : english ? "Close all steps" : "Zavřít všechny kroky";
         button.textContent = allOpen() ? closeLabel : openLabel;
     }
 
@@ -1201,7 +1210,7 @@ if (contactModal && openContactButtons.length) {
     if (!dialog) return;
 
     const english = document.documentElement.lang === "en";
-    const copy = (cs, en) => english ? en : cs;
+    const copy = (cs, en, de) => document.documentElement.lang === "de" ? de : english ? en : cs;
 
     const form = dialog.querySelector(".web-inquiry-form");
     const status = dialog.querySelector(".web-inquiry-status");
@@ -1236,9 +1245,9 @@ if (contactModal && openContactButtons.length) {
     }
 
     const requiredFields = new Map([
-        [name, copy("Chybí jméno nebo název firmy.", "Enter a name or company name.")],
-        [goal, copy("Chybí popis toho, co má web splnit.", "Describe what the website needs to achieve.")],
-        [email, copy("Chybí e-mail pro odpověď.", "Enter an email address for replies.")]
+        [name, copy("Chybí jméno nebo název firmy.", "Enter a name or company name.", "Bitte geben Sie Ihren Namen oder den Unternehmensnamen ein.")],
+        [goal, copy("Chybí popis toho, co má web splnit.", "Describe what the website needs to achieve.", "Bitte beschreiben Sie, was die Website leisten soll.")],
+        [email, copy("Chybí e-mail pro odpověď.", "Enter an email address for replies.", "Bitte geben Sie eine E-Mail-Adresse für die Antwort ein.")]
     ]);
 
     function showFieldError(control, message = "") {
@@ -1253,9 +1262,9 @@ if (contactModal && openContactButtons.length) {
         if (!field.value.trim()) {
             showFieldError(field, missingMessage);
         } else if (field === email && !field.validity.valid) {
-            showFieldError(field, copy("Je potřeba zadat platnou e-mailovou adresu.", "Enter a valid email address."));
+            showFieldError(field, copy("Je potřeba zadat platnou e-mailovou adresu.", "Enter a valid email address.", "Bitte geben Sie eine gültige E-Mail-Adresse ein."));
         } else {
-            showFieldError(field, field.validity.tooLong ? copy("Text je příliš dlouhý.", "This text is too long.") : "");
+            showFieldError(field, field.validity.tooLong ? copy("Text je příliš dlouhý.", "This text is too long.", "Dieser Text ist zu lang.") : "");
         }
     }
 
@@ -1268,7 +1277,7 @@ if (contactModal && openContactButtons.length) {
 
     projectGroup.addEventListener("focusout", event => {
         if (!projectGroup.contains(event.relatedTarget) && !projectGroup.querySelector("input:checked")) {
-            showFieldError(projectGroup, copy("Chybí výběr typu projektu.", "Choose a project type."));
+            showFieldError(projectGroup, copy("Chybí výběr typu projektu.", "Choose a project type.", "Bitte wählen Sie eine Projektart aus."));
         }
     });
 
@@ -1366,7 +1375,7 @@ if (contactModal && openContactButtons.length) {
         updateSubmitState();
         submitButton.classList.add("is-loading");
         form.setAttribute("aria-busy", "true");
-        submitLabel.textContent = copy("Odesílám…", "Sending…");
+        submitLabel.textContent = copy("Odesílám…", "Sending…", "Wird gesendet …");
         clearStatus();
 
         try {
@@ -1374,7 +1383,7 @@ if (contactModal && openContactButtons.length) {
             try {
                 payload.set("recaptcha_token", await getContactRecaptchaToken("web_inquiry"));
             } catch {
-                status.textContent = copy("Ověření proti spamu se nepodařilo načíst. Obnovte stránku a zkuste to znovu.", "Spam verification couldn’t load. Reload the page and try again.");
+                status.textContent = copy("Ověření proti spamu se nepodařilo načíst. Obnovte stránku a zkuste to znovu.", "Spam verification couldn’t load. Reload the page and try again.", "Der Spamschutz konnte nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.");
                 return;
             }
 
@@ -1386,7 +1395,7 @@ if (contactModal && openContactButtons.length) {
             const result = await response.json();
 
             if (!response.ok || result.success !== true) {
-                status.textContent = result.message || copy("Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.", "Your enquiry couldn’t be sent. Please try again.");
+                status.textContent = result.message || copy("Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.", "Your enquiry couldn’t be sent. Please try again.", "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.");
                 return;
             }
 
@@ -1395,15 +1404,15 @@ if (contactModal && openContactButtons.length) {
             showFieldError(projectGroup);
             updateFollowups();
             status.textContent = result.confirmationSent
-                ? copy("Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. You’ll receive a copy of your answers by email. I’ll get back to you within two working days.")
-                : copy("Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. The confirmation email couldn’t be sent. I’ll get back to you within two working days.");
+                ? copy("Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. You’ll receive a copy of your answers by email. I’ll get back to you within two working days.", "Die Anfrage wurde gesendet. Eine Kopie Ihrer Antworten folgt per E-Mail. Ich melde mich innerhalb von zwei Werktagen.")
+                : copy("Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. The confirmation email couldn’t be sent. I’ll get back to you within two working days.", "Die Anfrage wurde gesendet. Die Bestätigung konnte nicht per E-Mail verschickt werden. Ich melde mich innerhalb von zwei Werktagen.");
         } catch {
-            status.textContent = copy("Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.", "I couldn’t confirm delivery. If you don’t receive a confirmation, please get in touch through the contact form.");
+            status.textContent = copy("Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.", "I couldn’t confirm delivery. If you don’t receive a confirmation, please get in touch through the contact form.", "Die Zustellung konnte nicht bestätigt werden. Falls Sie keine Bestätigung erhalten, nutzen Sie bitte das Kontaktformular.");
         } finally {
             isSending = false;
             submitButton.classList.remove("is-loading");
             form.removeAttribute("aria-busy");
-            submitLabel.textContent = copy("Odeslat poptávku", "Send enquiry");
+            submitLabel.textContent = copy("Odeslat poptávku", "Send enquiry", "Anfrage senden");
             updateSubmitState();
         }
     });

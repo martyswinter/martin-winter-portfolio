@@ -1,0 +1,498 @@
+<!-- cs/index.html -->
+<!doctype html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Martin Winter gestaltet digitale Produkte, individuelle Websites und UX-Analysen.">
+    <title>Winter UX — Martin Winter</title>
+
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&amp;family=Sansation:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="../../styles.css">
+    <link rel="stylesheet" href="../../css/pages/landing.css">
+    <script src="../../script.js?v=cs-contact-copy" defer></script>
+</head>
+
+<body>
+    <header class="landing-header">
+        <nav class="navbar landing-nav" aria-label="Hauptnavigation">
+            <div class="navbar-left">
+                <a class="landing-brand" href="#uvod" aria-label="Winter UX – Startseite">
+                    <img class="navbar-logo-image" src="../../Pictures/logo_wux.png" alt="">
+                </a>
+                <div class="navbar-links" id="primary-navigation">
+                    <a class="btn-text" href="#uvod" aria-current="page">Startseite</a>
+                    <details class="nav-services">
+                        <summary class="btn-text">Leistungen</summary>
+                        <ul class="nav-services-options">
+                            <li><a class="btn-text" href="#produktovy-design">Produktdesign</a></li>
+                            <li><a class="btn-text" href="./webdesign/">Individuelle Websites</a></li>
+                            <li><a class="btn-text" href="#ux-analyza">UX-Analyse</a></li>
+                        </ul>
+                    </details>
+                    <a class="btn-text" href="./portfolio/">Portfolio</a>
+                    <a class="btn-text" href="./ueber-mich/">Über mich</a>
+                    <details class="nav-language">
+                        <summary class="btn-text" aria-label="Sprache: Deutsch">DE</summary>
+                        <ul class="nav-language-options">
+                            <li><a class="btn-text" href="../../cs/" lang="cs" hreflang="cs" aria-label="Čeština">CZ</a></li>
+                            <li><span class="btn-text nav-language-current" aria-current="true" aria-label="Deutsch">DE</span></li>
+                            <li><a class="btn-text" href="../../" lang="en" hreflang="en" aria-label="Englisch">EN</a></li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <button type="button" class="btn-full navbar-email" data-contact-open aria-label="Kontakt aufnehmen"
+                    aria-haspopup="dialog" aria-controls="contactModal">
+
+                    <svg class="navbar-email-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 6H21V18H3V6Z" stroke="currentColor" stroke-width="2" />
+                        <path d="M3 7L12 14L21 7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+
+                    <span class="navbar-email-text">
+                        Kontakt aufnehmen
+                    </span>
+
+                </button>
+                <button class="burger" type="button" aria-label="Navigation öffnen" aria-controls="primary-navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="uvod" class="page-content">
+        <section class="landing-hero container" aria-labelledby="landing-title">
+            <h1 id="landing-title">
+                <span>Aufmerksamkeit wecken. Vereinfachen. Orientierung geben.</span>
+            </h1>
+
+            <figure class="landing-portrait">
+                <img src="../../Pictures/martin-winter-hero.png" alt="Porträt von Martin Winter" width="362"
+                    height="362">
+            </figure>
+
+            <div class="landing-hero-action">
+                <p>Ich gestalte digitale Produkte, zu denen Menschen gern zurückkehren. Sie erleichtern die Arbeit, bringen Struktur in Informationen und helfen dabei, sich schnell zurechtzufinden.</p>
+
+                <div class="landing-hero-signature">
+                    <span class="landing-hero-name">Martin Winter</span>
+                    <span aria-hidden="true">&bull;</span>
+                    <span class="landing-hero-cities">Prag &amp; Berlin</span>
+                </div>
+
+                <button class="btn-full" type="button" id="openContactModal" data-contact-open aria-haspopup="dialog"
+                    aria-controls="contactModal">
+                    Projekt besprechen
+                </button>
+            </div>
+        </section>
+
+        <section id="sluzby" class="landing-services container" aria-labelledby="services-title">
+            <h2 id="services-title">Wobei kann ich helfen?</h2>
+
+            <div class="landing-services-grid">
+                <article id="produktovy-design" class="landing-service">
+                    <h3>Produktdesign</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Arbeitsabläufe und digitale Produkte verbessern</p>
+
+                        <div class="landing-service-description">
+                            <p>Ich helfe Teams, komplexe Abläufe übersichtlicher zu machen und die tägliche Arbeit mit digitalen Werkzeugen zu vereinfachen. Gemeinsam finden wir heraus, wo eine Änderung am meisten bringt. Darauf aufbauend entwerfe ich eine Lösung, die Bewährtes aufgreift.</p>
+                            <ul>
+                                <li>Arbeitsabläufe und Bedürfnisse der Nutzer erfassen</li>
+                                <li>Änderungen an bestehenden Produkten entwerfen und überprüfen</li>
+                                <li>Neue Funktionen, Oberflächen und Prototypen gestalten</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        Projekt besprechen
+                    </button>
+                </article>
+
+                <article class="landing-service">
+                    <h3>Individuelle Websites</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Von Ihren Inhalten zur fertigen Website</p>
+
+                        <div class="landing-service-description">
+                            <p>Zuerst klären wir, was Besucher auf Ihrer Website finden und welchen nächsten Schritt sie dort gehen sollen. Darauf stimmen wir den Aufbau ab und geben Ihren Texten und Bildern den nötigen Platz.</p>
+                            <ul>
+                                <li>Den Entwurf für Desktop und Smartphone sehen Sie in Figma.</li>
+                                <li>Nach Ihrer Freigabe setze ich die Website um.</li>
+                                <li>Die fertige Website gehört Ihnen. Bei der Übergabe erhalten Sie den Quellcode und können ihn auch an andere Entwickler weitergeben.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a class="btn-tonal" href="./webdesign/">Mehr über individuelle Websites</a>
+                </article>
+
+                <article id="ux-analyza" class="landing-service">
+                    <h3>UX-Analyse</h3>
+
+                    <div class="landing-service-content">
+                        <p class="eyebrow">Wo Menschen ins Stocken geraten und was zuerst verbessert werden sollte</p>
+
+                        <div class="landing-service-description">
+                            <p>Ich betrachte Ihre Website oder App aus Sicht der Nutzer. Dabei konzentriere ich mich auf zentrale Aufgaben wie die passende Leistung zu finden, eine Anfrage zu senden oder einen Vorgang in der App abzuschließen.</p>
+                            <ul>
+                                <li>Analyse zentraler Schritte auf der Website oder in der App</li>
+                                <li>Konkrete Übersicht über mögliche Hürden</li>
+                                <li>Empfehlungen in der Reihenfolge, in der sich die Änderungen am meisten lohnen</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="btn-tonal" type="button" data-contact-open aria-controls="contactModal"
+                        aria-haspopup="dialog">
+                        UX-Analyse besprechen
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-about container" aria-labelledby="landing-about-title">
+            <div class="prose">
+                <h2 id="landing-about-title">Warum mit mir arbeiten?</h2>
+
+                <p class="header-text">
+                    Bei der Gestaltung berücksichtige ich die Bedürfnisse der Nutzer, Ihre Ziele und die Möglichkeiten der Entwicklung.
+                </p>
+
+                <p>
+                    Der direkte Kundenkontakt hat mir gezeigt, wann Menschen zögern und welche Informationen ihnen weiterhelfen. Das nutze ich bei der Gestaltung komplexer Systeme, in denen man sich schnell in vielen Daten zurechtfinden und Entscheidungen treffen muss.
+                </p>
+
+                <p>
+                    Ich kann Entwicklern erklären, welche Details für Nutzer wichtig sind und warum. Bei der Qualitätssicherung prüfe ich die Umsetzung anhand des Entwurfs. In Nutzertests überprüfe ich, ob die Lösung die tägliche Arbeit erleichtert.
+                </p>
+            </div>
+
+            <a class="btn-tonal" href="./ueber-mich/">Mehr über mich</a>
+        </section>
+
+        <section id="projekty" class="landing-projects container" aria-labelledby="projects-title">
+            <div class="landing-projects-header">
+                <h2 id="projects-title">Design in der Praxis</h2>
+                <a class="btn-text" href="./portfolio/">
+                    Portfolio
+                    <img src="../../Pictures/icon_forward.svg" alt="" width="24" height="24">
+                </a>
+            </div>
+
+            <p class="header-text">
+                Ausgewählte Projekte zeigen, wie ich Arbeitsabläufe übersichtlicher mache, bestehende Produkte leichter nutzbar gestalte und individuelle Websites entwerfe.
+            </p>
+
+            <div class="landing-projects-grid">
+
+                <article class="landing-project landing-project-card landing-project-fleet">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>Fleet Audit</h3>
+                            <p class="header-text">Fortschritt bei Fuhrparkaudits im Blick</p>
+                            <p>Ich habe eine Oberfläche entworfen, auf der das Team den Status und Verlauf jedes Prüffalls an einem Ort sieht.</p>
+                        </div>
+
+                        <img class="landing-project-image" src="../../Pictures/Preview%20Fleet%20Audit%20Platform.png"
+                            alt="Vorschau der Oberfläche für Fuhrparkaudits" width="374" height="330" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./portfolio/#fleet-audit" aria-label="Projekt ansehen: Fleet Audit">
+                        <span>Projekt ansehen</span>
+                    </a>
+                </article>
+
+                <article class="landing-project landing-project-card landing-project-lead">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>Lead Management</h3>
+                            <p class="header-text">Kundennachrichten einfacher versenden</p>
+                            <p>In einem bestehenden Werkzeug für Autohäuser habe ich Vorlagenauswahl, Bearbeitung und Vorschau in einem Dialog zusammengeführt.</p>
+                        </div>
+
+                        <img class="landing-project-image" src="../../Pictures/Landing%20page_PPL.png"
+                            alt="Vorschau der Lead-Management-Oberfläche" width="397" height="495" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./portfolio/#lead-management"
+                        aria-label="Projekt ansehen: Lead Management">
+                        <span>Projekt ansehen</span>
+                    </a>
+                </article>
+
+                <article class="landing-project landing-project-wide landing-project-card landing-project-vincaffe">
+                    <div class="landing-project-content">
+                        <div class="prose">
+                            <h3>VinCaffé</h3>
+                            <p class="header-text">Visuelle Identität und individuelle Website</p>
+                            <p>Für VinCaffé habe ich eine visuelle Identität entwickelt und darauf aufbauend eine Website gestaltet, die das Café neuen Gästen vorstellt.</p>
+                        </div>
+
+                        <img class="landing-project-image"
+                            src="../../Pictures/VinCaffe%20Website%20Preview%20Porfolio%20Martin%20Winter.png"
+                            alt="Vorschau der Website des Cafés VinCaffé" width="1538" height="1223" loading="lazy">
+                    </div>
+
+                    <a class="btn-text" href="./portfolio/#vincaffe" aria-label="Projekt ansehen: VinCaffé">
+                        <span>Projekt ansehen</span>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="landing-testimonials container" aria-labelledby="testimonials-title">
+            <h2 id="testimonials-title">Was andere über die Zusammenarbeit sagen</h2>
+
+            <div class="landing-testimonials-grid">
+                <figure class="landing-testimonial landing-testimonial-wide">
+                    <blockquote>
+                        Martins Unterlagen sind gut strukturiert und lassen sich leicht umsetzen. Er versteht die Herausforderungen der Entwicklung und entwirft Lösungen, die auch unter technischen Einschränkungen funktionieren. Das bringt dem Team einen konkreten Mehrwert. Seine Offenheit für Änderungen und seine Flexibilität bei wechselnden Anforderungen erleichtern die Zusammenarbeit selbst bei engen Fristen.
+                    </blockquote>
+                    <figcaption><strong>Vojta</strong> &bull; Softwareentwickler</figcaption>
+                </figure>
+
+                <figure class="landing-testimonial">
+                    <blockquote>
+                        Martin hat komplexe Anforderungen von Nutzern und Unternehmen in intuitiv bedienbare Oberflächen übersetzt. Bei der Umsetzung hochwertiger Unternehmensprodukte hat er eng mit Product Ownern und Entwicklern zusammengearbeitet.
+                    </blockquote>
+                    <figcaption><strong>Christian</strong> &bull; Geschäftsführer und Inhaber</figcaption>
+                </figure>
+
+                <figure class="landing-testimonial">
+                    <blockquote>
+                        Martin kommuniziert durchdacht. Er stellt Ideen lösungsorientiert vor und überzeugt mit nachvollziehbaren Argumenten, Daten und Ergebnissen aus Nutzertests.
+                    </blockquote>
+                    <figcaption><strong>Olga</strong> &bull; Plattformmanagerin</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="jak-spoluprace-probiha" class="landing-process container" aria-labelledby="process-title">
+            <h2 id="process-title">So läuft die Zusammenarbeit ab</h2>
+
+            <ol class="landing-process-grid" role="list">
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">1. Wir klären den Bedarf</h3>
+                    <p>Wir besprechen, was das Projekt erreichen soll, wer das Produkt oder die Website nutzt und welcher Umfang sinnvoll ist.
+                    </p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">2. Ich schaue mir den aktuellen Stand an</h3>
+                    <p>Wenn es bereits ein Produkt oder eine Website gibt, sehen wir es uns gemeinsam an. Dann entscheiden wir, worauf wir aufbauen und wo Änderungen am meisten bringen.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">3. Wir besprechen den Entwurf</h3>
+                    <p>Je nach Projekt erstelle ich eine Skizze, einen visuellen Entwurf oder einen klickbaren Prototyp. Wir gehen konkrete Situationen durch und ich arbeite Ihr Feedback ein.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">4. Ich übergebe den Entwurf an Ihr Entwicklungsteam</h3>
+                    <p>Wenn Ihr Team die Umsetzung übernimmt, übergebe ich den freigegebenen Entwurf und die nötigen Unterlagen. Nach Absprache beantworte ich Fragen zur Umsetzung und prüfe das Ergebnis.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">5. Ich liefere die fertige Lösung</h3>
+                    <p>Wenn wir auch die Umsetzung vereinbaren, erstelle ich die Website oder das digitale Produkt nach dem freigegebenen Entwurf. Ich prüfe die Funktion und übergebe alles startklar. Auf Wunsch starten wir gemeinsam.</p>
+                </li>
+
+                <li class="landing-process-step">
+                    <h3 class="eyebrow">6. Ich unterstütze bei Pflege und Weiterentwicklung</h3>
+                    <p>Wenn wir weiter zusammenarbeiten, kann ich nach dem Start Inhalte aktualisieren, technische Probleme lösen oder nach den Prioritäten Ihres Teams neue Funktionen gestalten und Änderungen mit Nutzern überprüfen.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="kontakt" class="landing-contact container" aria-labelledby="contact-title">
+            <div class="landing-contact-panel">
+                <div class="prose">
+                    <h2 id="contact-title">Lassen Sie uns über Ihr Projekt sprechen</h2>
+                    <p>
+                        Ein paar Sätze genügen. Beschreiben Sie, was entstehen oder besser werden soll, wo das Projekt gerade steht und wobei Unterstützung nötig ist.
+                    </p>
+                    <p>Ich schaue mir Ihre Anfrage an und melde mich innerhalb von zwei Werktagen, damit wir die nächsten Schritte besprechen können.</p>
+                </div>
+
+                <button class="btn-full landing-contact-button" type="button" data-contact-open
+                    aria-controls="contactModal" aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 6H21V18H3V6Z" stroke="currentColor" stroke-width="2" />
+                        <path d="M3 7L12 14L21 7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Kontakt aufnehmen
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="landing-footer">
+        <div class="landing-footer-inner container">
+            <div class="landing-footer-actions">
+                <a class="btn-text" href="#uvod">Nach oben</a>
+
+                <button class="btn-text" type="button" id="openCookieSettings">Cookie-Einstellungen</button>
+            </div>
+
+            <div class="landing-footer-signature">
+                <p lang="de">Danke für Ihre Zeit</p>
+                <img src="../../Pictures/icon_heart.png" alt="" width="48" height="48">
+                <p>© winter-ux.eu</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- ====================================
+     CONTACT MODAL
+     ==================================== -->
+
+    <dialog class="contact-modal contact-modal--scroll-body" id="contactModal" aria-labelledby="contactModalTitle">
+        <div class="contact-modal-content">
+
+            <header class="contact-modal-header">
+                <h2 id="contactModalTitle">Lassen Sie uns über Ihr Projekt sprechen</h2>
+
+                <button class="contact-modal-close" type="button" data-contact-close
+                    aria-label="Kontaktformular schließen">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </header>
+
+            <form id="contact-form" action="../../send-contact.php" method="post">
+                <input type="hidden" name="language" value="de">
+                <div class="contact-modal-scroll">
+                    <p class="contact-modal-intro">
+                        Haben Sie eine allgemeine Frage? Ich melde mich innerhalb von zwei Werktagen.
+                    </p>
+                    <p class="contact-modal-intro">Geht es um eine individuelle Website?
+                        <a class="contact-dialog-link" data-contact-web-inquiry href="./webdesign/?poptavka=web">Zum Anfrageformular für Websites</a>.</p>
+
+                    <p class="contact-form-hint">
+                        Alle Felder sind Pflichtfelder.
+                    </p>
+
+                    <div class="contact-form-grid">
+
+                        <div class="contact-field">
+                            <label for="contactName">
+                                Name oder Unternehmen&nbsp;*
+                            </label>
+
+                            <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
+                                placeholder="Z. B. Anna Müller" required>
+
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="contactEmail">
+                                E-Mail-Adresse für die Antwort&nbsp;*
+                            </label>
+
+                            <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
+                                placeholder="Für Bestätigung und Antwort" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
+                        </div>
+
+                        <div class="contact-field contact-field-wide">
+                            <label for="contactMessage">
+                                Nachricht&nbsp;*
+                            </label>
+
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
+                        </div>
+
+                    </div>
+
+                    <p class="contact-privacy">Ich verwende die E-Mail-Adresse und den Inhalt der Nachricht zur Bearbeitung der Anfrage und für mögliche Rückfragen. Die Angaben bewahre ich nach Abschluss der Anfrage zwölf Monate lang auf.</p>
+
+                    <input type="hidden" id="contactRecaptchaToken" name="recaptcha_token">
+
+                    <!-- Chybu zobrazíme, pokud odeslání selže. -->
+                    <p class="contact-form-error" id="contactFormError" role="alert" hidden></p>
+                </div>
+
+                <div class="contact-actions">
+                    <button class="btn-text btn-danger" type="button" data-contact-close>
+                        Abbrechen
+                    </button>
+
+                    <div class="contact-submit-control">
+                        <button class="btn-full" type="submit" id="contactSubmit" disabled>
+                            <span class="contact-submit-label">
+                                Nachricht senden
+                            </span>
+
+                            <span class="contact-submit-loader" aria-hidden="true"></span>
+                        </button>
+                        <button class="contact-submit-hint-trigger" type="button" aria-label="Warum ist das Senden noch nicht möglich?"
+                            aria-controls="contactSubmitHint" aria-describedby="contactSubmitHint" aria-expanded="false"></button>
+                        <span class="contact-submit-hint" id="contactSubmitHint" role="tooltip">
+                            Füllen Sie die Pflichtfelder (*) aus, um die Schaltfläche zu aktivieren.
+                        </span>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- Zobrazíme až po potvrzení úspěchu serverem. -->
+            <div class="contact-success" id="contactSuccess" tabindex="-1" hidden>
+                <div class="contact-modal-scroll">
+                    <h3>Vielen Dank für Ihre Nachricht!</h3>
+
+                    <p>
+                        Die Nachricht wurde gesendet. Eine Bestätigung folgt per E-Mail. Ich melde mich innerhalb von zwei Werktagen.
+                    </p>
+                </div>
+
+                <div class="contact-actions">
+                    <button class="btn-full" type="button" data-contact-close>
+                        Schließen
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </dialog>
+
+    <script src="https://www.google.com/recaptcha/api.js?render=6Lenqt4tAAAAALaF6XeiJVHCsxN5cpFKDGJKPlyk"></script>
+
+    <!-- Analytics consent -->
+    <section class="cookie-banner" id="cookieBanner" aria-labelledby="cookieTitle" hidden>
+
+        <h2 id="cookieTitle">Analyse-Cookies</h2>
+
+        <p>
+            Mit Ihrer Einwilligung nutze ich Google Analytics ausschließlich, um zu erfahren, wie häufig diese Website besucht und wie sie genutzt wird. Sie können der Analyse zustimmen oder sie ablehnen und Ihre Auswahl jederzeit über die Cookie-Einstellungen in der Fußzeile ändern.
+        </p>
+
+        <div class="cookie-actions">
+            <button class="btn-text" type="button" id="rejectAnalytics">
+                Analyse ablehnen
+            </button>
+
+            <button class="btn-tonal" type="button" id="acceptAnalytics">
+                Analyse erlauben
+            </button>
+        </div>
+    </section>
+</body>
+
+</html>

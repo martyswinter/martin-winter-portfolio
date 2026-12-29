@@ -37,6 +37,7 @@ function postValue($key)
     return is_string($value) ? trim($value) : '';
 }
 
+$german = postValue('language') === 'de';
 $name = postValue('name');
 $email = postValue('email');
 $message = postValue('message');
@@ -147,7 +148,7 @@ try {
     $confirmation->addAddress($email, $name);
     $confirmation->addReplyTo($recipientEmail, 'Martin Winter');
 
-    $confirmation->Subject = 'Thanks for reaching out!';
+    $confirmation->Subject = $german ? 'Vielen Dank für Ihre Nachricht!' : 'Thanks for reaching out!';
 
 $confirmation->CharSet = 'UTF-8';
 $confirmation->isHTML(true);
@@ -252,6 +253,19 @@ https://winter-ux.eu/
 https://www.linkedin.com/in/martin-winter1/
 https://www.malt.de/profile/martinwinter2?overview
 TEXT;
+
+if ($german) {
+    $confirmation->Body = str_replace(
+        ['lang="en"', ">Hi,<", "Thanks for reaching out through winter-ux.eu.", "I\'ve received your message and will get back to you\n            as soon as I can.", ">Best,<"],
+        ['lang="de"', ">Guten Tag,<", "Vielen Dank für Ihre Nachricht über winter-ux.eu.", "Ich habe Ihre Nachricht erhalten und melde mich innerhalb von zwei Werktagen.", ">Viele Grüße,<"],
+        $confirmation->Body
+    );
+    $confirmation->AltBody = str_replace(
+        ["Hi,", "Thanks for reaching out through winter-ux.eu.", "I\'ve received your message and will get back to you as soon as I can.", "Best,"],
+        ["Guten Tag,", "Vielen Dank für Ihre Nachricht über winter-ux.eu.", "Ich habe Ihre Nachricht erhalten und melde mich innerhalb von zwei Werktagen.", "Viele Grüße,"],
+        $confirmation->AltBody
+    );
+}
 
     $confirmation->send();
 
