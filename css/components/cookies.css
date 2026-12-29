@@ -40,15 +40,24 @@
 
 .cookie-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-flow: row-reverse wrap;
+    reading-flow: flex-visual;
     gap: 12px;
     margin-top: 20px;
 }
 
-.cookie-actions .btn-outlined {
+.cookie-actions button {
     flex: 1;
     min-width: min(180px, 100%);
-    color: var(--color-body-text);
-    border-color: var(--color-border);
     white-space: normal;
+}
+
+@media (max-width: 600px) {
+    .cookie-actions {
+        flex-direction: column;
+    }
+
+    .cookie-actions button {
+        width: 100%;
+    }
 }

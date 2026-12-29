@@ -99,8 +99,7 @@
     margin: 0 0 24px;
 }
 
-.contact-form-hint,
-.contact-field-hint {
+.contact-form-hint {
     font-size: var(--font-size-caption);
     line-height: var(--font-line-height-caption);
     color: var(--color-body-text);
@@ -148,6 +147,16 @@
     line-height: 1.5;
 
     transition: border-color 200ms ease;
+}
+
+.contact-field :is(input, textarea)::placeholder {
+    color: var(--color-border);
+    font-size: var(--font-size-caption);
+    opacity: 1;
+}
+
+.contact-field :is(input, textarea):focus::placeholder {
+    opacity: 0;
 }
 
 .contact-field input {
@@ -272,13 +281,13 @@
     color: var(--color-danger-text);
 }
 
-#contact-form .contact-field.has-error input,
-#contact-form .contact-field.has-error textarea {
+.contact-modal .contact-field.has-error input,
+.contact-modal .contact-field.has-error textarea {
     border-color: var(--color-danger);
 }
 
-#contact-form .contact-field.has-error input:focus,
-#contact-form .contact-field.has-error textarea:focus {
+.contact-modal .contact-field.has-error input:focus,
+.contact-modal .contact-field.has-error textarea:focus {
     border-color: var(--color-danger);
     box-shadow: 0 0 0 3px rgb(255 77 77 / 15%);
 }
@@ -351,5 +360,68 @@
 @media (max-width: 600px) {
     .contact-modal--scroll-body {
         --contact-padding-inline: var(--space-20);
+    }
+}
+
+
+.contact-dialog-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-focus);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+}
+
+.contact-submit-control {
+    position: relative;
+    display: inline-flex;
+}
+
+.contact-submit-hint-trigger {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    cursor: help;
+}
+
+.contact-submit-control:has(> button[type="submit"]:disabled:not(.is-loading)) > .contact-submit-hint-trigger {
+    display: block;
+}
+
+.contact-submit-hint {
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + var(--space-8));
+    inline-size: max-content;
+    max-inline-size: min(16rem, calc(100vw - var(--space-64)));
+    padding: var(--space-8) var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--space-8);
+    background: var(--color-background);
+    color: var(--color-body-text);
+    font-size: var(--font-size-caption);
+    line-height: var(--font-line-height-caption);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.contact-submit-control:has(> button[type="submit"]:disabled:not(.is-loading)):not(.is-hint-dismissed)
+    > .contact-submit-hint-trigger:is(:focus-visible, [aria-expanded="true"]) + .contact-submit-hint {
+    visibility: visible;
+}
+
+@media (hover: hover) {
+    .contact-submit-control:has(> button[type="submit"]:disabled:not(.is-loading)):not(.is-hint-dismissed):hover
+        > .contact-submit-hint {
+        visibility: visible;
     }
 }

@@ -95,6 +95,8 @@ const burger = document.querySelector(".burger");
 const menu = document.querySelector(".navbar-links");
 
 const navLanguage = menu?.querySelector(".nav-language");
+const navServices = menu?.querySelector(".nav-services");
+const navDropdowns = [navLanguage, navServices].filter(Boolean);
 
 function setMobileMenuOpen(open) {
     if (!menu || !burger) return;
@@ -103,7 +105,11 @@ function setMobileMenuOpen(open) {
     if (burger.hasAttribute("aria-controls")) {
         burger.setAttribute("aria-expanded", String(open));
     }
-    if (!open && navLanguage) navLanguage.open = false;
+    if (!open) {
+        navDropdowns.forEach(dropdown => {
+            dropdown.open = false;
+        });
+    }
 }
 
 if (burger && menu) {
@@ -115,10 +121,12 @@ if (burger && menu) {
         link.addEventListener("click", () => setMobileMenuOpen(false));
     });
 
-    document.addEventListener("click", (event) => {
-        if (navLanguage?.open && !navLanguage.contains(event.target)) {
-            navLanguage.open = false;
-        }
+    document.addEventListener("click", event => {
+        navDropdowns.forEach(dropdown => {
+            if (dropdown.open && !dropdown.contains(event.target)) {
+                dropdown.open = false;
+            }
+        });
 
         if (menu.classList.contains("open") && !menu.contains(event.target) && !burger.contains(event.target)) {
             setMobileMenuOpen(false);
@@ -127,7 +135,6 @@ if (burger && menu) {
 
     if (navLanguage) {
         const mobileNav = window.matchMedia("(max-width: 768px)");
-        const languageToggle = navLanguage.querySelector("summary");
 
         function positionLanguage() {
             const hadFocus = navLanguage.contains(document.activeElement);
@@ -138,19 +145,24 @@ if (burger && menu) {
                 if (hadFocus) burger.focus();
             } else {
                 burger.before(navLanguage);
-                if (hadFocus) languageToggle.focus();
+                if (hadFocus) navLanguage.querySelector("summary").focus();
             }
         }
 
         positionLanguage();
         mobileNav.addEventListener("change", positionLanguage);
+    }
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key !== "Escape") return;
+    if (navDropdowns.length) {
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
 
-            if (navLanguage.open) {
-                navLanguage.open = false;
-                if (navLanguage.contains(event.target)) languageToggle.focus();
+            const openDropdown = navDropdowns.find(dropdown => dropdown.open);
+            if (openDropdown) {
+                openDropdown.open = false;
+                if (openDropdown.contains(document.activeElement)) {
+                    openDropdown.querySelector("summary").focus();
+                }
             } else if (menu.classList.contains("open") && burger.getClientRects().length) {
                 setMobileMenuOpen(false);
                 burger.focus();
@@ -159,14 +171,28 @@ if (burger && menu) {
     }
 }
 
+async function getContactRecaptchaToken(action) {
+    const captcha = window.grecaptcha;
+    const script = document.querySelector('script[src*="recaptcha/api.js?render="]');
+    const siteKey = script && new URL(script.src).searchParams.get("render");
+
+    if (!siteKey || typeof captcha?.execute !== "function" || typeof captcha.ready !== "function") {
+        throw new Error("Verification could not load. Please reload the page and try again.");
+    }
+
+    await new Promise(resolve => captcha.ready(resolve));
+    return captcha.execute(siteKey, { action });
+}
+
 // ===== Contact modal =====
 
 const contactModal = document.querySelector("#contactModal");
 const openContactButtons = document.querySelectorAll("#openContactModal, [data-contact-open]");
 
+let activeContactButton = null;
+
 if (contactModal && openContactButtons.length) {
     let previousOverflow = "";
-    let activeContactButton = null;
 
     function openContactDialog(event) {
 
@@ -251,9 +277,9 @@ if (contactModal && openContactButtons.length) {
                 contactMessage: "Bitte gib deine Nachricht ein."
             },
             cs: {
-                contactEmail: "Zadej prosím svůj e-mail.",
-                contactName: "Zadej prosím své jméno.",
-                contactMessage: "Zadej prosím zprávu."
+                contactEmail: "Je potřeba zadat platnou e-mailovou adresu.",
+                contactName: "Chybí jméno nebo název firmy.",
+                contactMessage: "Chybí text zprávy."
             }
         };
 
@@ -428,45 +454,12 @@ if (contactModal && openContactButtons.length) {
             contactForm.setAttribute("aria-busy", "true");
 
             if (submitLabel) {
-                submitLabel.textContent = "Sending…";
+                submitLabel.textContent = lang === "cs" ? "Odesílám…" : "Sending…";
             }
 
             try {
 
-                if (
-                    !window.grecaptcha ||
-                    typeof window.grecaptcha.execute !== "function"
-                ) {
-                    throw new Error(
-                        "Verification could not load. Please reload the page and try again."
-                    );
-                }
-
-                // Počká na připravenost reCAPTCHA.
-                await new Promise(resolve => {
-                    window.grecaptcha.ready(resolve);
-                });
-
-                const recaptchaScript = document.querySelector(
-                    'script[src*="recaptcha/api.js?render="]'
-                );
-                const recaptchaSiteKey =
-                    recaptchaScript
-                        ? new URL(recaptchaScript.src).searchParams.get("render")
-                        : null;
-
-                if (!recaptchaSiteKey) {
-                    throw new Error(
-                        "Verification could not load. Please reload the page and try again."
-                    );
-                }
-
-                tokenInput.value = await window.grecaptcha.execute(
-                    recaptchaSiteKey,
-                    {
-                        action: "contact"
-                    }
-                );
+                tokenInput.value = await getContactRecaptchaToken("contact");
 
                 const response = await fetch(contactForm.getAttribute("action") || "send-contact.php", {
                     method: "POST",
@@ -488,9 +481,15 @@ if (contactModal && openContactButtons.length) {
                 const successText = success.querySelector("p");
 
                 if (successText) {
-                    successText.textContent = result.confirmationSent
-                        ? "Your message has been sent. You'll receive an email confirmation shortly. I'll get back to you as soon as I can."
-                        : "Your message has been sent. The confirmation email could not be sent, but I'll get back to you as soon as I can.";
+                    if (lang === "cs") {
+                        successText.textContent = result.confirmationSent
+                            ? "Zpráva byla odeslána. Potvrzení přijde e-mailem. Ozvu se do dvou pracovních dnů."
+                            : "Zpráva byla odeslána. Potvrzení e-mailem se nepodařilo poslat. Ozvu se do dvou pracovních dnů.";
+                    } else {
+                        successText.textContent = result.confirmationSent
+                            ? "Your message has been sent. You'll receive an email confirmation shortly. I'll get back to you as soon as I can."
+                            : "Your message has been sent. The confirmation email could not be sent, but I'll get back to you as soon as I can.";
+                    }
                 }
 
                 contactForm.hidden = true;
@@ -1160,3 +1159,285 @@ if (contactModal && openContactButtons.length) {
         banner.hidden = consent === "denied";
     }
 })();
+
+(() => {
+    const button = document.querySelector("[data-web-process-toggle]");
+    if (!button) return;
+
+    const list = document.getElementById(button.getAttribute("aria-controls"));
+    if (!list) return;
+
+    const steps = Array.from(list.querySelectorAll(":scope > li > details"));
+    if (!steps.length) return;
+
+    const allOpen = () => steps.every(step => step.open);
+
+    function updateButtonLabel() {
+        button.textContent = allOpen() ? "Zavřít všechny kroky" : "Otevřít všechny kroky";
+    }
+
+    button.addEventListener("click", () => {
+        const open = !allOpen();
+        steps.forEach(step => {
+            step.open = open;
+        });
+        updateButtonLabel();
+    });
+
+    steps.forEach(step => {
+        step.addEventListener("toggle", updateButtonLabel);
+    });
+
+    updateButtonLabel();
+    button.parentElement.hidden = false;
+})();
+
+// ===== Web inquiry =====
+(() => {
+    const dialog = document.getElementById("webInquiry");
+    if (!dialog) return;
+
+    const form = dialog.querySelector(".web-inquiry-form");
+    const status = dialog.querySelector(".web-inquiry-status");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const submitLabel = submitButton.querySelector(".contact-submit-label");
+    const name = document.getElementById("webInquiryName");
+    const goal = document.getElementById("webInquiryGoal");
+    const email = document.getElementById("webInquiryEmail");
+    const projectGroup = document.getElementById("webInquiryType");
+    const website = document.getElementById("webInquiryUrl");
+    const other = document.getElementById("webInquiryOtherDetails");
+    const otherChoice = document.getElementById("webInquiryOther");
+    let opener;
+    let previousOverflow;
+    let switchToContact = false;
+    let isSending = false;
+
+    function setFieldVisible(field, visible) {
+        field.closest(".web-inquiry-followup").hidden = !visible;
+        field.disabled = !visible;
+    }
+
+    function updateFollowups() {
+        const projectType = form.querySelector('input[name="project_type"]:checked');
+        setFieldVisible(website, projectType?.value === "redesign");
+        setFieldVisible(other, otherChoice.checked);
+        updateSubmitState();
+    }
+
+    function clearStatus() {
+        status.textContent = "";
+    }
+
+    const requiredFields = new Map([
+        [name, "Chybí jméno nebo název firmy."],
+        [goal, "Chybí popis toho, co má web splnit."],
+        [email, "Chybí e-mail pro odpověď."]
+    ]);
+
+    function showFieldError(control, message = "") {
+        const error = document.getElementById(`${control.id}Error`);
+        control.setAttribute("aria-invalid", String(Boolean(message)));
+        control.closest(".contact-field")?.classList.toggle("has-error", Boolean(message));
+        error.textContent = message;
+        error.hidden = !message;
+    }
+
+    function validateRequiredField(field, missingMessage) {
+        if (!field.value.trim()) {
+            showFieldError(field, missingMessage);
+        } else if (field === email && !field.validity.valid) {
+            showFieldError(field, "Je potřeba zadat platnou e-mailovou adresu.");
+        } else {
+            showFieldError(field, field.validity.tooLong ? "Text je příliš dlouhý." : "");
+        }
+    }
+
+    requiredFields.forEach((missingMessage, field) => {
+        field.addEventListener("blur", () => validateRequiredField(field, missingMessage));
+        field.addEventListener("input", () => {
+            if (field.getAttribute("aria-invalid") === "true") validateRequiredField(field, missingMessage);
+        });
+    });
+
+    projectGroup.addEventListener("focusout", event => {
+        if (!projectGroup.contains(event.relatedTarget) && !projectGroup.querySelector("input:checked")) {
+            showFieldError(projectGroup, "Chybí výběr typu projektu.");
+        }
+    });
+
+    projectGroup.addEventListener("change", event => {
+        if (event.target.name === "project_type") showFieldError(projectGroup);
+    });
+
+    function openInquiry(trigger) {
+        if (dialog.open) return;
+
+        opener = trigger;
+        previousOverflow = document.documentElement.style.overflow;
+        clearStatus();
+        updateFollowups();
+        dialog.showModal();
+        document.documentElement.style.overflow = "hidden";
+    }
+
+    const inquiryButtons = document.querySelectorAll("[data-web-inquiry-open]");
+    inquiryButtons.forEach(button => {
+        button.addEventListener("click", () => openInquiry(button));
+    });
+
+    contactModal?.querySelector("[data-contact-web-inquiry]")?.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !contactModal.open) return;
+
+        event.preventDefault();
+        const trigger = activeContactButton ?? inquiryButtons[0];
+        contactModal.addEventListener("close", () => openInquiry(trigger), { once: true });
+        contactModal.close();
+    });
+
+    if (new URLSearchParams(window.location.search).get("poptavka") === "web") {
+        openInquiry(inquiryButtons[0]);
+    }
+
+    dialog.querySelectorAll("[data-web-inquiry-close]").forEach(button => {
+        button.addEventListener("click", () => dialog.close());
+    });
+
+    dialog.querySelectorAll("[data-web-inquiry-help]").forEach(button => {
+        const original = document.getElementById(`web-help-${button.dataset.webInquiryHelp}`);
+        const explanation = original.cloneNode(true);
+        explanation.id = button.getAttribute("popovertarget");
+        dialog.append(explanation);
+    });
+
+    const guide = dialog.querySelector("[data-web-inquiry-guide]");
+    guide.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        dialog.addEventListener("close", () => {
+            history.replaceState(history.state, "", guide.href);
+            const heading = document.querySelector("main h1");
+            heading?.setAttribute("tabindex", "-1");
+            heading?.focus({ preventScroll: true });
+            window.scrollTo(0, 0);
+        }, { once: true });
+        dialog.close();
+    });
+
+    dialog.querySelector("[data-web-inquiry-contact]").addEventListener("click", () => {
+        switchToContact = true;
+        dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+        document.documentElement.style.overflow = previousOverflow;
+        opener?.focus();
+
+        if (switchToContact) {
+            switchToContact = false;
+            openContactButtons[0]?.click();
+            if (contactModal?.open) activeContactButton = opener;
+        }
+    });
+
+    form.addEventListener("change", updateFollowups);
+    function updateSubmitState() {
+        submitButton.disabled = isSending || !form.matches(":valid") || !name.value.trim() || !goal.value.trim();
+    }
+
+    form.addEventListener("input", () => {
+        clearStatus();
+        updateSubmitState();
+    });
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+        updateSubmitState();
+        if (submitButton.disabled) return;
+
+        isSending = true;
+        updateSubmitState();
+        submitButton.classList.add("is-loading");
+        form.setAttribute("aria-busy", "true");
+        submitLabel.textContent = "Odesílám…";
+        clearStatus();
+
+        try {
+            const payload = new FormData(form);
+            try {
+                payload.set("recaptcha_token", await getContactRecaptchaToken("web_inquiry"));
+            } catch {
+                status.textContent = "Ověření proti spamu se nepodařilo načíst. Obnovte stránku a zkuste to znovu.";
+                return;
+            }
+
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: payload
+            });
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true) {
+                status.textContent = result.message || "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu.";
+                return;
+            }
+
+            form.reset();
+            requiredFields.forEach((_, field) => showFieldError(field));
+            showFieldError(projectGroup);
+            updateFollowups();
+            status.textContent = result.confirmationSent
+                ? "Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů."
+                : "Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.";
+        } catch {
+            status.textContent = "Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.";
+        } finally {
+            isSending = false;
+            submitButton.classList.remove("is-loading");
+            form.removeAttribute("aria-busy");
+            submitLabel.textContent = "Odeslat poptávku";
+            updateSubmitState();
+        }
+    });
+})();
+
+// ===== Required-fields hint =====
+document.querySelectorAll(".contact-submit-control").forEach(control => {
+    const trigger = control.querySelector(".contact-submit-hint-trigger");
+    const hint = control.querySelector(".contact-submit-hint");
+
+    function closeHint() {
+        trigger.setAttribute("aria-expanded", "false");
+    }
+
+    trigger.addEventListener("click", () => {
+        const open = trigger.getAttribute("aria-expanded") !== "true";
+        control.classList.remove("is-hint-dismissed");
+        trigger.setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", event => {
+        if (!control.contains(event.target)) closeHint();
+    });
+
+    control.addEventListener("pointerleave", () => {
+        control.classList.remove("is-hint-dismissed");
+    });
+
+    control.addEventListener("focusout", () => {
+        control.classList.remove("is-hint-dismissed");
+        closeHint();
+    });
+
+    const dialog = control.closest("dialog");
+    dialog.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || getComputedStyle(hint).visibility !== "visible") return;
+
+        event.preventDefault();
+        closeHint();
+        control.classList.add("is-hint-dismissed");
+    });
+
+    dialog.addEventListener("close", closeHint);
+});

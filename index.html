@@ -113,18 +113,23 @@
     <main id="top" class="page-content">
         <section class="landing-hero container" aria-labelledby="landing-title">
             <h1 id="landing-title">
-                <span>Complex workflows</span>
-                <span>Clear solutions</span>
+                <span>Engage. Simplify. Guide.</span>
             </h1>
 
             <figure class="landing-portrait">
                 <img src="Pictures/martin-winter-hero.png" alt="Martin Winter" width="362"
                     height="362">
-                <figcaption>Martin Winter</figcaption>
             </figure>
 
             <div class="landing-hero-action">
-                <p>I design digital products that simplify complex work and build custom websites.</p>
+                <p>I design digital products people want to come back to. They make work easier, organise information clearly and help
+                people find their way quickly.</p>
+
+                <div class="landing-hero-signature">
+                    <span class="landing-hero-name">Martin Winter</span>
+                    <span class="landing-hero-cities">Prague &amp; Berlin</span>
+                </div>
+
                 <button class="btn-full" type="button" id="openContactModal" data-contact-open aria-haspopup="dialog"
                     aria-controls="contactModal">
                     Discuss your project
@@ -235,7 +240,10 @@
         <section id="projects" class="landing-projects container" aria-labelledby="projects-title">
             <div class="landing-projects-header">
                 <h2 id="projects-title">Design in practice</h2>
-                <a class="btn-text" href="./portfolio/">View the full portfolio</a>
+                <a class="btn-text" href="./portfolio/">
+                    Portfolio
+                    <img src="Pictures/icon_forward.svg" alt="" width="24" height="24">
+                </a>
             </div>
 
             <p class="header-text">
@@ -244,14 +252,6 @@
             </p>
 
             <div class="landing-projects-grid">
-                <article class="landing-project landing-project-wide">
-                    <div class="prose">
-                        <h3>Dyzajn market</h3>
-                        <p class="header-text">Product design and workflow improvement</p>
-                        <p>I designed a digital tool to help the team organise a design market and keep track
-                            of their work.</p>
-                    </div>
-                </article>
 
                 <article class="landing-project landing-project-card landing-project-fleet">
                     <div class="landing-project-content">
@@ -322,7 +322,7 @@
                         adds value to the team. His openness to adjustments and adaptability when requirements
                         change further simplify collaboration, even under tight deadlines.
                     </blockquote>
-                    <figcaption><strong>Vojta</strong> · Software developer</figcaption>
+                    <figcaption><strong>Vojta</strong> &bull; Software developer</figcaption>
                 </figure>
 
                 <figure class="landing-testimonial">
@@ -331,7 +331,7 @@
                         collaborated closely with Product Owners and developers to deliver high-quality
                         enterprise products.
                     </blockquote>
-                    <figcaption><strong>Christian</strong> · CEO and company owner</figcaption>
+                    <figcaption><strong>Christian</strong> &bull; CEO and company owner</figcaption>
                 </figure>
 
                 <figure class="landing-testimonial">
@@ -339,7 +339,7 @@
                         Martin’s communication skills are well-thought-out—he presents ideas with a can-do
                         attitude, convincing through logic, data, and user testing results.
                     </blockquote>
-                    <figcaption><strong>Olga</strong> · Platform manager</figcaption>
+                    <figcaption><strong>Olga</strong> &bull; Platform manager</figcaption>
                 </figure>
             </div>
         </section>
@@ -470,11 +470,7 @@
                             </label>
 
                             <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                                aria-describedby="contactNameHint" required autofocus>
-
-                            <span class="contact-field-hint" id="contactNameHint">
-                                Your name helps me address you personally in my reply.
-                            </span>
+                                placeholder="Name for my reply" required>
 
                         </div>
 
@@ -484,11 +480,7 @@
                             </label>
 
                             <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
-
-                            <span class="contact-field-hint" id="contactEmailHint">
-                                I’ll send a confirmation and reply to this address.
-                            </span>
+                                placeholder="For confirmation and reply" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
                         </div>
 
                         <div class="contact-field contact-field-wide">
@@ -560,11 +552,11 @@
         </p>
 
         <div class="cookie-actions">
-            <button class="btn-outlined" type="button" id="rejectAnalytics">
+            <button class="btn-text" type="button" id="rejectAnalytics">
                 Reject analytics
             </button>
 
-            <button class="btn-outlined" type="button" id="acceptAnalytics">
+            <button class="btn-tonal" type="button" id="acceptAnalytics">
                 Accept analytics
             </button>
         </div>

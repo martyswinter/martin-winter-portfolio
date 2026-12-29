@@ -5,8 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>O mně · Martin Winter | Winter UX</title>
-    <meta name="description" content="Martin Winter, Product Designer. Moje cesta od zákaznické podpory k návrhu digitálních produktů a spolupráci s vývojem.">
+    <title>O mně &bull; Martin Winter | Winter UX</title>
+    <meta name="description" content="Martin Winter. Moje cesta od zákaznické podpory k návrhu digitálních produktů a spolupráci s vývojem.">
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&amp;family=Sansation:wght@400;700&amp;display=swap">
@@ -22,7 +22,15 @@
                     <img class="navbar-logo-image" src="../../Pictures/logo_wux.png" alt="">
                 </a>
                 <div class="navbar-links" id="primary-navigation">
-                    <a class="btn-text" href="../#sluzby">Služby</a>
+                    <a class="btn-text" href="../">Home</a>
+                    <details class="nav-services">
+                        <summary class="btn-text">Služby</summary>
+                        <ul class="nav-services-options">
+                            <li><a class="btn-text" href="../#produktovy-design">Produktový design</a></li>
+                            <li><a class="btn-text" href="../weby/">Weby na míru</a></li>
+                            <li><a class="btn-text" href="../#ux-analyza">UX analýza</a></li>
+                        </ul>
+                    </details>
                     <a class="btn-text" href="../portfolio/">Portfolio</a>
                     <a class="btn-text" href="./" aria-current="page">O mně</a>
                     <details class="nav-language">
@@ -120,7 +128,7 @@
                 <h3>Dostupnost</h3>
 
                 <p class="header">
-                    Na volné noze · Plný úvazek
+                    Na volné noze &bull; Plný úvazek
                 </p>
             </div>
 
@@ -176,8 +184,10 @@
             <form id="contact-form" action="../../send-contact.php" method="post">
                 <div class="contact-modal-scroll">
                     <p class="contact-modal-intro">
-                        Máš v hlavě projekt nebo otázku? Napiš mi a já se ti do dvou pracovních dnů ozvu.
+                        Máte obecný dotaz? Napište mi a já se ozvu do dvou pracovních dnů.
                     </p>
+                    <p class="contact-modal-intro">Má jít o web na míru?
+                        <a class="contact-dialog-link" data-contact-web-inquiry href="../weby/?poptavka=web">Otevřít poptávku webu</a>.</p>
 
                     <p class="contact-form-hint">
                         Všechna pole jsou povinná.
@@ -187,34 +197,26 @@
 
                         <div class="contact-field">
                             <label for="contactName">
-                                Jak tě mám oslovovat?
+                                Jméno nebo název firmy *
                             </label>
 
                             <input type="text" id="contactName" name="name" autocomplete="name" maxlength="100"
-                                aria-describedby="contactNameHint" required autofocus>
-
-                            <span class="contact-field-hint" id="contactNameHint">
-                                Díky tvému jménu tě mohu v odpovědi oslovit osobně.
-                            </span>
+                                placeholder="Např. Jana Nováková" required>
 
                         </div>
 
                         <div class="contact-field">
                             <label for="contactEmail">
-                                Tvůj e-mail
+                                E-mail pro odpověď *
                             </label>
 
                             <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254"
-                                aria-describedby="contactEmailHint" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
-
-                            <span class="contact-field-hint" id="contactEmailHint">
-                                Na tuto adresu ti pošlu potvrzení a odpověď.
-                            </span>
+                                placeholder="Pro potvrzení a odpověď" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" required>
                         </div>
 
                         <div class="contact-field contact-field-wide">
                             <label for="contactMessage">
-                                Tvoje zpráva
+                                Zpráva *
                             </label>
 
                             <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
@@ -223,7 +225,7 @@
                     </div>
 
                     <p class="contact-privacy">
-                        Když mi napíšete, použiji váš e-mail a obsah zprávy k vyřízení dotazu
+                        E-mail a obsah zprávy použiju k vyřízení dotazu
                         a případné navazující komunikaci. Tyto údaje uchovávám 12 měsíců
                         od vyřízení dotazu.
                     </p>
@@ -239,13 +241,20 @@
                         Zrušit
                     </button>
 
-                    <button class="btn-full" type="submit" id="contactSubmit" disabled>
-                        <span class="contact-submit-label">
-                            Odeslat zprávu
-                        </span>
+                    <div class="contact-submit-control">
+                        <button class="btn-full" type="submit" id="contactSubmit" disabled>
+                            <span class="contact-submit-label">
+                                Odeslat zprávu
+                            </span>
 
-                        <span class="contact-submit-loader" aria-hidden="true"></span>
-                    </button>
+                            <span class="contact-submit-loader" aria-hidden="true"></span>
+                        </button>
+                        <button class="contact-submit-hint-trigger" type="button" aria-label="Proč nelze odeslat?"
+                            aria-controls="contactSubmitHint" aria-describedby="contactSubmitHint" aria-expanded="false"></button>
+                        <span class="contact-submit-hint" id="contactSubmitHint" role="tooltip">
+                            Vyplňte povinná (*) pole a tlačítko se aktivuje.
+                        </span>
+                    </div>
                 </div>
 
             </form>
@@ -256,7 +265,7 @@
                     <h3>Děkuji za zprávu!</h3>
 
                     <p>
-                        Tvoje zpráva byla odeslána. Brzy obdržíš potvrzení e-mailem. Ozvu se ti, jakmile to bude možné.
+                        Zpráva byla odeslána. Potvrzení přijde e-mailem. Ozvu se do dvou pracovních dnů.
                     </p>
                 </div>
 
@@ -279,21 +288,23 @@
     <h2 id="cookieTitle">Analytické cookies</h2>
 
     <p>
-        S vaším souhlasem používám Google Analytics, abych zjistil, jak návštěvníci web používají a co můžu zlepšit. Analytické cookies můžete přijmout nebo odmítnout. Svou volbu můžete kdykoli změnit přes „Nastavení cookies“ v patičce.
+        S vaším souhlasem používám Google Analytics pouze k měření návštěvnosti a používání tohoto webu,
+        abych věděl, co můžu zlepšit. Analytiku můžete přijmout nebo odmítnout a svou volbu kdykoli změnit
+        přes „Nastavení cookies“ v patičce.
     </p>
 
     <div class="cookie-actions">
-        <button class="btn-outlined" type="button" id="rejectAnalytics">
+        <button class="btn-text" type="button" id="rejectAnalytics">
             Odmítnout analytiku
         </button>
 
-        <button class="btn-outlined" type="button" id="acceptAnalytics">
+        <button class="btn-tonal" type="button" id="acceptAnalytics">
             Přijmout analytiku
         </button>
     </div>
 </section>
 
-<script src="../../script.js?v=20261020-1625"></script>
+<script src="../../script.js?v=cs-contact-copy"></script>
 </body>
 
 </html>
