@@ -24,7 +24,7 @@
                 <div class="navbar-links" id="primary-navigation">
                     <a class="btn-text" href="../">Domů</a>
                     <details class="nav-services">
-                        <summary class="btn-text">Služby</summary>
+                        <summary class="btn-text">Služby: Weby na míru</summary>
                         <ul class="nav-services-options">
                             <li><a class="btn-text" href="../#produktovy-design">Produktový design</a></li>
                             <li><a class="btn-text" href="./" aria-current="page">Weby na míru</a></li>
@@ -108,6 +108,7 @@
                             projdeme před kódováním.</li>
                         <li><strong>Realizace:</strong> schválený návrh nakóduju, vložím dodané texty a obrázky a ověřím,
                             že se stránka správně zobrazuje na různých šířkách.</li>
+                        <li><strong><span class="web-term">Základní přístupnost<button type="button" class="web-term-help" popovertarget="web-help-basic-accessibility" aria-label="Co zahrnuje základní přístupnost?"></button></span>:</strong> Při návrhu a realizaci dbám na čitelnost textu, dostatečný kontrast a ovládání webu klávesnicí.</li>
                         <li><strong>Předání:</strong> dostanete hotový web a zdrojový kód připravený k nasazení.</li>
                     </ul>
                     <p>Cena je bez DPH.</p>
@@ -191,11 +192,8 @@
                         <div class="prose">
                             <p><strong class="eyebrow">Základ</strong> &bull; Po schválení návrhu vytvořím web v dohodnutém rozsahu,
                                 vložím dodané podklady a ověřím zobrazení na počítači i mobilu.</p>
-                            <p><strong class="eyebrow">Navíc</strong> &bull; Kontaktní formulář, redakční systém, automatizace nebo
-                                napojení na další služby. U formuláře nastavím doručování zpráv, ochranu proti spamu
-                                pomocí <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="Co je reCAPTCHA?"></button></span> a doručování otestuju. Pokud ještě nemáte schránku pro příjem zpráv a váš
-                                hosting ji umožňuje zřídit, nastavím ji v rámci realizace formuláře a pomůžu ji připojit
-                                k e-mailovému klientovi. U redakčního systému nastavím také přístupy.</p>
+                            <p><strong class="eyebrow">Navíc</strong> &bull; Můžu přidat kontaktní formulář, redakční systém, automatizaci nebo napojení na další služby. U formuláře nastavím a otestuju doručování zpráv a zapojím ochranu proti spamu pomocí <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="Co je reCAPTCHA?"></button></span>. Pokud ještě nemáte schránku pro příjem zpráv a váš hosting ji umožňuje zřídit, nastavím ji v rámci realizace formuláře a pomůžu ji připojit k e-mailovému klientovi. U redakčního systému nastavím také přístupy.</p>
+                            <p>Součástí domluveného rozsahu může být i kontrola a úprava přístupnosti podle <span class="web-term">WCAG 2.2 na úrovni AA<button type="button" class="web-term-help" popovertarget="web-help-wcag-aa" aria-label="Co znamená WCAG 2.2 na úrovni AA?"></button></span>. Zkontroluju dodané texty, obrázky a další podklady z hlediska přístupnosti. Potřebné úpravy zapracujeme do návrhu a vývoje. Na hotovém webu pak ověřím, zda domluvené stránky a funkce splňují požadavky této úrovně.</p>
                         </div>
                     </details>
                 </li>
@@ -296,6 +294,14 @@
             Doména je adresa webu, třeba vasefirma.cz. Registruje se na vás nebo vaši firmu a poplatek
             za její prodloužení se obvykle platí ročně (cca 200–450&nbsp;Kč za .cz nebo 300–400&nbsp;Kč za .eu,
             včetně DPH).
+        </p>
+
+        <p id="web-help-basic-accessibility" class="web-term-panel" popover>
+            Text navrhnu tak, aby se dobře četl a měl dostatečný kontrast vůči pozadí. Odkazy, tlačítka a další ovládací prvky půjde používat i klávesnicí a vždy bude vidět, který prvek je právě vybraný.
+        </p>
+
+        <p id="web-help-wcag-aa" class="web-term-panel" popover>
+            WCAG jsou mezinárodní pravidla pro přístupnost webu. Úroveň AA zahrnuje například požadavky na kontrast, ovládání klávesnicí, používání čteček obrazovky a srozumitelné chybové hlášky ve formulářích.
         </p>
 
         <p id="web-help-source-code" class="web-term-panel" popover>
@@ -637,6 +643,7 @@
                                 </div>
                                 <label><input type="checkbox" name="services[]" value="content"> Příprava nebo úprava textů či grafiky</label>
                                 <label><input type="checkbox" name="services[]" value="research"> Rešerše a analýza konkurence</label>
+                                <label><input type="checkbox" name="services[]" value="accessibility-audit"> Kontrola a úpravy přístupnosti (WCAG 2.2 AA)</label>
                                 <label><input type="checkbox" name="services[]" value="legal-content"> Zapracování povinných informací</label>
                                 <label><input type="checkbox" name="services[]" value="automation"> Propojení s dalšími službami nebo automatizace</label>
                                 <label><input type="checkbox" name="services[]" value="maintenance"> Průběžná správa a údržba webu</label>

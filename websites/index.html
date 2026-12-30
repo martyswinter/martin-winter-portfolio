@@ -24,7 +24,7 @@
                 <div class="navbar-links" id="primary-navigation">
                     <a class="btn-text" href="../">Home</a>
                     <details class="nav-services">
-                        <summary class="btn-text">Services</summary>
+                        <summary class="btn-text">Services: Custom websites</summary>
                         <ul class="nav-services-options">
                             <li><a class="btn-text" href="../#product-design">Product design</a></li>
                             <li><a class="btn-text" href="./" aria-current="page">Custom websites</a></li>
@@ -102,6 +102,7 @@
                         <li><strong>Colours and interface:</strong> I match the colours, buttons and links to your brand.</li>
                         <li><strong>Figma design:</strong> I design the desktop and mobile layouts and review them with you before development.</li>
                         <li><strong>Development:</strong> I build the approved design, add the supplied copy and images, and check the page at different screen widths.</li>
+                        <li><strong><span class="web-term">Accessibility basics<button type="button" class="web-term-help" popovertarget="web-help-basic-accessibility" aria-label="What do the accessibility basics cover?"></button></span>:</strong> I design and build for readable text, sufficient contrast and keyboard navigation.</li>
                         <li><strong>Handover:</strong> You get the finished site and source code, ready for deployment.</li>
                     </ul>
                     <p>The price excludes VAT.</p>
@@ -175,7 +176,8 @@
                         </summary>
                         <div class="prose">
                             <p><strong class="eyebrow">Included</strong> &bull; Once the design is approved, I build the agreed site, add the supplied materials and check how it looks on desktop and mobile.</p>
-                            <p><strong class="eyebrow">Optional extra</strong> &bull; A contact form, content management system, automation or integration with other services. For a contact form, I set up and test email delivery and configure spam protection with <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="What is reCAPTCHA?"></button></span>. If you need a mailbox and your hosting plan supports one, I’ll set it up as part of the form work and help connect it to your email app. For a content management system, I also set up access.</p>
+                            <p><strong class="eyebrow">Optional extra</strong> &bull; I can add a contact form, a content management system, automation or integrations with other services. For a contact form, I set up and test email delivery and configure spam protection with <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="What is reCAPTCHA?"></button></span>. If you need a mailbox and your hosting plan supports one, I’ll set it up as part of the form work and help connect it to your email app. For a content management system, I also set up access.</p>
+                            <p>The agreed scope can also include an accessibility review and improvements against <span class="web-term">WCAG 2.2 Level AA<button type="button" class="web-term-help" popovertarget="web-help-wcag-aa" aria-label="What is WCAG 2.2 Level AA?"></button></span>. I’ll review the supplied text, images and other materials for accessibility. We’ll incorporate the necessary changes into the design and development, then I’ll check whether the agreed pages and features on the finished site meet the requirements for that level.</p>
                         </div>
                     </details>
                 </li>
@@ -260,6 +262,14 @@
 
         <p id="web-help-domain" class="web-term-panel" popover>
             A domain is your website’s address, such as example.com. It’s registered to you or your business and usually renewed annually. Renewal costs are roughly CZK&nbsp;200–450 for .cz or CZK&nbsp;300–400 for .eu, including VAT.
+        </p>
+
+        <p id="web-help-basic-accessibility" class="web-term-panel" popover>
+            I design for readable text with sufficient contrast against the background. Visitors can use links, buttons and other controls with a keyboard and see which control is currently focused.
+        </p>
+
+        <p id="web-help-wcag-aa" class="web-term-panel" popover>
+            WCAG are international web accessibility guidelines. Level AA covers areas such as contrast, keyboard use, screen reader support and clear error messages in forms.
         </p>
 
         <p id="web-help-source-code" class="web-term-panel" popover>
@@ -585,6 +595,7 @@
                                 </div>
                                 <label><input type="checkbox" name="services[]" value="content"> Writing or editing copy or preparing graphics</label>
                                 <label><input type="checkbox" name="services[]" value="research"> Research and competitor analysis</label>
+                                <label><input type="checkbox" name="services[]" value="accessibility-audit"> Accessibility review and improvements (WCAG 2.2 AA)</label>
                                 <label><input type="checkbox" name="services[]" value="legal-content"> Adding required website information</label>
                                 <label><input type="checkbox" name="services[]" value="automation"> Integrations or automation</label>
                                 <label><input type="checkbox" name="services[]" value="maintenance"> Ongoing website management and maintenance</label>

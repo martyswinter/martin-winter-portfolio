@@ -12,8 +12,6 @@
     grid-template-columns: var(--icon-button-size) minmax(0, 1fr) var(--icon-button-size);
     align-items: center;
     gap: 12px;
-
-    overflow: hidden;
 }
 
 .workflow-stage {
@@ -39,6 +37,7 @@
     width: 100%;
     height: clamp(240px, 38vw, 440px);
     padding: 0;
+    overflow: clip;
 
     border: none;
     border-radius: 0;
@@ -92,7 +91,7 @@
     flex-shrink: 0;
 }
 
-.workflow-arrow:disabled {
+.workflow-arrow[aria-disabled="true"] {
     opacity: 0.3;
     cursor: default;
 }
@@ -199,6 +198,7 @@
 .workflow-lightbox-view {
     min-width: 0;
     min-height: 120px;
+    overflow: clip;
     touch-action: pan-y pinch-zoom;
 }
 
@@ -260,12 +260,12 @@
     height: 16px;
 }
 
-.workflow-lightbox-arrow:disabled {
+.workflow-lightbox-arrow[aria-disabled="true"] {
     opacity: .3;
     cursor: default;
 }
 
-.workflow-lightbox-arrow:hover:not(:disabled) {
+.workflow-lightbox-arrow:hover:not([aria-disabled="true"]) {
     background: var(--color-surface);
 }
 

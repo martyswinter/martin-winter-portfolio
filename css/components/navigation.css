@@ -271,9 +271,14 @@
     justify-content: flex-start;
 }
 
-.nav-services-options [aria-current="page"] {
+.landing-nav .btn-text:is([aria-current="page"], [aria-current="true"]),
+.landing-nav .nav-services:has(.nav-services-options [aria-current="page"]) > summary {
     text-decoration: underline;
     text-underline-offset: 0.2em;
+}
+
+.landing-nav .nav-services:has(.nav-services-options [aria-current="page"]) > summary.btn-text {
+    white-space: normal;
 }
 
 @media (max-width: 768px) {
@@ -294,6 +299,10 @@
 }
 
 @media (min-width: 821px) and (max-width: 960px) {
+    .landing-nav .nav-services:has(.nav-services-options [aria-current="page"]) > summary.btn-text {
+        max-inline-size: 12rem;
+    }
+
     .landing-nav:has(.nav-services) {
         padding-inline: var(--space-16);
         grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
@@ -308,5 +317,40 @@
     .nav-services > summary::after {
         background: ButtonText;
         forced-color-adjust: none;
+    }
+}
+
+/* Shared opening and closing motion for navigation dropdowns. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports selector(details::details-content) {
+        .landing-nav :is(.nav-services, .nav-language)::details-content {
+            transition: content-visibility 160ms allow-discrete;
+        }
+
+        .landing-nav :is(.nav-services-options, .nav-language-options) {
+            opacity: 0;
+            translate: 0 -0.25rem;
+            pointer-events: none;
+            transition: opacity 160ms ease, translate 160ms ease;
+        }
+
+        .landing-nav details[open] > :is(.nav-services-options, .nav-language-options) {
+            opacity: 1;
+            translate: 0;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 768px) {
+            .landing-nav :is(.nav-services, .nav-language)::details-content {
+                block-size: 0;
+                overflow: clip;
+                interpolate-size: allow-keywords;
+                transition: block-size 160ms ease, content-visibility 160ms allow-discrete;
+            }
+
+            .landing-nav :is(.nav-services, .nav-language)[open]::details-content {
+                block-size: auto;
+            }
+        }
     }
 }

@@ -24,6 +24,7 @@ expansiveTiles.forEach(tile => {
     function openTile() {
 
         tile.classList.add("expanded");
+        body.inert = false;
 
         // vypočítá aktuální výšku obsahu
         body.style.maxHeight = body.scrollHeight + "px";
@@ -41,6 +42,11 @@ expansiveTiles.forEach(tile => {
 
         toggleButton.textContent = moreLabel;
         toggleButton.setAttribute("aria-expanded", "false");
+
+        if (body.contains(document.activeElement)) {
+            toggleButton.focus();
+        }
+        body.inert = true;
     }
 
 
@@ -333,7 +339,7 @@ if (contactModal && openContactButtons.length) {
             error.textContent = valid
                 ? ""
                 : (input.validity.typeMismatch || input.validity.patternMismatch)
-                    ? (german ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "Please enter a valid email address.")
+                    ? (lang === "cs" ? "Zadejte platnou e-mailovou adresu." : german ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "Please enter a valid email address.")
                     : input.validity.tooLong
                         ? (german ? "Bitte kürzen Sie diesen Text." : "Please shorten this text.")
                         : requiredMessages[input.id];
@@ -613,7 +619,51 @@ if (contactModal && openContactButtons.length) {
     }
 
 
-    const localizedWorkflow = document.documentElement.lang === "de" && document.querySelector(".landing-nav");
+    const workflowLabels = {
+        cs: {
+            preview: "Zvětšený náhled snímku",
+            close: "Zavřít náhled",
+            previous: "Předchozí snímek",
+            next: "Další snímek",
+            choose: "Vybrat snímek",
+            slide: (number, count) => "Zobrazit snímek " + number + " z " + count,
+        },
+        de: {
+            preview: "Vergrößerte Bildansicht",
+            close: "Bildansicht schließen",
+            previous: "Vorheriges Bild",
+            next: "Nächstes Bild",
+            choose: "Bild auswählen",
+            slide: (number, count) => "Bild " + number + " von " + count + " anzeigen",
+        },
+        en: {
+            preview: "Enlarged workflow screenshot",
+            close: "Close preview",
+            previous: "Previous screenshot",
+            next: "Next screenshot",
+            choose: "Choose screenshot",
+            slide: (number, count) => "Show screenshot " + number + " of " + count,
+        },
+    };
+    const labels = workflowLabels[document.documentElement.lang] ?? workflowLabels.en;
+
+    function updateWorkflowArrows(previous, next, index, length) {
+        const first = index === 0;
+        const last = index === length - 1;
+        const focused = document.activeElement;
+
+        for (const [arrow, unavailable] of [[previous, first], [next, last]]) {
+            if (!arrow) continue;
+            arrow.setAttribute("aria-disabled", String(unavailable));
+            arrow.tabIndex = unavailable ? -1 : 0;
+        }
+
+        if (first && !last && focused === previous) {
+            next?.focus({ preventScroll: true });
+        } else if (last && !first && focused === next) {
+            previous?.focus({ preventScroll: true });
+        }
+    }
 
     function animateSlide(element, direction) {
         if (
@@ -661,7 +711,7 @@ if (contactModal && openContactButtons.length) {
 
             dialog.setAttribute(
                 'aria-label',
-                'Enlarged workflow screenshot'
+                labels.preview
             );
 
             dialog.innerHTML = `
@@ -669,7 +719,7 @@ if (contactModal && openContactButtons.length) {
                     <button
                         class="contact-modal-close workflow-lightbox-close"
                         type="button"
-                        aria-label="Close image"
+                        aria-label="${labels.close}"
                         autofocus
                     >
                         <svg width="24" height="24" viewBox="0 0 24 24"
@@ -686,11 +736,11 @@ if (contactModal && openContactButtons.length) {
                 <div class="workflow-lightbox-view"><img alt=""></div>
                 <p class="workflow-lightbox-caption"></p>
                 <div class="workflow-lightbox-controls">
-                    <button class="workflow-lightbox-arrow" data-preview-prev type="button" aria-label="${localizedWorkflow ? "Vorheriges Bild" : "Previous screenshot"}">
+                    <button class="workflow-lightbox-arrow" data-preview-prev type="button" aria-label="${labels.previous}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6 9 12 15 18" /></svg>
                     </button>
-                    <div class="workflow-lightbox-dots" role="group" aria-label="${localizedWorkflow ? "Bild auswählen" : "Choose screenshot"}"></div>
-                    <button class="workflow-lightbox-arrow" data-preview-next type="button" aria-label="${localizedWorkflow ? "Nächstes Bild" : "Next screenshot"}">
+                    <div class="workflow-lightbox-dots" role="group" aria-label="${labels.choose}"></div>
+                    <button class="workflow-lightbox-arrow" data-preview-next type="button" aria-label="${labels.next}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6" /></svg>
                     </button>
                 </div>
@@ -722,7 +772,7 @@ if (contactModal && openContactButtons.length) {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'workflow-dot';
-                dot.setAttribute('aria-label', `${localizedWorkflow ? "Bild" : "Show screenshot"} ${i + 1} ${localizedWorkflow ? "von" : "of"} ${activePreview.slides.length}`);
+                dot.setAttribute('aria-label', labels.slide(i + 1, activePreview.slides.length));
                 dot.addEventListener('click', () => {
                     activePreview.show(i);
                     renderPreview(slide);
@@ -754,8 +804,7 @@ if (contactModal && openContactButtons.length) {
 
             opener = button;
             const currentIndex = activePreview.getIndex();
-            previewPrevious.disabled = currentIndex === 0;
-            previewNext.disabled = currentIndex === activePreview.slides.length - 1;
+            updateWorkflowArrows(previewPrevious, previewNext, currentIndex, activePreview.slides.length);
             previewDots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === currentIndex)));
         }
 
@@ -779,7 +828,7 @@ if (contactModal && openContactButtons.length) {
             show(nextIndex);
             renderPreview(slides[nextIndex]);
 
-            animateSlide(previewView, direction);
+            animateSlide(largeImage, direction);
         }
 
         closeButton.addEventListener('click', () => {
@@ -892,18 +941,12 @@ if (contactModal && openContactButtons.length) {
                     );
                 });
 
-                if (previous) {
-                    previous.disabled = index === 0;
-                }
-
-                if (next) {
-                    next.disabled = index === slides.length - 1;
-                }
+                updateWorkflowArrows(previous, next, index, slides.length);
 
                 requestAnimationFrame(updateAccordion);
 
                 animateSlide(
-                    stage,
+                    slides[index].querySelector('.workflow-image-button img'),
                     Math.sign(index - previousIndex)
                 );
             }
@@ -917,7 +960,7 @@ if (contactModal && openContactButtons.length) {
 
                 dot.setAttribute(
                     'aria-label',
-                    `${localizedWorkflow ? "Bild" : "Show screenshot"} ${i + 1} ${localizedWorkflow ? "von" : "of"} ${slides.length}`
+                    labels.slide(i + 1, slides.length)
                 );
 
                 dot.addEventListener('click', () => show(i));
@@ -952,11 +995,11 @@ if (contactModal && openContactButtons.length) {
 
             // Šipky carouselu
             previous?.addEventListener('click', () => {
-                show(index - 1);
+                if (index > 0) show(index - 1);
             });
 
             next?.addEventListener('click', () => {
-                show(index + 1);
+                if (index < slides.length - 1) show(index + 1);
             });
 
             // Klávesnice v carouselu
@@ -1457,3 +1500,139 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
 
     dialog.addEventListener("close", closeHint);
 });
+
+// ===== Landing page entrance =====
+(function initLandingMotion() {
+    const hero = document.querySelector(".landing-hero");
+    if (!hero) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) return;
+
+    const main = hero.parentElement;
+    const contact = document.querySelector(".landing-nav .navbar-email");
+    const groups = [
+        [".landing-services", "h2", ".landing-service"],
+        [".landing-about", "h2", ".prose > p, :scope > a"],
+        [".landing-projects", ".landing-projects-header", ".landing-project-card"],
+        [".landing-testimonials", "h2", ".landing-testimonial"],
+        [".landing-process", "h2", ".landing-process-step"],
+        [".landing-contact", null, ".landing-contact-panel"],
+    ];
+
+    const targets = new Map();
+    const headings = new Set();
+    const heroPause = 800;
+    const heroRevealDuration = 260;
+    const itemDuration = 300;
+    const itemStagger = 110;
+    let observer;
+    let heroTimer;
+    let contactTimer;
+    let contactDeadline = 0;
+
+    contact?.classList.add("landing-nav-contact-intro", "landing-reveal-pending");
+    contact?.addEventListener("focusin", revealContact, { once: true });
+
+    function revealContact() {
+        window.clearTimeout(contactTimer);
+        contact?.classList.replace("landing-reveal-pending", "landing-reveal-item");
+    }
+
+    function waitForContact(delay) {
+        if (!contact?.classList.contains("landing-reveal-pending")) return;
+
+        const now = performance.now();
+        contactDeadline = Math.max(contactDeadline, now + delay);
+        window.clearTimeout(contactTimer);
+        contactTimer = window.setTimeout(revealContact, Math.ceil(contactDeadline - now));
+    }
+
+    function startSectionReveal(delay = heroRevealDuration) {
+        if (motionPreference.matches) return;
+
+        if (observer) {
+            for (const item of targets.keys()) {
+                if (item.classList.contains("landing-reveal-pending")) observer.observe(item);
+            }
+        }
+        waitForContact(delay);
+    }
+
+    if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(entries => {
+            const visible = entries.filter(({ target, isIntersecting, intersectionRatio }) =>
+                isIntersecting && intersectionRatio >= 0.08 &&
+                target.classList.contains("landing-reveal-pending")
+            ).sort((a, b) => targets.get(a.target).order - targets.get(b.target).order);
+
+            const groupCounts = new Map();
+            for (const { target } of visible) {
+                const { section, heading } = targets.get(target);
+                const index = groupCounts.get(section) ?? 0;
+                const delay = index * itemStagger;
+                groupCounts.set(section, index + 1);
+
+                observer.unobserve(target);
+                heading?.classList.replace("landing-reveal-pending", "landing-reveal-item");
+                target.style.setProperty("--landing-reveal-delay", `${delay}ms`);
+                target.style.setProperty("--landing-reveal-duration", `${itemDuration}ms`);
+                target.classList.replace("landing-reveal-pending", "landing-reveal-card");
+                waitForContact(delay + itemDuration);
+            }
+        }, { threshold: 0.08 });
+
+        for (const [selector, headingSelector, itemSelector] of groups) {
+            const section = main.querySelector(selector);
+            const items = section?.querySelectorAll(itemSelector);
+            if (!items?.length) continue;
+
+            const heading = headingSelector ? section.querySelector(headingSelector) : null;
+            if (heading) {
+                headings.add(heading);
+                heading.classList.add("landing-reveal-pending");
+                heading.addEventListener("focusin", () => heading.classList.remove("landing-reveal-pending"));
+            }
+
+            for (const item of items) {
+                targets.set(item, { section, heading, order: targets.size });
+                item.classList.add("landing-reveal-pending");
+                item.addEventListener("focusin", () => {
+                    observer.unobserve(item);
+                    heading?.classList.remove("landing-reveal-pending");
+                    item.classList.remove("landing-reveal-pending", "landing-reveal-card");
+                });
+            }
+        }
+    }
+
+    function skipIntro() {
+        window.clearTimeout(heroTimer);
+        hero.classList.remove("landing-hero-intro");
+        hero.removeEventListener("focusin", skipIntro);
+        startSectionReveal();
+    }
+
+    motionPreference.addEventListener("change", event => {
+        if (!event.matches) return;
+
+        skipIntro();
+        observer?.disconnect();
+        for (const heading of headings) heading.classList.remove("landing-reveal-pending", "landing-reveal-item");
+        for (const item of targets.keys()) item.classList.remove("landing-reveal-pending", "landing-reveal-card");
+        revealContact();
+    });
+
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    const bounds = hero.getBoundingClientRect();
+    if (anchor?.closest("section") && !hero.contains(anchor) ||
+        bounds.bottom <= 0 || bounds.top >= window.innerHeight) {
+        startSectionReveal();
+        return;
+    }
+
+    hero.style.setProperty("--landing-hero-reveal-delay", `${heroPause}ms`);
+    hero.classList.add("landing-hero-intro");
+    hero.addEventListener("focusin", skipIntro);
+    heroTimer = window.setTimeout(startSectionReveal, heroPause);
+})();

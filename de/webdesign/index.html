@@ -24,7 +24,7 @@
                 <div class="navbar-links" id="primary-navigation">
                     <a class="btn-text" href="../">Startseite</a>
                     <details class="nav-services">
-                        <summary class="btn-text">Leistungen</summary>
+                        <summary class="btn-text">Leistungen: Individuelle Websites</summary>
                         <ul class="nav-services-options">
                             <li><a class="btn-text" href="../#produktovy-design">Produktdesign</a></li>
                             <li><a class="btn-text" href="./" aria-current="page">Individuelle Websites</a></li>
@@ -102,6 +102,7 @@
                         <li><strong>Farben und Gestaltung:</strong> Ich stimme Farben, Schaltflächen und Links auf Ihre Marke ab.</li>
                         <li><strong>Entwurf in Figma:</strong> Ich gestalte eine Version für Desktop und Mobilgeräte. Vor der Umsetzung gehen wir den Entwurf gemeinsam durch.</li>
                         <li><strong>Umsetzung:</strong> Ich setze den freigegebenen Entwurf um, füge die gelieferten Texte und Bilder ein und prüfe die Darstellung auf verschiedenen Bildschirmbreiten.</li>
+                        <li><strong><span class="web-term">Grundlegende Barrierefreiheit<button type="button" class="web-term-help" popovertarget="web-help-basic-accessibility" aria-label="Was umfasst die grundlegende Barrierefreiheit?"></button></span>:</strong> Bei Gestaltung und Umsetzung achte ich auf gut lesbare Texte, ausreichende Kontraste und die Bedienbarkeit per Tastatur.</li>
                         <li><strong>Übergabe:</strong> Sie erhalten die fertige Website und den Quellcode, bereit zur Veröffentlichung.</li>
                     </ul>
                     <p>Preis zzgl. MwSt.</p>
@@ -175,7 +176,8 @@
                         </summary>
                         <div class="prose">
                             <p><strong class="eyebrow">Inklusive</strong> &bull; Nach der Freigabe setze ich die Website im vereinbarten Umfang um, füge die gelieferten Inhalte ein und prüfe die Darstellung auf Desktop und Mobilgeräten.</p>
-                            <p><strong class="eyebrow">Optional</strong> &bull; Kontaktformular, Redaktionssystem, Automatisierungen oder Anbindung weiterer Dienste. Beim Kontaktformular richte ich den E-Mail-Versand und den Spamschutz mit <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="Was ist reCAPTCHA?"></button></span> ein und teste die Zustellung. Falls Sie noch kein Postfach haben und Ihr Hosting eines vorsieht, richte ich es mit dem Formular ein und helfe bei der Anbindung an Ihr E-Mail-Programm. Bei einem Redaktionssystem richte ich auch die Zugänge ein.</p>
+                            <p><strong class="eyebrow">Optional</strong> &bull; Ich kann ein Kontaktformular, ein Redaktionssystem, Automatisierungen oder die Anbindung weiterer Dienste ergänzen. Beim Kontaktformular richte ich den E-Mail-Versand ein, teste ihn und konfiguriere den Spamschutz mit <span class="web-term">reCAPTCHA<button type="button" class="web-term-help" popovertarget="web-help-recaptcha" aria-label="Was ist reCAPTCHA?"></button></span>. Falls Sie noch kein Postfach haben und Ihr Hosting eines vorsieht, richte ich es mit dem Formular ein und helfe bei der Anbindung an Ihr E-Mail-Programm. Bei einem Redaktionssystem richte ich auch die Zugänge ein.</p>
+                            <p>Zum vereinbarten Umfang können auch eine Prüfung und Anpassungen zur Barrierefreiheit nach <span class="web-term">WCAG 2.2, Stufe AA<button type="button" class="web-term-help" popovertarget="web-help-wcag-aa" aria-label="Was bedeutet WCAG 2.2, Stufe AA?"></button></span> gehören. Ich prüfe die gelieferten Texte, Bilder und weiteren Unterlagen auf Barrierefreiheit. Die nötigen Änderungen fließen in Gestaltung und Entwicklung ein. Anschließend prüfe ich an der fertigen Website, ob die vereinbarten Seiten und Funktionen die Anforderungen dieser Stufe erfüllen.</p>
                         </div>
                     </details>
                 </li>
@@ -260,6 +262,14 @@
 
         <p id="web-help-domain" class="web-term-panel" popover>
             Die Domain ist die Adresse der Website, etwa ihre-firma.eu. Sie wird auf Sie oder Ihr Unternehmen registriert. Die Verlängerung kostet bei den betrachteten Anbietern ca. 200–450&nbsp;CZK für .cz oder 300–400&nbsp;CZK für .eu pro Jahr inkl. MwSt.
+        </p>
+
+        <p id="web-help-basic-accessibility" class="web-term-panel" popover>
+            Ich achte auf gut lesbare Texte und ausreichenden Kontrast zum Hintergrund. Links, Schaltflächen und weitere Bedienelemente lassen sich per Tastatur bedienen. Dabei ist sichtbar, welches Element gerade den Fokus hat.
+        </p>
+
+        <p id="web-help-wcag-aa" class="web-term-panel" popover>
+            WCAG sind internationale Richtlinien für barrierefreie Webinhalte. Stufe AA umfasst zum Beispiel Anforderungen an Kontraste, Tastaturbedienung, die Nutzung mit Screenreadern und verständliche Fehlermeldungen in Formularen.
         </p>
 
         <p id="web-help-source-code" class="web-term-panel" popover>
@@ -586,6 +596,7 @@
                                 </div>
                                 <label><input type="checkbox" name="services[]" value="content"> Texte oder Grafiken erstellen oder bearbeiten</label>
                                 <label><input type="checkbox" name="services[]" value="research"> Recherche und Wettbewerbsanalyse</label>
+                                <label><input type="checkbox" name="services[]" value="accessibility-audit"> Barrierefreiheit prüfen und verbessern (WCAG 2.2 AA)</label>
                                 <label><input type="checkbox" name="services[]" value="legal-content"> Pflichtinformationen einarbeiten</label>
                                 <label><input type="checkbox" name="services[]" value="automation"> Weitere Dienste anbinden oder Abläufe automatisieren</label>
                                 <label><input type="checkbox" name="services[]" value="maintenance"> Laufende Betreuung und Pflege</label>

@@ -847,3 +847,64 @@
         background: ButtonText;
     }
 }
+
+/* Landing page entrance */
+@media (prefers-reduced-motion: no-preference) {
+    .landing-hero-intro > h1 {
+        animation: landing-reveal 350ms ease-out both;
+    }
+
+    .landing-hero-intro > :is(.landing-portrait, .landing-hero-action) {
+        animation: landing-reveal 260ms ease-out var(--landing-hero-reveal-delay) both;
+    }
+
+    .btn-full.navbar-email.landing-nav-contact-intro::before {
+        animation: none;
+        transform: none;
+    }
+
+    .navbar-email.landing-nav-contact-intro :is(.navbar-email-text, .navbar-email-icon) {
+        animation: none;
+        opacity: 1;
+    }
+
+    .landing-reveal-pending {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .landing-reveal-item {
+        animation: landing-reveal 260ms ease-out both;
+    }
+
+    .landing-reveal-item:focus-visible {
+        animation: none;
+    }
+
+    .landing-reveal-card {
+        --landing-reveal-x: -0.75rem;
+        animation: landing-reveal var(--landing-reveal-duration, 300ms) ease-out var(--landing-reveal-delay, 0ms) both;
+    }
+
+    .landing-reveal-card:is(.landing-service, .landing-project-card, .landing-process-step, .landing-contact-panel) {
+        --landing-reveal-x: 0;
+        --landing-reveal-scale: 0.94;
+    }
+
+    .landing-reveal-card:focus-within {
+        animation: none;
+    }
+}
+
+@keyframes landing-reveal {
+    from {
+        opacity: 0;
+        translate: var(--landing-reveal-x, 0) 0;
+        scale: var(--landing-reveal-scale, 1);
+    }
+    to {
+        opacity: 1;
+        translate: 0;
+        scale: 1;
+    }
+}

@@ -88,8 +88,6 @@
 
 .nav-language-current {
     cursor: default;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
 }
 
 .nav-language :is(summary, a):focus-visible {
