@@ -217,3 +217,13 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+.navbar-contact-seen .btn-full.navbar-email::before {
+    animation: none;
+    transform: none;
+}
+
+.navbar-contact-seen .navbar-email :is(.navbar-email-text, .navbar-email-icon) {
+    animation: none;
+    opacity: 1;
+}

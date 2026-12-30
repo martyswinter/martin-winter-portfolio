@@ -202,11 +202,13 @@
     }
 }
 
-@media (min-width: 821px) {
+@media (min-width: 769px) {
     .landing-nav {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
         align-items: center;
+        gap: var(--space-16);
+        padding-inline-end: var(--space-32);
     }
 
     .landing-nav .navbar-left {
@@ -219,10 +221,16 @@
 
     .landing-nav .navbar-links {
         justify-self: center;
+        max-inline-size: 100%;
     }
 
     .landing-nav .navbar-right {
         justify-self: end;
+        white-space: nowrap;
+    }
+
+    .landing-nav .nav-language {
+        flex: none;
     }
 }
 
@@ -298,18 +306,42 @@
     }
 }
 
-@media (min-width: 821px) and (max-width: 960px) {
-    .landing-nav .nav-services:has(.nav-services-options [aria-current="page"]) > summary.btn-text {
-        max-inline-size: 12rem;
-    }
-
-    .landing-nav:has(.nav-services) {
-        padding-inline: var(--space-16);
-        grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
-    }
-
-    .landing-nav .navbar-links:has(.nav-services) {
+@media (min-width: 769px) and (max-width: 1200px) {
+    .landing-nav {
         gap: var(--space-8);
+        padding-inline: var(--space-16);
+    }
+
+    .landing-nav :is(.navbar-links, .navbar-right) {
+        gap: var(--space-8);
+    }
+
+    .landing-nav :is(.navbar-links > .btn-text, .nav-services > summary, .navbar-right > .nav-language > summary) {
+        font-size: 0.9375rem;
+        padding-inline: var(--space-8);
+    }
+
+    .landing-nav .nav-services {
+        min-inline-size: 0;
+    }
+
+    .landing-nav .nav-services:has(.nav-services-options [aria-current="page"]) > summary.btn-text {
+        inline-size: max-content;
+        max-inline-size: clamp(11rem, 18vw, 13.5rem);
+        white-space: nowrap;
+    }
+
+    .landing-nav .navbar-right > .navbar-email {
+        font-size: 0.9375rem;
+        max-inline-size: 9rem;
+    }
+
+    .landing-nav :is(.nav-services-label, .navbar-email-text) {
+        display: block;
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 

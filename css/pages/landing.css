@@ -503,6 +503,12 @@
 }
 
 /* Weby na míru */
+
+@media (min-width: 769px) {
+    .web-services-intro > .web-services-link {
+        display: none;
+    }
+}
 .container.web-services-narrow {
     max-width: 59.0625rem;
 }
@@ -858,14 +864,13 @@
         animation: landing-reveal 260ms ease-out var(--landing-hero-reveal-delay) both;
     }
 
-    .btn-full.navbar-email.landing-nav-contact-intro::before {
+    .btn-full.navbar-email.landing-nav-contact-intro.landing-reveal-pending::before,
+    .navbar-email.landing-nav-contact-intro.landing-reveal-pending :is(.navbar-email-text, .navbar-email-icon) {
         animation: none;
-        transform: none;
     }
 
-    .navbar-email.landing-nav-contact-intro :is(.navbar-email-text, .navbar-email-icon) {
+    .landing-nav-contact-intro.landing-reveal-item {
         animation: none;
-        opacity: 1;
     }
 
     .landing-reveal-pending {

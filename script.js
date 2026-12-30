@@ -1,3 +1,13 @@
+let animateNavbarContact = true;
+try {
+    const visitKey = "winter-ux:nav-contact-seen";
+    animateNavbarContact = sessionStorage.getItem(visitKey) !== "true";
+    sessionStorage.setItem(visitKey, "true");
+} catch {
+    // The animation can still play when session storage is unavailable.
+}
+document.documentElement.classList.toggle("navbar-contact-seen", !animateNavbarContact);
+
 // ===== Expansive Tile Accordion =====
 
 const expansiveTiles = document.querySelectorAll(".expansive-tile");
@@ -1523,7 +1533,7 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
     if (motionPreference.matches) return;
 
     const main = hero.parentElement;
-    const contact = document.querySelector(".landing-nav .navbar-email");
+    const contact = animateNavbarContact ? document.querySelector(".landing-nav .navbar-email") : null;
     const groups = [
         [".landing-services", "h2", ".landing-service"],
         [".landing-about", "h2", ".prose > p, :scope > a"],
@@ -1648,4 +1658,92 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
     hero.classList.add("landing-hero-intro");
     hero.addEventListener("focusin", skipIntro);
     heroTimer = window.setTimeout(startSectionReveal, heroPause);
+})();
+
+// ===== Subpage entrances =====
+(function initSubpageMotion() {
+    const main = document.querySelector("main");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!main || reduced.matches || !("IntersectionObserver" in window)) return;
+
+    const groups = [
+        [":scope > .expansive-tile", "", ":scope > .hero"],
+        [':scope > .hero[aria-labelledby="about-title"] .about-intro > *', '#about-title'],
+        [":scope > .web-services-intro", "", ":scope > .web-services-intro"],
+        [".web-services-process > .web-services-price-card", "#web-process-title"],
+        [".web-services-process-list > li", ".web-services-process > div:has(> h3), .web-services-process-actions"],
+        [".landing-projects.web-services-narrow .landing-project-card", ".landing-projects-header"],
+        [".web-services-faq-overview .web-services-faq-grid > *", "#web-faq-title"],
+        [".landing-contact.web-services-narrow .landing-contact-panel"],
+    ];
+    const targets = new Map();
+    const headings = new Set();
+
+    function reveal(element, delay = 0) {
+        if (!element.classList.contains("subpage-reveal-pending")) return;
+        element.style.setProperty("--subpage-reveal-delay", `${delay}ms`);
+        element.classList.replace("subpage-reveal-pending", "subpage-reveal-visible");
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        const counts = new Map();
+        const visible = entries.filter(entry => entry.isIntersecting && entry.intersectionRatio > 0)
+            .sort((a, b) => targets.get(a.target).order - targets.get(b.target).order);
+        for (const { target } of visible) {
+            observer.unobserve(target);
+            if (!target.classList.contains("subpage-reveal-pending")) continue;
+            const { items, labels } = targets.get(target);
+            const index = counts.get(items) ?? 0;
+            counts.set(items, index + 1);
+            labels.forEach(label => reveal(label));
+            const portraitDelay = target.matches(".about-intro-photo") ? 380 : 0;
+            const stagger = target.closest(".about-intro") ? 0 : index * 180;
+            reveal(target, stagger + portraitDelay);
+        }
+    }, { threshold: [0, 0.01] });
+
+    function prepare(element, labels = []) {
+        element.classList.add("subpage-reveal-pending");
+        element.addEventListener("focusin", () => {
+            observer.unobserve(element);
+            labels.forEach(label => label.classList.remove("subpage-reveal-pending"));
+            element.classList.remove("subpage-reveal-pending", "subpage-reveal-visible");
+        }, { once: true });
+    }
+
+    for (const [selector, labelSelector, slideSelector] of groups) {
+        const items = [...main.querySelectorAll(selector)];
+        if (!items.length) continue;
+        const slide = slideSelector ? main.querySelector(slideSelector) : null;
+        if (slide && !items.includes(slide)) items.unshift(slide);
+        slide?.style.setProperty("--subpage-reveal-x", "-0.75rem");
+
+        const labels = labelSelector ? [...main.querySelectorAll(labelSelector)] : [];
+        for (const label of labels) {
+            headings.add(label);
+            prepare(label);
+        }
+        for (const item of items) {
+            targets.set(item, { items, labels, order: targets.size });
+            if (item.matches(".web-services-price-card, .landing-project-card, .landing-contact-panel, .web-services-process-list > li")) {
+                item.style.setProperty("--subpage-reveal-scale", "0.94");
+            } else if (item.closest(".web-services-faq-grid")) {
+                item.style.setProperty("--subpage-reveal-x", "-0.75rem");
+            }
+            prepare(item, labels);
+            observer.observe(item);
+        }
+    }
+
+    if (!targets.size) {
+        observer.disconnect();
+        return;
+    }
+    reduced.addEventListener("change", event => {
+        if (!event.matches) return;
+        observer.disconnect();
+        for (const element of [...targets.keys(), ...headings]) {
+            element.classList.remove("subpage-reveal-pending", "subpage-reveal-visible");
+        }
+    });
 })();
