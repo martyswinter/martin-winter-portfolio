@@ -1,0 +1,243 @@
+/* Diagram Section */
+.diagram-section {
+    width: 100%;
+    max-width: 120rem;
+    /* 1920px (120rem = 1920px) */
+    margin-inline: auto;
+    /* Centrování */
+    padding: 0 1rem;
+    /* Okraje z boků (volitelné) */
+}
+
+.diagram-section .container {
+    max-width: 120rem;
+    /* 1920px */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Centrování obsahu */
+    gap: 1rem;
+    /* Mezera mezi nadpisem a obrázkem */
+}
+
+.diagram-section h3 {
+    text-align: center;
+    /* Centrování nadpisu */
+    color: var(--color-title);
+    /* Barva nadpisu (bílá) */
+    font-family: var(--font-family);
+    font-size: var(--font-size-h3);
+    font-weight: 500;
+    line-height: var(--font-line-height-h3);
+}
+
+.diagram-image {
+    width: 100%;
+    /* Roztažení obrázku na plnou šířku kontejneru */
+    max-width: 120rem;
+    /* Maximální šířka 1920px */
+    height: auto;
+    /* Zachování poměru stran */
+    display: block;
+    /* Odstranění mezery pod obrázkem */
+}
+
+/* ===== Process Flow Section ===== */
+
+.process-flow-section {
+    margin: 0 auto 72px;
+    padding: 1rem 0 2rem;
+}
+
+.process-flow-section .container {
+    max-width: 120rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.process-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.process-card {
+    width: min(214px, 100%);
+    min-height: 140px;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.process-card.accent-purple .process-label {
+    color: #c8a3f6;
+}
+
+.process-card.accent-cyan .process-label {
+    color: #19bcfe;
+}
+
+.process-card.accent-pink .process-label {
+    color: #f8bbd0;
+}
+
+.process-card.accent-rose .process-label {
+    color: #dfafaf;
+}
+
+.process-card.accent-teal .process-label {
+    color: #a4dede;
+}
+
+.process-label {
+    margin: 0;
+}
+
+.process-card .tile-text {
+    color: var(--color-body-text);
+    margin: 0;
+    font-size: var(--font-size-header);
+    line-height: var(--font-line-height-body);
+}
+
+.process-arrow,
+.process-loop {
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.process-arrow svg,
+.process-connector svg {
+    width: 100%;
+    height: auto;
+}
+
+.process-arrow {
+    width: 25px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.process-loop {
+    width: min(100%, 1160px);
+    margin-top: 0.5rem;
+}
+
+.process-loop svg {
+    width: 100%;
+    height: 120px;
+}
+
+@media (max-width: 900px) {
+    .process-flow {
+        flex-direction: column;
+    }
+
+    .process-arrow {
+        transform: rotate(90deg);
+    }
+
+    .process-loop {
+        display: none;
+    }
+}
+
+/*======Diagram Flow Section=====*/
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.flow .flow-bubble {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: min-content;
+    min-width: 120px;
+    max-width: 100%;
+    padding: 20px 16px;
+
+    text-align: center;
+
+    border: 1px solid #999;
+    border-radius: 10px;
+}
+
+.flow .flow-bubble .tile-eyebrow {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+.flow-bubble .tile-eyebrow,
+.flow-text {
+    margin: 0;
+}
+
+.flow-text {
+    color: var(--color-body-text);
+}
+
+.flow-arrow {
+    color: var(--color-diagram-arrow);
+    width: 26px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+@media(max-width:768px) {
+
+    .flow {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .flow-bubble {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+        align-self: center;
+    }
+
+}
+
+/* ===== Longer translated text ===== */
+.process-card,
+.flow-bubble {
+    min-width: 0;
+}
+
+.process-label,
+.flow-bubble .tile-eyebrow {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}

@@ -1,0 +1,219 @@
+/* ===== Buttons ===== */
+.btn-outlined,
+.btn-full,
+.btn-text,
+.btn-tonal {
+    display: inline-flex;
+    min-height: var(--button-min-height);
+    max-width: 100%;
+    padding: var(--space-8) var(--button-padding-inline);
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    font-family: var(--font-family-button);
+    font-size: var(--font-size-button);
+    font-style: normal;
+    font-weight: 700;
+    line-height: var(--font-line-height-button);
+}
+
+/* Outlined Button - Default */
+.btn-outlined {
+    width: max-content;
+    border-color: var(--color-border-dark);
+
+    color: var(--color-body-text-dark);
+
+    background: transparent;
+
+    transition: background 200ms ease, border-color 200ms ease;
+}
+
+/* Outlined Button - Hover */
+.btn-outlined:hover {
+    background: linear-gradient(0deg, rgba(33, 33, 33, 0.20), rgba(33, 33, 33, 0.20)), rgba(181, 231, 251, 0.10);
+
+    border-color: var(--color-border-dark-hover);
+}
+
+/* Filled button */
+.btn-full {
+    background: var(--gradient-primary), #B5E7FB;
+    color: var(--color-body-text-dark);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* ===== Navbar tlačítko: materializace po načtení ===== */
+
+/* 1. Prázdný stav */
+.btn-full.navbar-email {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-body-text-dark);
+}
+
+/* 2. Gradient se rozlije zleva doprava */
+.btn-full.navbar-email::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: fillIn 900ms cubic-bezier(0.65, 0, 0.35, 1) 350ms forwards;
+}
+
+@keyframes fillIn {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* 3. Text a ikona přijedou až po naplnění */
+.navbar-email .navbar-email-text,
+.navbar-email .navbar-email-icon {
+    opacity: 0;
+    animation: riseIn 450ms ease 1100ms forwards;
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Přístupnost */
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-full.navbar-email,
+    .btn-full.navbar-email::before,
+    .navbar-email .navbar-email-text,
+    .navbar-email .navbar-email-icon {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+    }
+
+    .btn-full::after,
+    .btn-tonal::before,
+    .btn-text::before {
+        transition: none;
+    }
+}
+
+/* Text Button - Default */
+.btn-text {
+    position: relative;
+    isolation: isolate;
+
+    /* Gradient text effect */
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tonal uses the same gradient for the label and a translucent fill. */
+.btn-tonal {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-title);
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Background feedback sits behind the button label and icon. */
+.btn-full::after,
+.btn-tonal::before,
+.btn-text::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+}
+
+.btn-full::after {
+    background: var(--color-black);
+}
+
+.btn-tonal::before {
+    background: var(--gradient-primary);
+    opacity: 0.16;
+}
+
+.btn-text::before {
+    background: var(--color-white);
+}
+
+.btn-full:hover:not(:disabled, [aria-disabled="true"])::after,
+.btn-text:hover:not(:disabled, [aria-disabled="true"])::before {
+    opacity: 0.08;
+}
+
+.btn-tonal:hover:not(:disabled, [aria-disabled="true"])::before {
+    opacity: 0.24;
+}
+
+:is(.btn-full, .btn-tonal, .btn-text):focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.btn-tonal:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+    .btn-tonal {
+        border-color: ButtonText;
+        color: ButtonText;
+        -webkit-text-fill-color: currentColor;
+    }
+
+    :is(.btn-full, .btn-tonal, .btn-text):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+.btn-text.btn-danger {
+    background: none;
+    color: var(--color-danger-text);
+    -webkit-text-fill-color: var(--color-danger-text);
+}
+
+.landing-project-card>.btn-text {
+    margin-block-start: auto;
+    background-image: none;
+}
+
+.landing-project-card>.btn-text>span {
+    background-image: var(--gradient-primary);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

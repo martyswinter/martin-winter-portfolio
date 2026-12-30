@@ -1,7 +1,5 @@
 <?php
 
-use PHPMailer\PHPMailer\PHPMailer;
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -39,6 +37,7 @@ function postValue($key)
     return is_string($value) ? trim($value) : '';
 }
 
+$german = postValue('language') === 'de';
 $name = postValue('name');
 $email = postValue('email');
 $message = postValue('message');
@@ -89,87 +88,13 @@ if ($recaptchaToken === '' || strlen($recaptchaToken) > 10000) {
 try {
     require __DIR__ . '/config.php';
 
-    require __DIR__ . '/PHPMailer/src/Exception.php';
-    require __DIR__ . '/PHPMailer/src/PHPMailer.php';
-    require __DIR__ . '/PHPMailer/src/SMTP.php';
+    require __DIR__ . '/contact-mail.php';
 
-    // ===== Serverové ověření reCAPTCHA =====
-
-    $verificationData = http_build_query([
-        'secret' => $recaptchaSecret,
-        'response' => $recaptchaToken
-    ]);
-
-    $context = stream_context_create([
-        'http' => [
-            'method' => 'POST',
-            'header' =>
-                "Content-Type: application/x-www-form-urlencoded\r\n",
-            'content' => $verificationData,
-            'timeout' => 10
-        ]
-    ]);
-
-    $verificationResponse = @file_get_contents(
-        'https://www.google.com/recaptcha/api/siteverify',
-        false,
-        $context
-    );
-
-    if ($verificationResponse === false) {
-        throw new RuntimeException('reCAPTCHA service unavailable.');
-    }
-
-    $verification = json_decode($verificationResponse, true);
-
-    $allowedHostnames = [
-        'winter-ux.eu',
-        'www.winter-ux.eu'
-    ];
-
-    if (
-        !is_array($verification) ||
-        ($verification['success'] ?? false) !== true ||
-        ($verification['action'] ?? '') !== 'contact' ||
-        ($verification['score'] ?? 0) < 0.5 ||
-        !in_array(
-            $verification['hostname'] ?? '',
-            $allowedHostnames,
-            true
-        )
-    ) {
+    if (!verifyContactRecaptcha($recaptchaSecret, $recaptchaToken, 'contact')) {
         respond(403, [
             'success' => false,
             'message' => 'Verification failed. Please try again.'
         ]);
-    }
-
-    // ===== Nastavení SMTP =====
-
-    function createContactMailer(
-        $host,
-        $port,
-        $username,
-        $password
-    ) {
-        $mail = new PHPMailer(true);
-
-        $mail->isSMTP();
-        $mail->Host = $host;
-        $mail->SMTPAuth = true;
-        $mail->Username = $username;
-        $mail->Password = $password;
-
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port = $port;
-
-        $mail->CharSet = 'UTF-8';
-        $mail->Timeout = 20;
-
-        $mail->setFrom($username, 'Martin Winter');
-        $mail->isHTML(false);
-
-        return $mail;
     }
 
     // ===== Zpráva pro tebe =====
@@ -223,7 +148,7 @@ try {
     $confirmation->addAddress($email, $name);
     $confirmation->addReplyTo($recipientEmail, 'Martin Winter');
 
-    $confirmation->Subject = 'Thanks for reaching out!';
+    $confirmation->Subject = $german ? 'Vielen Dank für Ihre Nachricht!' : 'Thanks for reaching out!';
 
 $confirmation->CharSet = 'UTF-8';
 $confirmation->isHTML(true);
@@ -328,6 +253,19 @@ https://winter-ux.eu/
 https://www.linkedin.com/in/martin-winter1/
 https://www.malt.de/profile/martinwinter2?overview
 TEXT;
+
+if ($german) {
+    $confirmation->Body = str_replace(
+        ['lang="en"', ">Hi,<", "Thanks for reaching out through winter-ux.eu.", "I\'ve received your message and will get back to you\n            as soon as I can.", ">Best,<"],
+        ['lang="de"', ">Guten Tag,<", "Vielen Dank für Ihre Nachricht über winter-ux.eu.", "Ich habe Ihre Nachricht erhalten und melde mich innerhalb von zwei Werktagen.", ">Viele Grüße,<"],
+        $confirmation->Body
+    );
+    $confirmation->AltBody = str_replace(
+        ["Hi,", "Thanks for reaching out through winter-ux.eu.", "I\'ve received your message and will get back to you as soon as I can.", "Best,"],
+        ["Guten Tag,", "Vielen Dank für Ihre Nachricht über winter-ux.eu.", "Ich habe Ihre Nachricht erhalten und melde mich innerhalb von zwei Werktagen.", "Viele Grüße,"],
+        $confirmation->AltBody
+    );
+}
 
     $confirmation->send();
 
