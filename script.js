@@ -1,13 +1,3 @@
-let animateNavbarContact = true;
-try {
-    const visitKey = "winter-ux:nav-contact-seen";
-    animateNavbarContact = sessionStorage.getItem(visitKey) !== "true";
-    sessionStorage.setItem(visitKey, "true");
-} catch {
-    // The animation can still play when session storage is unavailable.
-}
-document.documentElement.classList.toggle("navbar-contact-seen", !animateNavbarContact);
-
 // ===== Expansive Tile Accordion =====
 
 const expansiveTiles = document.querySelectorAll(".expansive-tile");
@@ -1533,7 +1523,9 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
     if (motionPreference.matches) return;
 
     const main = hero.parentElement;
-    const contact = animateNavbarContact ? document.querySelector(".landing-nav .navbar-email") : null;
+    const contact = document.documentElement.classList.contains("navbar-contact-first-visit")
+        ? document.querySelector(".landing-nav .navbar-email")
+        : null;
     const groups = [
         [".landing-services", "h2", ".landing-service"],
         [".landing-about", "h2", ".prose > p, :scope > a"],
@@ -1554,16 +1546,21 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
     let contactTimer;
     let contactDeadline = 0;
 
-    contact?.classList.add("landing-nav-contact-intro", "landing-reveal-pending");
-    contact?.addEventListener("focusin", revealContact, { once: true });
+    contact?.addEventListener("focusin", showContactImmediately, { once: true });
+
+    function showContactImmediately() {
+        window.clearTimeout(contactTimer);
+        document.documentElement.classList.remove("navbar-contact-first-visit");
+    }
 
     function revealContact() {
         window.clearTimeout(contactTimer);
-        contact?.classList.replace("landing-reveal-pending", "landing-reveal-item");
+        contact?.classList.add("navbar-contact-ready");
     }
 
     function waitForContact(delay) {
-        if (!contact?.classList.contains("landing-reveal-pending")) return;
+        if (!contact || contact.classList.contains("navbar-contact-ready") ||
+            !document.documentElement.classList.contains("navbar-contact-first-visit")) return;
 
         const now = performance.now();
         contactDeadline = Math.max(contactDeadline, now + delay);
@@ -1643,7 +1640,7 @@ document.querySelectorAll(".contact-submit-control").forEach(control => {
         observer?.disconnect();
         for (const heading of headings) heading.classList.remove("landing-reveal-pending", "landing-reveal-item");
         for (const item of targets.keys()) item.classList.remove("landing-reveal-pending", "landing-reveal-card");
-        revealContact();
+        showContactImmediately();
     });
 
     const anchor = document.getElementById(window.location.hash.slice(1));
