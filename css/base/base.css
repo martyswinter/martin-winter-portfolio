@@ -18,8 +18,10 @@ body {
 
 html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
 }
 
+.page-content[id]:has(> .landing-hero),
 section {
     scroll-margin-top: calc(var(--header-height) + 1rem);
 }

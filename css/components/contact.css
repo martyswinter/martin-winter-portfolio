@@ -425,3 +425,41 @@
         visibility: visible;
     }
 }
+
+/* Contact and enquiry dialog entrance and exit */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (transition-behavior: allow-discrete) {
+        dialog.contact-modal {
+            opacity: 0;
+            scale: 0.96;
+            transition: opacity 220ms ease, scale 220ms ease,
+                display 220ms allow-discrete, overlay 220ms allow-discrete;
+        }
+
+        dialog.contact-modal[open] {
+            opacity: 1;
+            scale: 1;
+        }
+
+        dialog.contact-modal::backdrop {
+            opacity: 0;
+            transition: opacity 220ms ease, display 220ms allow-discrete,
+                overlay 220ms allow-discrete;
+        }
+
+        dialog.contact-modal[open]::backdrop {
+            opacity: 1;
+        }
+
+        @starting-style {
+            dialog.contact-modal[open] {
+                opacity: 0;
+                scale: 0.96;
+            }
+
+            dialog.contact-modal[open]::backdrop {
+                opacity: 0;
+            }
+        }
+    }
+}

@@ -21,3 +21,30 @@
     gap: var(--space-section);
     padding-block-end: var(--space-section);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .subpage-reveal-pending {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .subpage-reveal-visible {
+        animation: subpage-reveal 460ms ease-out var(--subpage-reveal-delay, 0ms) backwards;
+    }
+
+    .subpage-reveal-visible:focus-within {
+        animation: none;
+    }
+}
+
+@keyframes subpage-reveal {
+    from {
+        opacity: 0;
+        translate: var(--subpage-reveal-x, 0) 0;
+        scale: var(--subpage-reveal-scale, 1);
+    }
+    to {
+        opacity: 1;
+        translate: 0;
+    }
+}
