@@ -123,6 +123,10 @@
     gap: var(--space-16);
 }
 
+.web-inquiry-pair > .contact-field > input {
+    margin-block-start: auto;
+}
+
 .web-inquiry-status {
     flex-basis: 100%;
     margin: 0;

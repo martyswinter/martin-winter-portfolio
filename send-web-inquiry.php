@@ -207,9 +207,10 @@ try {
         inquiryError(422, 'E-mail pro odpověď nemá platný formát.');
     }
 
-    $website = ($_POST['project_type'] ?? '') === 'redesign' ? inquiryText('website_url', 2048) : '';
-    if ($website !== '' && (!filter_var($website, FILTER_VALIDATE_URL) || !preg_match('~^https?://~i', $website))) {
-        inquiryError(422, 'Adresa stávajícího webu musí začínat http:// nebo https://.');
+    $redesign = ($_POST['project_type'] ?? '') === 'redesign';
+    $website = $redesign ? inquiryText('website_url', 2048) : '';
+    if ($redesign && $website === '') {
+        inquiryError(422, 'Chybí některé povinné údaje.');
     }
 
     $features = inquiryChoices('features', [
@@ -218,6 +219,12 @@ try {
         'booking' => 'Přijímat rezervace',
         'other' => 'Něco jiného'
     ]);
+
+    $hasOther = in_array('other', $_POST['features'] ?? [], true);
+    $otherDetails = $hasOther ? inquiryText('other_features', 300) : '';
+    if ($hasOther && $otherDetails === '') {
+        inquiryError(422, 'Chybí některé povinné údaje.');
+    }
 
     $answers = [
         'Jméno nebo název firmy' => $name,
@@ -229,8 +236,7 @@ try {
             'one-page' => 'Jedna stránka', 'multiple-pages' => 'Více stránek', 'undecided' => 'Zatím nevím'
         ]),
         'Co by měl web umět?' => $features,
-        'Jaké další funkce má web mít?' => in_array('other', $_POST['features'] ?? [], true)
-            ? inquiryText('other_features', 300) : '',
+        'Jaké další funkce má web mít?' => $otherDetails,
         'Jaké další služby připadají v úvahu?' => inquiryChoices('services', [
             'hosting' => 'Zajištění hostingu nebo domény',
             'seo' => 'Základní SEO',
@@ -265,7 +271,11 @@ foreach ($answers as $label => $answer) {
         continue;
     }
 
+    $isBudget = $label === 'Orientační rozpočet';
     $label = inquiryCopy($label);
+    if ($isBudget) {
+        $label .= inquiryLanguage() === 'cs' ? ' (CZK)' : ' (EUR)';
+    }
     $textSummary[] = "{$label}\n{$answer}";
     $htmlSummary[] = '<p><strong>' . inquiryHtml($label) . '</strong><br>' . inquiryHtml($answer) . '</p>';
 }

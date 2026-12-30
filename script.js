@@ -1257,6 +1257,7 @@ if (contactModal && openContactButtons.length) {
 
     const form = dialog.querySelector(".web-inquiry-form");
     const status = dialog.querySelector(".web-inquiry-status");
+    const success = dialog.querySelector("[data-web-inquiry-success]");
     const submitButton = form.querySelector('button[type="submit"]');
     const submitLabel = submitButton.querySelector(".contact-submit-label");
     const name = document.getElementById("webInquiryName");
@@ -1274,6 +1275,8 @@ if (contactModal && openContactButtons.length) {
     function setFieldVisible(field, visible) {
         field.closest(".web-inquiry-followup").hidden = !visible;
         field.disabled = !visible;
+        field.required = visible;
+        if (!visible) showFieldError(field);
     }
 
     function updateFollowups() {
@@ -1290,6 +1293,8 @@ if (contactModal && openContactButtons.length) {
     const requiredFields = new Map([
         [name, copy("Chybí jméno nebo název firmy.", "Enter a name or company name.", "Bitte geben Sie Ihren Namen oder den Unternehmensnamen ein.")],
         [goal, copy("Chybí popis toho, co má web splnit.", "Describe what the website needs to achieve.", "Bitte beschreiben Sie, was die Website leisten soll.")],
+        [website, copy("Zadejte adresu stávajícího webu.", "Enter your current website address.", "Bitte geben Sie die Adresse Ihrer bestehenden Website ein.")],
+        [other, copy("Upřesněte požadované funkce.", "Describe what other features you need.", "Bitte beschreiben Sie die gewünschten weiteren Funktionen.")],
         [email, copy("Chybí e-mail pro odpověď.", "Enter an email address for replies.", "Bitte geben Sie eine E-Mail-Adresse für die Antwort ein.")]
     ]);
 
@@ -1302,6 +1307,8 @@ if (contactModal && openContactButtons.length) {
     }
 
     function validateRequiredField(field, missingMessage) {
+        if (field.disabled) return;
+
         if (!field.value.trim()) {
             showFieldError(field, missingMessage);
         } else if (field === email && !field.validity.valid) {
@@ -1334,6 +1341,8 @@ if (contactModal && openContactButtons.length) {
         opener = trigger;
         previousOverflow = document.documentElement.style.overflow;
         clearStatus();
+        form.hidden = false;
+        success.hidden = true;
         updateFollowups();
         dialog.showModal();
         document.documentElement.style.overflow = "hidden";
@@ -1402,7 +1411,8 @@ if (contactModal && openContactButtons.length) {
 
     form.addEventListener("change", updateFollowups);
     function updateSubmitState() {
-        submitButton.disabled = isSending || !form.matches(":valid") || !name.value.trim() || !goal.value.trim();
+        const missingValue = [...requiredFields.keys()].some(field => !field.disabled && !field.value.trim());
+        submitButton.disabled = isSending || !form.matches(":valid") || missingValue;
     }
 
     form.addEventListener("input", () => {
@@ -1446,9 +1456,12 @@ if (contactModal && openContactButtons.length) {
             requiredFields.forEach((_, field) => showFieldError(field));
             showFieldError(projectGroup);
             updateFollowups();
-            status.textContent = result.confirmationSent
+            success.querySelector("p").textContent = result.confirmationSent
                 ? copy("Poptávka byla odeslána. Přehled odpovědí přijde e-mailem. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. You’ll receive a copy of your answers by email. I’ll get back to you within two working days.", "Die Anfrage wurde gesendet. Eine Kopie Ihrer Antworten folgt per E-Mail. Ich melde mich innerhalb von zwei Werktagen.")
                 : copy("Poptávka byla odeslána. Potvrzovací e-mail se nepodařilo poslat. Ozvu se do dvou pracovních dnů.", "Your enquiry was sent. The confirmation email couldn’t be sent. I’ll get back to you within two working days.", "Die Anfrage wurde gesendet. Die Bestätigung konnte nicht per E-Mail verschickt werden. Ich melde mich innerhalb von zwei Werktagen.");
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
         } catch {
             status.textContent = copy("Odeslání se nepodařilo ověřit. Pokud nepřijde potvrzení, ozvěte se přes kontaktní formulář.", "I couldn’t confirm delivery. If you don’t receive a confirmation, please get in touch through the contact form.", "Die Zustellung konnte nicht bestätigt werden. Falls Sie keine Bestätigung erhalten, nutzen Sie bitte das Kontaktformular.");
         } finally {

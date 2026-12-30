@@ -572,9 +572,10 @@
                         <label><input type="radio" name="project_type" value="new" required> Nový web</label>
                         <label><input type="radio" name="project_type" value="redesign" required> Úpravu stávajícího webu</label>
                         <div class="contact-field web-inquiry-followup" hidden>
-                            <label for="webInquiryUrl">Adresa stávajícího webu</label>
-                            <input type="url" id="webInquiryUrl" name="website_url" placeholder="https://vasefirma.cz"
-                                maxlength="2048" disabled>
+                            <label for="webInquiryUrl">Adresa stávajícího webu&nbsp;*</label>
+                            <input type="text" id="webInquiryUrl" name="website_url" placeholder="https://vasefirma.cz"
+                                maxlength="2048" disabled aria-describedby="webInquiryUrlError">
+                            <span class="contact-field-error" id="webInquiryUrlError" aria-live="polite" hidden></span>
                         </div>
                         <label><input type="radio" name="project_type" value="undecided" required> Zatím si nejsem jistý/á</label>
                         <span class="contact-field-error" id="webInquiryTypeError" aria-live="polite" hidden></span>
@@ -614,8 +615,9 @@
                                 <label><input type="checkbox" name="features[]" value="booking"> Přijímat rezervace</label>
                                 <label><input type="checkbox" name="features[]" value="other" id="webInquiryOther"> Něco jiného</label>
                                 <div class="contact-field web-inquiry-followup" hidden>
-                                    <label for="webInquiryOtherDetails">Jaké další funkce má web mít?</label>
-                                    <input type="text" id="webInquiryOtherDetails" name="other_features" maxlength="300" placeholder="Např. zobrazit aktuální obsazenost kurzů" disabled>
+                                    <label for="webInquiryOtherDetails">Jaké další funkce má web mít?&nbsp;*</label>
+                                    <input type="text" id="webInquiryOtherDetails" name="other_features" maxlength="300" placeholder="Např. zobrazit aktuální obsazenost kurzů" disabled aria-describedby="webInquiryOtherDetailsError">
+                            <span class="contact-field-error" id="webInquiryOtherDetailsError" aria-live="polite" hidden></span>
                                 </div>
                             </fieldset>
 
@@ -663,8 +665,8 @@
                                         maxlength="120">
                                 </div>
                                 <div class="contact-field">
-                                    <label for="webInquiryBudget">Orientační rozpočet</label>
-                                    <input type="text" id="webInquiryBudget" name="budget" placeholder="Např. do 15 000 Kč"
+                                    <label for="webInquiryBudget">Orientační rozpočet (CZK)</label>
+                                    <input type="text" id="webInquiryBudget" name="budget" placeholder="Např. 15 000"
                                         maxlength="120">
                                 </div>
                             </div>
@@ -691,6 +693,16 @@
                     </div>
                 </div>
             </form>
+
+            <div class="contact-success" data-web-inquiry-success tabindex="-1" hidden>
+                <div class="contact-modal-scroll">
+                    <h3>Děkuji za poptávku!</h3>
+                    <p></p>
+                </div>
+                <div class="contact-actions">
+                    <button class="btn-full" type="button" data-web-inquiry-close>Zavřít</button>
+                </div>
+            </div>
         </div>
     </dialog>
 
@@ -719,7 +731,7 @@
     </div>
 </section>
 
-<script src="../../script.js?v=web-inquiry-guide"></script>
+<script src="../../script.js?v=web-inquiry-followups"></script>
 </body>
 
 </html>

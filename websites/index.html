@@ -524,9 +524,10 @@
                         <label><input type="radio" name="project_type" value="new" required> A new website</label>
                         <label><input type="radio" name="project_type" value="redesign" required> Changes to an existing website</label>
                         <div class="contact-field web-inquiry-followup" hidden>
-                            <label for="webInquiryUrl">Current website address</label>
-                            <input type="url" id="webInquiryUrl" name="website_url" placeholder="https://example.com"
-                                maxlength="2048" disabled>
+                            <label for="webInquiryUrl">Current website address&nbsp;*</label>
+                            <input type="text" id="webInquiryUrl" name="website_url" placeholder="https://example.com"
+                                maxlength="2048" disabled aria-describedby="webInquiryUrlError">
+                            <span class="contact-field-error" id="webInquiryUrlError" aria-live="polite" hidden></span>
                         </div>
                         <label><input type="radio" name="project_type" value="undecided" required> I’m not sure yet</label>
                         <span class="contact-field-error" id="webInquiryTypeError" aria-live="polite" hidden></span>
@@ -566,8 +567,9 @@
                                 <label><input type="checkbox" name="features[]" value="booking"> Accept booking requests</label>
                                 <label><input type="checkbox" name="features[]" value="other" id="webInquiryOther"> Something else</label>
                                 <div class="contact-field web-inquiry-followup" hidden>
-                                    <label for="webInquiryOtherDetails">What other features do you need?</label>
-                                    <input type="text" id="webInquiryOtherDetails" name="other_features" maxlength="300" placeholder="Example: show how many places are left in each class" disabled>
+                                    <label for="webInquiryOtherDetails">What other features do you need?&nbsp;*</label>
+                                    <input type="text" id="webInquiryOtherDetails" name="other_features" maxlength="300" placeholder="Example: show how many places are left in each class" disabled aria-describedby="webInquiryOtherDetailsError">
+                            <span class="contact-field-error" id="webInquiryOtherDetailsError" aria-live="polite" hidden></span>
                                 </div>
                             </fieldset>
 
@@ -615,8 +617,8 @@
                                         maxlength="120">
                                 </div>
                                 <div class="contact-field">
-                                    <label for="webInquiryBudget">Estimated budget</label>
-                                    <input type="text" id="webInquiryBudget" name="budget" placeholder="Example: up to CZK 15,000"
+                                    <label for="webInquiryBudget">Estimated budget (EUR)</label>
+                                    <input type="text" id="webInquiryBudget" name="budget" placeholder="Example: 600"
                                         maxlength="120">
                                 </div>
                             </div>
@@ -643,6 +645,16 @@
                     </div>
                 </div>
             </form>
+
+            <div class="contact-success" data-web-inquiry-success tabindex="-1" hidden>
+                <div class="contact-modal-scroll">
+                    <h3>Thanks for your enquiry!</h3>
+                    <p></p>
+                </div>
+                <div class="contact-actions">
+                    <button class="btn-full" type="button" data-web-inquiry-close>Close</button>
+                </div>
+            </div>
         </div>
     </dialog>
 
@@ -669,7 +681,7 @@
     </div>
 </section>
 
-<script src="../script.js?v=web-inquiry-en"></script>
+<script src="../script.js?v=web-inquiry-followups"></script>
 </body>
 
 </html>
